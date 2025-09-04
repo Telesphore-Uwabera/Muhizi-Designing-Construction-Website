@@ -146,21 +146,6 @@ include('admin-panel/includes/config.php');
                 </p>
             </div>
 
-            <!-- Existing images row (static images you mentioned) -->
-            <div class="row">
-                <!-- Your existing image boxes go here -->
-                <div class="col-lg-3 col-md-6 mx-auto">
-                    <div class="box">
-                        <div class="img-box">
-                            <img src="images/q.jpg" alt="">
-                        </div>
-                        <div class="detail-box">
-                            <h5>Club Rafiki Youth <br>Center Navigation Map</h5>
-                        </div>
-                    </div>
-                </div>
-                <!-- Other images here -->
-            </div>
 
             <!-- New Photo Gallery Section (Dynamically fetched images from the gallery table) -->
             <div id="photo-gallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">

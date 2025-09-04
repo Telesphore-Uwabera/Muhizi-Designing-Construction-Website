@@ -201,7 +201,7 @@
                         <br><br><br>
                         <h1 class="display-4 text-white">Our Services</h1>
                         <br>
-                        <h5 class="font-weight-normal text-white"><i>
+                        <h5 class="font-weight-normal text-white text-justify"><i>
                                 Building permit applications ensure regulatory compliance for construction, with project
                                 management overseeing timely completion, architectural design blending function with
                                 aesthetics, and structural analysis optimizing integrity, aided by GIS, remote sensing,
@@ -249,7 +249,7 @@
                         <h3 class="font-weight-bold" style="color:#004445;"><span>
                             </span>Building Permit Application</h3>
                     </div>
-                    <div class="well bg-white shadow p-3">
+                    <div class="well bg-white shadow p-3 text-justify">
                         A building permit application is a formal request to local authorities for construction
                         authorization, involving detailed plans to demonstrate compliance, granting legal permission for
                         safe project execution upon approval. <br><br>
@@ -260,7 +260,7 @@
                         class="well bg-light border-bottom border-top  border-info  shadow rounded-0 p-3 text-gray-dark">
                         <h3 class="font-weight-bold" style="color:#004445;"><span></span>Building Construction</h3>
                     </div>
-                    <div class="well bg-white shadow p-3">
+                    <div class="well bg-white shadow p-3 text-justify">
                         Building construction encompasses stages from planning to finishing, aiming to create safe,
                         functional spaces with skilled labor and adherence to standards, contributing positively to
                         communities<br><br>
@@ -273,7 +273,7 @@
                         <h3 class="font-weight-bold" style="color:#004445;"><span></span>Project Management & Site
                             Supervision</h3>
                     </div>
-                    <div class="well bg-white shadow p-3">
+                    <div class="well bg-white shadow p-3 text-justify">
                         Project management ensures timely completion and quality adherence through resource coordination
                         and effective communication. Site supervision enforces safety protocols and resolves issues,
                         crucial for efficient and safe construction project execution
@@ -289,7 +289,7 @@
                         <h3 class="font-weight-bold" style="color:#004445;"><span>
                             </span>Architectural Designing</h3>
                     </div>
-                    <div class="well bg-white shadow p-3">
+                    <div class="well bg-white shadow p-3 text-justify">
                         Architectural design merges functionality, aesthetics, and sustainability to create inspiring
                         spaces that meet occupants' needs while harmonizing with surroundings, showcasing human
                         creativity and ingenuity. <br><br>
@@ -300,7 +300,7 @@
                         class="well bg-light border-bottom border-top  border-info  shadow rounded-0 p-3 text-gray-dark">
                         <h3 class="font-weight-bold" style="color:#004445;"><span></span>Structural Analysis</h3>
                     </div>
-                    <div class="well bg-white shadow p-3">
+                    <div class="well bg-white shadow p-3 text-justify">
                         Structural analysis employs mathematical modeling and simulations to assess structural
                         performance under various loads, enabling engineers to optimize designs, ensure safety, and
                         deliver robust structures meeting safety standards.
@@ -313,7 +313,7 @@
                         <h3 class="font-weight-bold" style="color:#004445;"><span></span>GIS & Remote Sensing Services
                         </h3>
                     </div>
-                    <div class="well bg-white shadow p-3">
+                    <div class="well bg-white shadow p-3 text-justify">
                         GIS and remote sensing facilitate spatial data management, allowing visualization and analysis
                         of geographic information crucial for urban planning, environmental monitoring, disaster
                         response, and informed decision-making
@@ -328,7 +328,7 @@
                         <h3 class="font-weight-bold" style="color:#004445;"><span>
                             </span>Land Design & Execution Services</h3>
                     </div>
-                    <div class="well bg-white shadow p-3">
+                    <div class="well bg-white shadow p-3 text-justify">
                         Landscape design and execution services integrate art and science to create sustainable outdoor
                         spaces, collaborating closely with clients to craft comprehensive plans that enhance usability
                         and beauty, enriching lives and harmonizing with surroundings.<br>
@@ -339,7 +339,7 @@
                         class="well bg-light border-bottom border-top  border-info  shadow rounded-0 p-3 text-gray-dark">
                         <h3 class="font-weight-bold" style="color:#004445;"><span></span>Interior Design</h3>
                     </div>
-                    <div class="well bg-white shadow p-3">
+                    <div class="well bg-white shadow p-3 text-justify">
                         Interior design creates functional, visually appealing spaces tailored to occupants' needs,
                         blending creativity and technical expertise to optimize comfort, efficiency, and aesthetic
                         appeal while reflecting their personality and lifestyle.
@@ -395,7 +395,7 @@
                     <div class="col-lg-3 col-md-6">
                         <div class="info_detail">
                             <h5>Our Mission</h5>
-                            <p>
+                            <p class="text-justify">
                                 Deliver customized solutions with precision and care, emphasizing prompt service and
                                 reliability across construction and project management needs.
                             </p>
@@ -417,7 +417,7 @@
                     <div class="col-lg-4 col-md-6">
                         <div class="info_detail">
                             <h5>Our Vision</h5>
-                            <p>
+                            <p class="text-justify">
                                 Committed to delivering tailored solutions with precision and care, serving as your
                                 trusted partner to turn your vision into reality through construction, technology
                                 utilization, and project management.

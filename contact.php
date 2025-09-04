@@ -283,7 +283,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     </a>
                                 </div>
                                 <div id="collapseOne" class="collapse" data-parent="#accordion-1">
-                                    <div class="card-body">
+                                    <div class="card-body text-justify">
                                         The Architectural and Built Environment Department is integral for academia and
                                         organizations, offering education and training in architecture, urban design,
                                         and construction management, equipping students and professionals with skills
@@ -300,7 +300,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     </a>
                                 </div>
                                 <div id="collapseTwo" class="collapse" data-parent="#accordion-1">
-                                    <div class="card-body">
+                                    <div class="card-body text-justify">
                                         The Highway and Public Infrastructure Department is instrumental in planning,
                                         designing, and maintaining transportation networks and public infrastructure,
                                         comprising diverse professionals collaborating on projects to enhance safety and
@@ -317,7 +317,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     </a>
                                 </div>
                                 <div id="collapseThree" class="collapse" data-parent="#accordion-1">
-                                    <div class="card-body">
+                                    <div class="card-body text-justify">
                                         The Structural Analysis Department, pivotal in engineering firms and academic
                                         institutions, employs advanced computational tools to assess structural
                                         performance, ensuring safety and efficiency in buildings, bridges, and
@@ -339,7 +339,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     </a>
                                 </div>
                                 <div id="collapseSix" class="collapse" data-parent="#accordion-2">
-                                    <div class="card-body">
+                                    <div class="card-body text-justify">
                                         The Interior Design Department collaborates to create functional and
                                         aesthetically pleasing interior spaces, employing design principles and industry
                                         trends to enhance user experiences for various projects. Their work contributes
@@ -355,7 +355,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     </a>
                                 </div>
                                 <div id="collapseFour" class="collapse" data-parent="#accordion-1">
-                                    <div class="card-body">
+                                    <div class="card-body text-justify">
                                         The GIS and Remote Sensing Department is a crucial center for spatial data
                                         analysis, utilizing advanced technologies to collect and interpret geospatial
                                         data. Through integrating GIS with remote sensing, it provides insights for
@@ -412,7 +412,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="col-lg-3 col-md-6">
                             <div class="info_detail">
                                 <h5>Our Mission</h5>
-                                <p>
+                                <p class="text-justify">
                                     Deliver customized solutions with precision and care, emphasizing prompt service and
                                     reliability across construction and project management needs.
                                 </p>
@@ -434,7 +434,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="col-lg-4 col-md-6">
                             <div class="info_detail">
                                 <h5>Our Vision</h5>
-                                <p>
+                                <p class="text-justify">
                                     Committed to delivering tailored solutions with precision and care, serving as your
                                     trusted partner to turn your vision into reality through construction, technology
                                     utilization, and project management.

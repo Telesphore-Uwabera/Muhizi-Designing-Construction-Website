@@ -147,7 +147,7 @@
                         <div class="heading_container">
                             <h2><strong style="color:#004445;">About Us</strong></h2>
                         </div>
-                        <p class="detail_p_mt">
+                        <p class="detail_p_mt text-justify">
                             Welcome to MUHIZI DESIGNING AND CONSTRUCTION, where our dedication to serving your needs
                             promptly and precisely defines our success. With a rich heritage in the construction
                             industry, we excel in a wide spectrum of services, ranging from the construction of
@@ -180,7 +180,7 @@
                         <div class="heading_container">
                             <h2><strong style="color:#004445;">CEO Remarks</strong></h2>
                         </div>
-                        <p class="detail_p_mt">
+                        <p class="detail_p_mt text-justify">
                             As the CEO and Founder of MUHIZI DESIGNING AND CONSTRUCTION, I warmly invite you to explore
                             our innovative projects, which embody craftsmanship, integrity, and client satisfaction. We
                             are reshaping the construction industry with a steadfast commitment to quality, innovation,

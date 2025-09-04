@@ -326,7 +326,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <h5>
                                             Who we are
                                         </h5>
-                                        <p>
+                                        <p class="text-justify">
                                             MUHIZI DESIGNING AND CONSTRUCTION customizes solutions for each project,
                                             prioritizing precision and care. With our motto, "Our success is to serve
                                             your needs promptly," we're committed to being your reliable partner,
@@ -342,7 +342,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <h5>
                                             Vision
                                         </h5>
-                                        <p>
+                                        <p class="text-justify">
                                             To be the premier construction company known for our relentless pursuit of
                                             innovation, quality craftsmanship, and client satisfaction. We envision a
                                             future where our diverse range of services, coupled with our commitment to
@@ -357,7 +357,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <h5>
                                             Mission
                                         </h5>
-                                        <p>
+                                        <p class="text-justify">
                                             MUHIZI DESIGNING AND CONSTRUCTION is dedicated to surpassing expectations
                                             with integrity, collaboration, and sustainability at the forefront. Our
                                             expertise spans construction, structural analysis, GIS, interior design, and
@@ -373,7 +373,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <h5>
                                             Objectives
                                         </h5>
-                                        <p>
+                                        <p class="text-justify">
                                             MUHIZI DESIGNING AND CONSTRUCTION embodies a client-centric ethos, leading
                                             with innovation and technology while maintaining excellence in design and
                                             construction, sustainability practices, and continuous learning and
@@ -401,7 +401,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <div class="heading_container">
                                 <h2><strong style="color:#004445;">CEO Remarks</strong></h2>
                             </div>
-                            <p class="detail_p_mt">
+                            <p class="detail_p_mt text-justify">
                                 As the CEO and Founder of MUHIZI DESIGNING AND CONSTRUCTION, I warmly invite you to
                                 explore our innovative projects, which embody craftsmanship, integrity, and client
                                 satisfaction. We are reshaping the construction industry with a steadfast commitment to
@@ -575,7 +575,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
                     </div>
                     <div class="col-md-5 mx-auto">
-                        <p class="detail_p_mt">
+                        <p class="detail_p_mt text-justify">
                             Welcome to MUHIZI DESIGNING AND CONSTRUCTION, where our dedication to serving your needs
                             promptly and precisely defines our success. With a rich heritage in the construction
                             industry, we excel in a wide spectrum of services, ranging from the construction of
