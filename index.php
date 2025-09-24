@@ -20,6 +20,46 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit;
     }
 
+<<<<<<< HEAD
+    // Check if database is connected
+    if (isset($db_connected) && $db_connected && $conn) {
+        // Insert into database
+        $sql = "INSERT INTO muhizi_form (name, email, subject, message) VALUES (?, ?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        if ($stmt) {
+            $stmt->bind_param("ssss", $name, $email, $subject, $message);
+            
+            if ($stmt->execute()) {
+                // Send email notification
+                $to = "samshakul@gmail.com";
+                $subjectMail = "New Contact Form Submission from " . $name;
+                $body = "
+                    <h3>New Contact Form Submission</h3>
+                    <p><strong>Name:</strong> $name</p>
+                    <p><strong>Email:</strong> $email</p>
+                    <p><strong>Subject:</strong> $subject</p>
+                    <p><strong>Message:</strong><br>$message</p>
+                ";
+
+                $headers = "MIME-Version: 1.0" . "\r\n";
+                $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+                $headers .= "From: no-reply@muhizi.com" . "\r\n"; 
+
+                if (mail($to, $subjectMail, $body, $headers)) {
+                    echo "<script>alert('Your message has been submitted successfully. A notification email has been sent.');</script>";
+                } else {
+                    echo "<script>alert('Your message was submitted, but the notification email failed to send.');</script>";
+                }
+            } else {
+                echo "Error: " . $stmt->error;
+            }
+            $stmt->close();
+        }
+    } else {
+        // Database not connected - show success message anyway for demo purposes
+        echo "<script>alert('Thank you for your message! We have received your inquiry and will get back to you soon. (Note: Database not connected - this is a demo message)');</script>";
+    }
+=======
     // Insert into database
     $sql = "INSERT INTO contact_form (name, email, subject, message) VALUES (?, ?, ?, ?)";
     $stmt = $conn->prepare($sql);
@@ -53,6 +93,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Close resources
     $stmt->close();
     $conn->close();
+>>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c
 }
 ?>
 
@@ -507,12 +548,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <div class="col-md-4">
                         <div class="training-card">
+<<<<<<< HEAD
+                            <img src="images/construction management.jpg" alt="Construction Management" class="card-img">
+                            <h4 class="card-title">Construction Management</h4>
+                            <div class="card-content">
+                                <p>The Construction Management Department provides comprehensive training in project planning, cost estimation, scheduling, quality control, and safety management for successful construction project delivery.</p>
+=======
                             <img src="asseta/images/gis.jpg" alt="GIS" class="card-img">
                             <h4 class="card-title">GIS and Remote Sensing</h4>
                             <div class="card-content">
                                 <p>The GIS and Remote Sensing Department integrates spatial data analysis with advanced
                                     technologies to address spatial challenges and drive sustainable development across
                                     sectors like urban planning and environmental conservation.</p>
+>>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c
                             </div>
                         </div>
                     </div>
@@ -777,8 +825,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <footer class="footer_section">
         <div class="container">
             <p>
+<<<<<<< HEAD
+                ©️ <span id="current-year">2024</span> All Rights Reserved.
+                Developed By <a href="https://uwaberatelesphore.netlify.app/">Telesphore Uwabera</a>
+=======
                 &copy; <span id="displayYear"></span> All Rights Reserved By
                 <a href="https://html.design/">Muhizi Construction & Design</a>
+>>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c
             </p>
         </div>
 
