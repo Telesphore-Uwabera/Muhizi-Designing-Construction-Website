@@ -1,10 +1,19 @@
 <?php
-// Database configuration
-<<<<<<< HEAD
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "somacvhe_muhizi";
+// Database configuration - Flexible for both local and hosted environments
+// Check if we're on localhost (XAMPP) or hosted server
+if ($_SERVER['HTTP_HOST'] == 'localhost' || strpos($_SERVER['HTTP_HOST'], 'localhost') !== false) {
+    // Local XAMPP configuration
+    $servername = "localhost";
+    $username = "root";
+    $password = "";
+    $dbname = "somacvhe_muhizi";
+} else {
+    // Hosted server configuration (adjust these values for your hosting provider)
+    $servername = "localhost"; // or your hosting provider's database server
+    $username = "somacvhe_muhizi"; // your hosting database username
+    $password = "your_hosting_password"; // your hosting database password
+    $dbname = "somacvhe_muhizi"; // your hosting database name
+}
 
 // Create connection with error handling
 try {
@@ -15,6 +24,8 @@ try {
         // If database connection fails, create a mock connection for development
         $conn = null;
         $db_connected = false;
+        // Log error for debugging (remove in production)
+        error_log("Database connection failed: " . $conn->connect_error);
     } else {
         // Set charset to utf8
         $conn->set_charset("utf8");
@@ -24,6 +35,8 @@ try {
     // If database connection fails, set connection to null
     $conn = null;
     $db_connected = false;
+    // Log error for debugging (remove in production)
+    error_log("Database connection exception: " . $e->getMessage());
 }
 
 // Function to safely execute database queries
@@ -52,23 +65,3 @@ function safe_query($sql, $params = []) {
     return false;
 }
 ?>
-=======
-define('DB_SERVER', 'localhost'); 
-define('DB_USER', 'root');        
-define('DB_PASS', '');            
-define('DB_NAME', 'somacvhe_muhizi');     
-
-// Create a connection
-$conn = mysqli_connect(DB_SERVER, DB_USER, DB_PASS, DB_NAME);
-
-// Check the connection
-if (mysqli_connect_errno()) {
-    echo "Failed to connect to MySQL: " . mysqli_connect_error();
-    exit; 
-}
-
-// Optional: Use UTF-8 encoding for the database connection
-mysqli_set_charset($conn, "utf8");
-
-?>
->>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c

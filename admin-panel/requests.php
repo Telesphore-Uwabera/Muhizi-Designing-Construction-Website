@@ -186,7 +186,7 @@ $result = mysqli_query($conn, $sql);
                                             echo '<td>' . htmlspecialchars($row['subject']) . '</td>';
                                             echo '<td>' . htmlspecialchars($row['message']) . '</td>';
                                             echo '<td>' . htmlspecialchars($row['submitted_at']) . '</td>';
-                                            echo '<td><a href="manage-enquiries.php?delete_id=' . $row['id'] . '"><span class="badge bg-danger">Delete</span></a></td>';
+                                            echo '<td><a href="requests.php?delete_id=' . $row['id'] . '"><span class="badge bg-danger">Delete</span></a></td>';
                                             echo '</tr>';
                                             $count++;
                                         }
