@@ -2,10 +2,22 @@
 function getYear() {
     var currentDate = new Date();
     var currentYear = currentDate.getFullYear();
-    document.querySelector("#displayYear").innerHTML = currentYear;
+    
+    // Try to find the current year element (check both possible IDs)
+    var displayYearElement = document.querySelector("#displayYear");
+    var currentYearElement = document.querySelector("#current-year");
+    
+    if (displayYearElement) {
+        displayYearElement.innerHTML = currentYear;
+    } else if (currentYearElement) {
+        currentYearElement.innerHTML = currentYear;
+    }
 }
 
-getYear();
+// Wait for DOM to be ready before executing
+document.addEventListener('DOMContentLoaded', function() {
+    getYear();
+});
 
 //service section owl carousel
 $(".service_owl-carousel").owlCarousel({
@@ -70,11 +82,15 @@ $('.owl-filter-bar').on('click', '.item', function (e) {
 })
 /** google_map js **/
 function myMap() {
-    var mapProp = {
-        center: new google.maps.LatLng(40.712775, -74.005973),
-        zoom: 18,
-    };
-    var map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
+    // Check if the map container exists before trying to create the map
+    var mapContainer = document.getElementById("googleMap");
+    if (mapContainer) {
+        var mapProp = {
+            center: new google.maps.LatLng(40.712775, -74.005973),
+            zoom: 18,
+        };
+        var map = new google.maps.Map(mapContainer, mapProp);
+    }
 }
 
 // nice select

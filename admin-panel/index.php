@@ -1,5 +1,51 @@
 
+<?php
+error_reporting(E_ALL);
+ini_set("display_errors", "1");
+include('includes/config.php');
 
+if (isset($_POST['login'])) {
+    // Sanitize user inputs
+    $username = mysqli_real_escape_string($conn, $_POST['username']);
+    $password = mysqli_real_escape_string($conn, $_POST['password']);
+
+    // You can add additional validation as needed
+    if (empty($username) || empty($password)) {
+        echo "<script>alert('Please enter both username and password!');</script>";
+        exit();
+    }
+
+    // Query the database to check if the user exists
+    $sql = "SELECT id, username, password FROM users WHERE username = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows === 1) {
+        $row = $result->fetch_assoc();
+
+        // Verify the hashed password
+        if (password_verify($password, $row['password'])) {
+            // Start a session and store user information
+            session_start();
+            $_SESSION['user_id'] = $row['id'];
+            $_SESSION['username'] = $row['username'];
+
+            // Redirect to a secure page after successful login
+            header("Location: dashboard.php");
+            exit();
+        } else {
+            echo "<script>alert('Incorrect password!');</script>";
+        }
+    } else {
+        echo "<script>alert('User not found!');</script>";
+    }
+
+    $stmt->close();
+    $conn->close();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
