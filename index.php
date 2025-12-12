@@ -5,7 +5,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 // Include database connection
-include('admin-panel/includes/config.php'); 
+include('config.php'); 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Sanitize inputs
@@ -20,7 +20,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit;
     }
 
-<<<<<<< HEAD
     // Check if database is connected
     if (isset($db_connected) && $db_connected && $conn) {
         // Insert into database
@@ -59,41 +58,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Database not connected - show success message anyway for demo purposes
         echo "<script>alert('Thank you for your message! We have received your inquiry and will get back to you soon. (Note: Database not connected - this is a demo message)');</script>";
     }
-=======
-    // Insert into database
-    $sql = "INSERT INTO contact_form (name, email, subject, message) VALUES (?, ?, ?, ?)";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("ssss", $name, $email, $subject, $message);
-
-    if ($stmt->execute()) {
-        // Send email notification
-        $to = "samshakul@gmail.com";
-        $subjectMail = "New Contact Form Submission from " . $name;
-        $body = "
-            <h3>New Contact Form Submission</h3>
-            <p><strong>Name:</strong> $name</p>
-            <p><strong>Email:</strong> $email</p>
-            <p><strong>Subject:</strong> $subject</p>
-            <p><strong>Message:</strong><br>$message</p>
-        ";
-
-        $headers = "MIME-Version: 1.0" . "\r\n";
-        $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
-        $headers .= "From: no-reply@muhizi.com" . "\r\n"; 
-
-        if (mail($to, $subjectMail, $body, $headers)) {
-            echo "<script>alert('Your message has been submitted successfully. A notification email has been sent.');</script>";
-        } else {
-            echo "<script>alert('Your message was submitted, but the notification email failed to send.');</script>";
-        }
-    } else {
-        echo "Error: " . $stmt->error;
-    }
-
-    // Close resources
-    $stmt->close();
-    $conn->close();
->>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c
 }
 ?>
 
@@ -299,7 +263,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </ol>
                 <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <img class="carousel-img" src="img/1.jpg" alt="Carousel Image">
+                        <img class="carousel-img" src="img/1.JPG" alt="Carousel Image">
                         <div class="carousel-caption">
                             <h4 class="animated fadeInRight outline-text1">Join us in shaping the skylines of tomorrow
                                 with innovation and precision.</h4>
@@ -307,7 +271,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
                     </div>
                     <div class="carousel-item">
-                        <img class="carousel-img" src="img/2.jpg" alt="Carousel Image">
+                        <img class="carousel-img" src="img/2.JPG" alt="Carousel Image">
                         <div class="carousel-caption">
                             <h4 class="animated fadeInRight outline-text1">Step into the realm of possibilities as we
                                 build your dreams from blueprint to reality</h4>
@@ -315,7 +279,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
                     </div>
                     <div class="carousel-item">
-                        <img class="carousel-img" src="img/3.jpg" alt="Carousel Image">
+                        <img class="carousel-img" src="img/3.JPG" alt="Carousel Image">
                         <div class="carousel-caption">
                             <h4 class="animated fadeInRight outline-text1">Welcome to a platform where visionary designs
                                 meet impeccable craftsmanship</h4>
@@ -548,19 +512,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <div class="col-md-4">
                         <div class="training-card">
-<<<<<<< HEAD
                             <img src="images/construction management.jpg" alt="Construction Management" class="card-img">
                             <h4 class="card-title">Construction Management</h4>
                             <div class="card-content">
                                 <p>The Construction Management Department provides comprehensive training in project planning, cost estimation, scheduling, quality control, and safety management for successful construction project delivery.</p>
-=======
-                            <img src="asseta/images/gis.jpg" alt="GIS" class="card-img">
-                            <h4 class="card-title">GIS and Remote Sensing</h4>
-                            <div class="card-content">
-                                <p>The GIS and Remote Sensing Department integrates spatial data analysis with advanced
-                                    technologies to address spatial challenges and drive sustainable development across
-                                    sectors like urban planning and environmental conservation.</p>
->>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c
                             </div>
                         </div>
                     </div>
@@ -825,13 +780,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <footer class="footer_section">
         <div class="container">
             <p>
-<<<<<<< HEAD
                 ©️ <span id="current-year">2024</span> All Rights Reserved.
                 Developed By <a href="https://uwaberatelesphore.netlify.app/">Telesphore Uwabera</a>
-=======
-                &copy; <span id="displayYear"></span> All Rights Reserved By
-                <a href="https://html.design/">Muhizi Construction & Design</a>
->>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c
             </p>
         </div>
 
@@ -871,7 +821,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <script src="js/custom.js"></script>
         <!-- Google Map -->
         <script
-            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap">
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap&loading=async">
         </script>
         <!-- End Google Map -->
         <script src="test/js/main.js"></script>

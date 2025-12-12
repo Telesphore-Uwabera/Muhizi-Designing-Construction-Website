@@ -5,7 +5,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 // Include database connection
-include('admin-panel/includes/config.php'); 
+include('config.php'); 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Sanitize inputs
@@ -20,39 +20,44 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit;
     }
 
-    // Insert into database
-    $sql = "INSERT INTO contact_form (name, email, subject, message) VALUES (?, ?, ?, ?)";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("ssss", $name, $email, $subject, $message);
+    // Check if database is connected
+    if (isset($db_connected) && $db_connected && $conn) {
+        // Insert into database
+        $sql = "INSERT INTO muhizi_form (name, email, subject, message) VALUES (?, ?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        if ($stmt) {
+            $stmt->bind_param("ssss", $name, $email, $subject, $message);
 
-    if ($stmt->execute()) {
-        // Send email notification
-        $to = "samshakul@gmail.com";
-        $subjectMail = "New Contact Form Submission from " . $name;
-        $body = "
-            <h3>New Contact Form Submission</h3>
-            <p><strong>Name:</strong> $name</p>
-            <p><strong>Email:</strong> $email</p>
-            <p><strong>Subject:</strong> $subject</p>
-            <p><strong>Message:</strong><br>$message</p>
-        ";
+            if ($stmt->execute()) {
+                // Send email notification
+                $to = "samshakul@gmail.com";
+                $subjectMail = "New Contact Form Submission from " . $name;
+                $body = "
+                    <h3>New Contact Form Submission</h3>
+                    <p><strong>Name:</strong> $name</p>
+                    <p><strong>Email:</strong> $email</p>
+                    <p><strong>Subject:</strong> $subject</p>
+                    <p><strong>Message:</strong><br>$message</p>
+                ";
 
-        $headers = "MIME-Version: 1.0" . "\r\n";
-        $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
-        $headers .= "From: no-reply@muhizi.com" . "\r\n"; 
+                $headers = "MIME-Version: 1.0" . "\r\n";
+                $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
+                $headers .= "From: no-reply@muhizi.com" . "\r\n"; 
 
-        if (mail($to, $subjectMail, $body, $headers)) {
-            echo "<script>alert('Your message has been submitted successfully. A notification email has been sent.');</script>";
-        } else {
-            echo "<script>alert('Your message was submitted, but the notification email failed to send.');</script>";
+                if (mail($to, $subjectMail, $body, $headers)) {
+                    echo "<script>alert('Your message has been submitted successfully. A notification email has been sent.');</script>";
+                } else {
+                    echo "<script>alert('Your message was submitted, but the notification email failed to send.');</script>";
+                }
+            } else {
+                echo "Error: " . $stmt->error;
+            }
+            $stmt->close();
         }
     } else {
-        echo "Error: " . $stmt->error;
+        // Database not connected - show success message anyway for demo purposes
+        echo "<script>alert('Thank you for your message! We have received your inquiry and will get back to you soon. (Note: Database not connected - this is a demo message)');</script>";
     }
-
-    // Close resources
-    $stmt->close();
-    $conn->close();
 }
 ?>
 
@@ -476,13 +481,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <footer class="footer_section">
             <div class="container">
                 <p>
-<<<<<<< HEAD
                     ©️ <span id="current-year">2024</span> All Rights Reserved.
                     Developed By <a href="https://uwaberatelesphore.netlify.app/">Telesphore Uwabera</a>
-=======
-                    &copy; <span id="displayYear"></span> All Rights Reserved By
-                    <a href="https://html.design/">Muhizi Construction & Design</a>
->>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c
                 </p>
             </div>
 
@@ -508,7 +508,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <script src="js/custom.js"></script>
             <!-- Google Map -->
             <script
-                src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap">
+                src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap&loading=async">
             </script>
             <!-- End Google Map -->
             <script src="test/js/main.js"></script>
