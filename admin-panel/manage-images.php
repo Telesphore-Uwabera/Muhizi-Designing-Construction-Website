@@ -192,11 +192,17 @@ $result = mysqli_query($conn, $sql);
                                     <?php 
     $count = 1;
     while ($row = mysqli_fetch_assoc($result)) {
+      // Extract relative path for admin panel (remove admin-panel/ prefix if present)
+      $displayPath = $row['image_path'];
+      if (strpos($displayPath, 'admin-panel/') === 0) {
+          $displayPath = str_replace('admin-panel/', '', $displayPath);
+      }
+      
       echo '<tr>';
       echo '<th scope="row">' . $count . '</th>';
-      echo '<td>' . $row['caption'] . '</td>';
-      echo '<td>' . $row['image_path'] . '</td>';
-      echo '<td>' . $row['uploaded_at'] . '</td>';
+      echo '<td>' . htmlspecialchars($row['caption']) . '</td>';
+      echo '<td><img src="' . htmlspecialchars($displayPath) . '" alt="' . htmlspecialchars($row['caption']) . '" style="max-width: 100px; max-height: 100px; object-fit: cover;"></td>';
+      echo '<td>' . htmlspecialchars($row['uploaded_at']) . '</td>';
       echo '<td><a href="manage-images.php?delete_id=' . $row['id'] . '"><span class="badge bg-danger">Delete</span></a></td>';
       echo '</tr>';
       $count++;

@@ -23,7 +23,7 @@ if (isset($_POST['submit'])) {
         $fileType = $_FILES['featureimage']['type'];
         $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
-        // Specify directory for uploaded images
+        // Specify directory for uploaded images (relative to admin-panel directory)
         $uploadDir = 'gallery/';
         $allowedExtensions = array('jpg', 'jpeg', 'png', 'gif');
 
@@ -32,11 +32,13 @@ if (isset($_POST['submit'])) {
             // Create a unique file name to prevent overwriting
             $newFileName = uniqid() . '.' . $fileExtension;
             $destPath = $uploadDir . $newFileName;
+            // Save full path including admin-panel/ for access from root directory
+            $dbPath = 'admin-panel/' . $destPath;
 
             // Attempt to move the file to the target directory
             if (move_uploaded_file($fileTmpPath, $destPath)) {
                 // SQL to insert the caption and image path into the gallery table
-                $sql = "INSERT INTO gallery (caption, image_path) VALUES ('$caption', '$destPath')";
+                $sql = "INSERT INTO gallery (caption, image_path) VALUES ('$caption', '$dbPath')";
 
                 if ($conn->query($sql) === TRUE) {
                     echo "Image uploaded and saved successfully!";

@@ -2,7 +2,7 @@
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
-include('admin-panel/includes/config.php');
+include('config.php');
 
 ?>
 
@@ -148,32 +148,90 @@ include('admin-panel/includes/config.php');
 
 
             <!-- New Photo Gallery Section (Dynamically fetched images from the gallery table) -->
-            <div id="photo-gallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div id="photo-gallery" class="row">
                 <?php
+                // Check if database connection exists
+                if (isset($db_connected) && $db_connected && $conn) {
+                    // Query to select images from the gallery table
+                    $sql = "SELECT id, caption, image_path FROM gallery ORDER BY uploaded_at DESC";
+                    $result = $conn->query($sql);
 
-      // Query to select images from the gallery table
-      $sql = "SELECT id, caption, image_path FROM gallery";
-      $result = $conn->query($sql);
+                    // Check if any rows are returned
+                    if ($result && $result->num_rows > 0) {
+                        while ($row = $result->fetch_assoc()) {
+                            $caption = htmlspecialchars($row['caption']);
+                            // Handle both new format (admin-panel/gallery/...) and old format (gallery/...)
+                            $imagePath = htmlspecialchars($row['image_path']);
+                            if (strpos($imagePath, 'admin-panel/') !== 0 && strpos($imagePath, '/') !== 0) {
+                                // Old format: prepend admin-panel/ for backward compatibility
+                                $imagePath = 'admin-panel/' . $imagePath;
+                            }
 
-      // Check if any rows are returned
-      if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
-          $caption = htmlspecialchars($row['caption']);
-          $imagePath = 'admin-panel/' . htmlspecialchars($row['image_path']);
-
-          echo '
-          <div class="gallery-item">
-            <img src="' . $imagePath . '" alt="' . $caption . '" class="w-32 h-32 object-cover mx-auto">
-            <p class="text-center mt-2">' . $caption . '</p>
-          </div>';
-        }
-      } else {
-        echo '<p>No images found in the gallery.</p>';
-      }
-
-      // Close the database connection
-      $conn->close();
-      ?>
+                            echo '
+                            <div class="col-md-3 col-sm-6 mb-4">
+                                <div class="gallery-item">
+                                    <img src="' . $imagePath . '" alt="' . $caption . '" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                                    <p class="text-center mt-2">' . $caption . '</p>
+                                </div>
+                            </div>';
+                        }
+                    } else {
+                        // Show sample gallery images when no database images are available
+                        echo '
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="gallery-item">
+                                <img src="img/1.JPG" alt="Sample Project 1" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                                <p class="text-center mt-2">Sample Project 1</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="gallery-item">
+                                <img src="img/2.JPG" alt="Sample Project 2" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                                <p class="text-center mt-2">Sample Project 2</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="gallery-item">
+                                <img src="img/3.JPG" alt="Sample Project 3" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                                <p class="text-center mt-2">Sample Project 3</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="gallery-item">
+                                <img src="img/4.jpg" alt="Sample Project 4" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                                <p class="text-center mt-2">Sample Project 4</p>
+                            </div>
+                        </div>';
+                    }
+                } else {
+                    // Show sample gallery images when database connection fails
+                    echo '
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="gallery-item">
+                            <img src="img/1.JPG" alt="Sample Project 1" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                            <p class="text-center mt-2">Sample Project 1</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="gallery-item">
+                            <img src="img/2.JPG" alt="Sample Project 2" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                            <p class="text-center mt-2">Sample Project 2</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="gallery-item">
+                            <img src="img/3.JPG" alt="Sample Project 3" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                            <p class="text-center mt-2">Sample Project 3</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="gallery-item">
+                            <img src="img/4.jpg" alt="Sample Project 4" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                            <p class="text-center mt-2">Sample Project 4</p>
+                        </div>
+                    </div>';
+                }
+                ?>
             </div>
 
         </div>
@@ -284,13 +342,8 @@ include('admin-panel/includes/config.php');
     <footer class="footer_section">
         <div class="container">
             <p>
-<<<<<<< HEAD
                 ©️ <span id="current-year">2024</span> All Rights Reserved.
                 Developed By <a href="https://uwaberatelesphore.netlify.app/">Telesphore Uwabera</a>
-=======
-                &copy; <span id="displayYear"></span> All Rights Reserved By
-                <a href="https://html.design/">Muhizi Construction & Design</a>
->>>>>>> 020b3c70f498519609bafd2772e24c012d77b89c
             </p>
         </div>
     </footer>
@@ -316,7 +369,7 @@ include('admin-panel/includes/config.php');
     <!-- jQuery and Bootstrap JS -->
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap&loading=async">
     </script>
     <!-- End Google Map -->
 </body>
