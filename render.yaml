@@ -1,0 +1,14 @@
+# Render Blueprint — Web Service for Node API + static site from one repo.
+# https://render.com/docs/blueprint-spec
+#
+# After first deploy, set environment variables in the Render dashboard
+# (MongoDB, Cloudinary, SESSION_SECRET, CORS_ORIGIN if using Netlify for HTML).
+
+services:
+  - type: web
+    name: muhizi-site
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix server && npm run build --prefix server
+    startCommand: npm start
+    healthCheckPath: /

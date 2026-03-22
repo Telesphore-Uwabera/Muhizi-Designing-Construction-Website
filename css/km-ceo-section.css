@@ -274,6 +274,16 @@
 }
 
 @media (max-width: 991.98px) {
+  /*
+   * Desktop uses a large negative margin to tuck CEO under the long scroll-portal track.
+   * On compact, values are short stacked panels — reset margin or the CEO band covers card 04.
+   */
+  .page-home .km-ceo-section {
+    margin-top: 0;
+    z-index: 1;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.35);
+  }
+
   .page-home .km-ceo-portrait {
     margin-top: 2rem;
   }

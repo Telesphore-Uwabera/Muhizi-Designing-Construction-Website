@@ -21,6 +21,31 @@ body.km-menu-open {
   overflow: hidden;
 }
 
+/*
+ * Menu open: remove all header chrome (logo, MENU, hamburger) so nothing bleeds through
+ * the overlay — fixed header + filter/drop-shadow can stack above the dimmer on some GPUs.
+ * Close the menu via overlay “Close”, Escape, or a nav link.
+ */
+body.km-menu-open .header_section {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Belt-and-suspenders (e.g. if header markup changes) */
+body.km-menu-open .header_section .km-hero-nav-brand,
+body.km-menu-open .header_section a.navbar-brand.km-hero-nav-brand {
+  display: none !important;
+}
+
+/* No logo in overlay top bar either — “Home” remains in the nav list */
+body.km-menu-open .km-fullmenu__logo {
+  display: none !important;
+}
+
+body.km-menu-open .km-fullmenu__topbar {
+  justify-content: flex-end;
+}
+
 /* Logo + Close — one row at top of overlay */
 .km-fullmenu__topbar {
   position: fixed;

@@ -27,34 +27,36 @@
 
 /* Small / medium: longer scroll distance + calmer inner layout so titles read before the next scene */
 @media (max-width: 991.98px) {
-  .page-home .km-value-scene {
-    min-height: 240vh;
+  /* Slightly shorter track so portal + text finish before the scene scrolls mostly off-screen. */
+  .page-home .km-value-scene:not(.km-value-scene--static) {
+    min-height: 210vh;
   }
 
-  .page-home .km-value-scene--extended {
-    min-height: 600vh;
+  .page-home .km-value-scene--extended:not(.km-value-scene--static) {
+    min-height: 520vh;
   }
 
-  .page-home .km-value-scene__portal {
+  /* Scroll-portal tuning only if non-static (compact normally uses stacked panels). */
+  .page-home .km-value-scene:not(.km-value-scene--static) .km-value-scene__portal {
     padding: clamp(1.1rem, 4vw, 1.75rem) clamp(0.85rem, 4vw, 1.5rem);
     align-items: flex-start;
     padding-top: clamp(4.5rem, 14vh, 7rem);
   }
 
-  .page-home .km-value-scene__inner {
+  .page-home .km-value-scene:not(.km-value-scene--static) .km-value-scene__inner {
     max-width: 100%;
   }
 
-  .page-home .km-value-scene__header {
+  .page-home .km-value-scene:not(.km-value-scene--static) .km-value-scene__header {
     margin-bottom: clamp(0.85rem, 3vw, 1.35rem);
   }
 
-  .page-home .km-value-scene__title {
+  .page-home .km-value-scene:not(.km-value-scene--static) .km-value-scene__title {
     font-size: clamp(1.45rem, 6.5vw, 2.35rem);
     line-height: 1.12;
   }
 
-  .page-home .km-value-scene__lead {
+  .page-home .km-value-scene:not(.km-value-scene--static) .km-value-scene__lead {
     font-size: clamp(0.9rem, 3.6vw, 1.05rem);
     line-height: 1.6;
     margin-bottom: clamp(1rem, 3vw, 1.5rem);
@@ -353,5 +355,225 @@
 
 .page-home .km-value-scene.km-value-scene--static .km-value-card {
   transform: none !important;
+}
+
+/*
+ * Compact / medium: stacked editorial panels (no portal mask).
+ * All four blocks stay in the document; IO adds .km-value-scene--io-visible for a short entrance.
+ */
+@media (max-width: 991.98px) {
+  .page-home .km-values-section {
+    counter-reset: kmvaluestep;
+    position: relative;
+    z-index: 2;
+    padding: clamp(0.75rem, 3vw, 1.25rem) 0 clamp(2.75rem, 9vw, 4.25rem);
+    background: linear-gradient(180deg, #010101 0%, #0b0e14 42%, #050508 100%);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static {
+    counter-increment: kmvaluestep;
+    margin-bottom: clamp(1.35rem, 4vw, 2rem);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static:last-child {
+    margin-bottom: 0;
+  }
+
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__sticky {
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__portal {
+    min-height: 0;
+    position: relative;
+    overflow: visible;
+    margin: 0 auto;
+    width: calc(100% - clamp(1.25rem, 5vw, 2rem));
+    max-width: 26.5rem;
+    padding: clamp(1.35rem, 4.5vw, 1.85rem) clamp(1.1rem, 4vw, 1.5rem) clamp(1.5rem, 5vw, 2rem);
+    border-radius: 22px;
+  }
+
+  .page-home .km-value-scene.km-value-scene--static.km-value-scene--light .km-value-scene__portal {
+    background: linear-gradient(165deg, #ffffff 0%, #f4f6fa 100%);
+    color: #0a0a0a;
+    box-shadow:
+      0 4px 0 rgba(0, 123, 255, 0.35),
+      0 24px 48px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static.km-value-scene--dark .km-value-scene__portal {
+    background: linear-gradient(160deg, #12141a 0%, #0a0c10 100%);
+    color: #f0f2f5;
+    box-shadow:
+      0 0 0 1px rgba(0, 123, 255, 0.22),
+      0 20px 56px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Step index — all four sections stay visible in sequence */
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__portal::before {
+    content: counter(kmvaluestep, decimal-leading-zero);
+    position: absolute;
+    top: clamp(0.85rem, 3vw, 1.1rem);
+    right: clamp(0.85rem, 3vw, 1.1rem);
+    font-family: var(--md-font-body), "Outfit", sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    padding: 0.4rem 0.55rem;
+    border-radius: 8px;
+    z-index: 2;
+  }
+
+  .page-home .km-value-scene.km-value-scene--static.km-value-scene--light .km-value-scene__portal::before {
+    color: #007bff;
+    background: rgba(0, 123, 255, 0.1);
+    border: 1px solid rgba(0, 123, 255, 0.25);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static.km-value-scene--dark .km-value-scene__portal::before {
+    color: #7eb8ff;
+    background: rgba(0, 123, 255, 0.12);
+    border: 1px solid rgba(77, 163, 255, 0.35);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__header {
+    text-align: left;
+    padding-right: 3.25rem;
+    margin-bottom: clamp(0.75rem, 2.5vw, 1.1rem);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__title,
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__lead {
+    text-align: left;
+  }
+
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__lead {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: none;
+    font-size: clamp(0.88rem, 3.4vw, 1.02rem);
+    line-height: 1.62;
+    margin-bottom: clamp(0.95rem, 3vw, 1.35rem);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__title {
+    font-size: clamp(1.32rem, 6.2vw, 2rem);
+    line-height: 1.1;
+  }
+
+  .page-home .km-value-scene.km-value-scene--static .km-value-cards {
+    text-align: left;
+  }
+
+  /*
+   * Scroll-triggered entrance (IO → .km-value-scene--io-visible on each scene):
+   * Card shell: zoom + fade. Inner: staggered fade + directional motion.
+   */
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__portal {
+    opacity: 0;
+    transform: scale(0.88) translate3d(0, 36px, 0);
+    transform-origin: 50% 60%;
+    transition:
+      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.65s ease;
+  }
+
+  .page-home .km-value-scene.km-value-scene--static.km-value-scene--io-visible .km-value-scene__portal {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  /* 01 — zoom from left + slight tilt */
+  .page-home .km-values-section > .km-value-scene:nth-child(1).km-value-scene--static .km-value-scene__portal {
+    transform: scale(0.86) translate3d(-28px, 32px, 0) rotate(-2deg);
+    transform-origin: 20% 50%;
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-child(1).km-value-scene--static.km-value-scene--io-visible .km-value-scene__portal {
+    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  /* 02 — zoom from right + opposite tilt */
+  .page-home .km-values-section > .km-value-scene:nth-child(2).km-value-scene--static .km-value-scene__portal {
+    transform: scale(0.86) translate3d(28px, 32px, 0) rotate(2deg);
+    transform-origin: 80% 50%;
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-child(2).km-value-scene--static.km-value-scene--io-visible .km-value-scene__portal {
+    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  /* 03 — deeper zoom (pop) from below */
+  .page-home .km-values-section > .km-value-scene:nth-child(3).km-value-scene--static .km-value-scene__portal {
+    transform: scale(0.82) translate3d(0, 48px, 0);
+    transform-origin: 50% 80%;
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-child(3).km-value-scene--static.km-value-scene--io-visible .km-value-scene__portal {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  /* 04 — gentle rise + zoom */
+  .page-home .km-values-section > .km-value-scene:nth-child(4).km-value-scene--static .km-value-scene__portal {
+    transform: scale(0.9) translate3d(0, 44px, 0);
+    transform-origin: 50% 100%;
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-child(4).km-value-scene--static.km-value-scene--io-visible .km-value-scene__portal {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static .km-value-scene__inner {
+    opacity: 0;
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--km-value-inner-delay, 0.14s),
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--km-value-inner-delay, 0.14s);
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-child(1).km-value-scene--static .km-value-scene__inner {
+    --km-value-inner-delay: 0.1s;
+    transform: translate3d(-20px, 12px, 0) scale(0.96);
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-child(2).km-value-scene--static .km-value-scene__inner {
+    --km-value-inner-delay: 0.12s;
+    transform: translate3d(20px, 12px, 0) scale(0.96);
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-child(3).km-value-scene--static .km-value-scene__inner {
+    --km-value-inner-delay: 0.14s;
+    transform: translate3d(0, 20px, 0) scale(0.94);
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-child(4).km-value-scene--static .km-value-scene__inner {
+    --km-value-inner-delay: 0.16s;
+    transform: translate3d(0, 24px, 0) scale(0.95);
+  }
+
+  .page-home .km-value-scene.km-value-scene--static.km-value-scene--io-visible .km-value-scene__inner {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-home .km-value-scene.km-value-scene--static .km-value-scene__portal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .page-home .km-value-scene.km-value-scene--static .km-value-scene__inner {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
 }
 

@@ -116,12 +116,13 @@
 
     <!-- Template Main JS File -->
     <script src="assets/js/main.js"></script>
+    <script src="../js/muhizi-runtime-config.js"></script>
     <script>
       document.getElementById("loginForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         var u = document.getElementById("yourUsername").value;
         var p = document.getElementById("yourPassword").value;
-        var r = await fetch("/api/auth/login", {
+        var r = await fetch(muhiziApiUrl("/api/auth/login"), {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },

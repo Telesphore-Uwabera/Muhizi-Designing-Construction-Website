@@ -10,25 +10,136 @@
     scenes[si]._portal = scenes[si].querySelector(".km-value-scene__portal");
   }
 
+  function enableStaticScenes() {
+    for (var j = 0; j < scenes.length; j++) {
+      scenes[j].classList.add("km-value-scene--static");
+      if (scenes[j]._portal) {
+        scenes[j]._portal.style.clipPath = "none";
+        scenes[j]._portal.style.webkitClipPath = "none";
+      }
+      scenes[j].style.setProperty("--content-op", "1");
+      scenes[j].style.setProperty("--content-y", "0px");
+    }
+  }
+
+  function disableStaticScenes() {
+    for (var k = 0; k < scenes.length; k++) {
+      scenes[k].classList.remove("km-value-scene--static");
+    }
+  }
+
+  var ioStack = null;
+
+  /** After section is in view, wait before playing entrance (keeps panels hidden until scroll + delay). */
+  var COMPACT_REVEAL_DELAY_MS = 2000;
+
+  function clearSceneRevealTimer(scene) {
+    if (scene._kmRevealTimer) {
+      clearTimeout(scene._kmRevealTimer);
+      scene._kmRevealTimer = null;
+    }
+  }
+
+  function scheduleSceneReveal(scene) {
+    clearSceneRevealTimer(scene);
+    scene._kmRevealTimer = setTimeout(function () {
+      scene._kmRevealTimer = null;
+      scene.classList.add("km-value-scene--io-visible");
+    }, COMPACT_REVEAL_DELAY_MS);
+  }
+
+  function stopCompactStackObserver() {
+    if (ioStack) {
+      ioStack.disconnect();
+      ioStack = null;
+    }
+    for (var r = 0; r < scenes.length; r++) {
+      clearSceneRevealTimer(scenes[r]);
+      scenes[r].classList.remove("km-value-scene--io-visible");
+    }
+  }
+
+  /** One-time fade/slide when each panel crosses the viewport (compact only; no scroll-scrub). */
+  function startCompactStackObserver() {
+    stopCompactStackObserver();
+    if (!("IntersectionObserver" in window)) {
+      for (var z = 0; z < scenes.length; z++) {
+        scheduleSceneReveal(scenes[z]);
+      }
+      return;
+    }
+    ioStack = new IntersectionObserver(
+      function (entries) {
+        for (var e = 0; e < entries.length; e++) {
+          if (entries[e].isIntersecting) {
+            scheduleSceneReveal(entries[e].target);
+            ioStack.unobserve(entries[e].target);
+          }
+        }
+      },
+      {
+        root: null,
+        /* Bottom inset helps card 04 fire before it sits flush with the next section */
+        rootMargin: "-2% 0px 8% 0px",
+        threshold: [0, 0.08, 0.18],
+      }
+    );
+    for (var s = 0; s < scenes.length; s++) {
+      if (scenes[s].classList.contains("km-value-scene--static")) {
+        ioStack.observe(scenes[s]);
+      }
+    }
+    /* IO sometimes skips elements already on screen at load — same delay applies */
+    requestAnimationFrame(function () {
+      var vh = window.innerHeight || 0;
+      for (var t = 0; t < scenes.length; t++) {
+        if (!scenes[t].classList.contains("km-value-scene--static")) continue;
+        if (scenes[t].classList.contains("km-value-scene--io-visible")) continue;
+        var rect = scenes[t].getBoundingClientRect();
+        if (rect.top < vh * 0.9 && rect.bottom > vh * 0.08) {
+          scheduleSceneReveal(scenes[t]);
+          ioStack.unobserve(scenes[t]);
+        }
+      }
+    });
+  }
+
+  var mqCompact = window.matchMedia("(max-width: 991.98px)");
+  var mqReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (mqReduceMotion.matches) {
+    enableStaticScenes();
+    return;
+  }
+
   /** 0–1 from smoothed radius state (matches former 10% → 142% circle) */
-  function openNormalized(sPct) {
+  function openNormalized(sPct, compact) {
     var o = (sPct - 10) / 132;
-    return Math.max(0, Math.min(1, o));
+    o = Math.max(0, Math.min(1, o));
+    /* Compact: open the mask sooner so content isn’t trapped in a tiny window while most of the viewport stays black. */
+    if (compact) {
+      o = Math.min(1, o * 1.38);
+    }
+    return o;
   }
 
   /**
    * Scroll-driven mask: circle, ellipse, rhombus (diamond), or 5-point star.
    * Near full open, use none so rectangles (diamond/star) don’t leave corner gaps.
    */
-  function clipPathFor(shape, open) {
+  function clipPathFor(shape, open, compact) {
     if (open >= 0.93) return "none";
-    var g = 8 + open * 124;
+    var gSpan = compact ? 102 : 124;
+    var g = 8 + open * gSpan;
     var s = (shape || "circle").toLowerCase();
     if (s === "ellipse") {
-      return "ellipse(" + (g * 1.06).toFixed(2) + "% " + (g * 0.7).toFixed(2) + "% at 50% 45%)";
+      var ex = compact ? 0.92 : 1.06;
+      var ey = compact ? 0.62 : 0.7;
+      return "ellipse(" + (g * ex).toFixed(2) + "% " + (g * ey).toFixed(2) + "% at 50% 45%)";
     }
     if (s === "rhombus" || s === "diamond") {
-      var o = 50 * open;
+      var half = compact ? 36 : 50;
+      var o = half * open;
       return (
         "polygon(50% " +
         (50 - o).toFixed(2) +
@@ -44,7 +155,8 @@
     if (s === "star") {
       var cx = 50;
       var cy = 45;
-      var R = 58 * open;
+      /* Smaller star on narrow screens — less of the viewport washed out by one shape. */
+      var R = (compact ? 40 : 58) * open;
       var r = R * 0.42;
       var pts = [];
       for (var i = 0; i < 10; i++) {
@@ -63,8 +175,9 @@
     var portal = scene._portal;
     if (!portal) return;
     var shape = scene.getAttribute("data-portal-shape") || "circle";
-    var open = openNormalized(scene._sPct);
-    var cp = clipPathFor(shape, open);
+    var compact = isCompactViewport();
+    var open = openNormalized(scene._sPct, compact);
+    var cp = clipPathFor(shape, open, compact);
     portal.style.clipPath = cp;
     portal.style.webkitClipPath = cp;
   }
@@ -94,8 +207,8 @@
     var compact = isCompactViewport();
     /* Desktop: text fades in over most of the track. Compact: appear sooner and hit full opacity earlier
        so headings stay readable before scroll moves on (fast thumb flicks + lerp lag). */
-    var cStart = compact ? 0.04 : 0.16;
-    var cFull = compact ? 0.38 : 1;
+    var cStart = compact ? 0.02 : 0.16;
+    var cFull = compact ? 0.3 : 1;
     var cProg;
     if (p <= cStart) {
       cProg = 0;
@@ -104,7 +217,7 @@
     } else {
       cProg = (p - cStart) / (cFull - cStart);
     }
-    var yMax = compact ? 12 : 18;
+    var yMax = compact ? 10 : 18;
     var cY = (1 - cProg) * yMax;
     return { pct: pct, cOp: cProg, cY: cY };
   }
@@ -162,7 +275,7 @@
   }
 
   var LERP_DESKTOP = 0.11;
-  var LERP_COMPACT = 0.28;
+  var LERP_COMPACT = 0.36;
   var EPS = 0.04;
   var rafId = null;
 
@@ -212,22 +325,27 @@
     }
   }
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (var j = 0; j < scenes.length; j++) {
-      scenes[j].classList.add("km-value-scene--static");
-      if (scenes[j]._portal) {
-        scenes[j]._portal.style.clipPath = "none";
-        scenes[j]._portal.style.webkitClipPath = "none";
+  function syncLayoutMode() {
+    if (mqCompact.matches) {
+      enableStaticScenes();
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
       }
-      scenes[j].style.setProperty("--content-op", "1");
-      scenes[j].style.setProperty("--content-y", "0px");
+      startCompactStackObserver();
+    } else {
+      stopCompactStackObserver();
+      disableStaticScenes();
+      kick();
     }
-    return;
   }
+
+  mqCompact.addEventListener("change", syncLayoutMode);
 
   window.addEventListener(
     "scroll",
     function () {
+      if (mqCompact.matches) return;
       var y = window.pageYOffset || 0;
       if (y !== lastScrollY) {
         scrollSign = y > lastScrollY ? 1 : -1;
@@ -237,6 +355,8 @@
     },
     { passive: true }
   );
-  window.addEventListener("resize", kick);
-  kick();
+  window.addEventListener("resize", function () {
+    if (!mqCompact.matches) kick();
+  });
+  syncLayoutMode();
 })();

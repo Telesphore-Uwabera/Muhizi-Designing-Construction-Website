@@ -1,4 +1,12 @@
 (function () {
+  function apiUrl(p) {
+    if (typeof muhiziApiUrl === "function") return muhiziApiUrl(p);
+    return p.charAt(0) === "/" ? p : "/" + p;
+  }
+  function apiCreds() {
+    return typeof window !== "undefined" && window.MUHIZI_API_BASE ? "include" : "same-origin";
+  }
+
   function escapeHtml(s) {
     const d = document.createElement("div");
     d.textContent = s;
@@ -130,7 +138,7 @@
     var el = document.getElementById(containerId);
     if (!el) return;
     try {
-      var r = await fetch("/api/projects?limit=6", { credentials: "same-origin" });
+      var r = await fetch(apiUrl("/api/projects?limit=6"), { credentials: apiCreds() });
       if (!r.ok) throw new Error("bad response");
       var data = await r.json();
       var projects = data.projects || [];
@@ -163,7 +171,7 @@
     var el = document.getElementById(containerId);
     if (!el) return;
     try {
-      var r = await fetch("/api/projects?limit=6", { credentials: "same-origin" });
+      var r = await fetch(apiUrl("/api/projects?limit=6"), { credentials: apiCreds() });
       if (!r.ok) throw new Error("bad response");
       var data = await r.json();
       var projects = data.projects || [];
@@ -199,7 +207,7 @@
     var el = document.getElementById(containerId);
     if (!el) return;
     try {
-      var r = await fetch("/api/gallery", { credentials: "same-origin" });
+      var r = await fetch(apiUrl("/api/gallery"), { credentials: apiCreds() });
       if (!r.ok) throw new Error("bad response");
       var data = await r.json();
       var items = data.items || [];
@@ -249,10 +257,10 @@
         btn.textContent = "Sending…";
       }
       try {
-        var r = await fetch("/api/contact", {
+        var r = await fetch(apiUrl("/api/contact"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          credentials: "same-origin",
+          credentials: apiCreds(),
           body: JSON.stringify(payload),
         });
         var body = await r.json().catch(function () {

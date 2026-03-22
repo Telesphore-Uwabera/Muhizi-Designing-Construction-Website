@@ -72,8 +72,33 @@ declare module "express-session" {
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
+/** Exact origin of static site when API is on another host (e.g. Netlify → Render). Enables CORS + cross-site session cookies. */
+const corsOrigin = (process.env.CORS_ORIGIN || "").trim();
+
+function envTruthy(name: string): boolean {
+  const v = String(process.env[name] ?? "").trim().toLowerCase();
+  return v === "1" || v === "true" || v === "yes";
+}
+
+/** Browse static pages locally without MongoDB; all /api/* respond with 503. */
+const devStaticOnly = envTruthy("DEV_STATIC_ONLY");
 
 app.set("trust proxy", 1);
+
+if (corsOrigin) {
+  app.use((req, res, next) => {
+    const origin = req.get("origin");
+    if (origin === corsOrigin) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Access-Control-Allow-Credentials", "true");
+    }
+    res.setHeader("Access-Control-Allow-Methods", "GET,POST,DELETE,OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    if (req.method === "OPTIONS") return res.sendStatus(204);
+    next();
+  });
+}
+
 app.use(cookieParser());
 app.use(express.json());
 app.use(
@@ -85,7 +110,7 @@ app.use(
     cookie: {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: corsOrigin ? "none" : "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     },
   })
@@ -96,6 +121,15 @@ function requireAdmin(req: express.Request, res: express.Response, next: express
     return res.status(401).json({ error: "Unauthorized" });
   }
   next();
+}
+
+if (devStaticOnly) {
+  app.use("/api", (_req, res) => {
+    res.status(503).json({
+      error:
+        "API unavailable in DEV_STATIC_ONLY mode. Set MONGODB_URI in server/.env and remove DEV_STATIC_ONLY to enable the API.",
+    });
+  });
 }
 
 /** Public API */
@@ -356,15 +390,20 @@ app.use(
 );
 
 async function main() {
-  try {
-    await connectDb();
-    console.log("[muhizi] Connected to MongoDB");
-  } catch (e) {
-    console.error(e);
-    process.exit(1);
+  if (devStaticOnly) {
+    console.warn(
+      "[muhizi] DEV_STATIC_ONLY: skipping MongoDB. Serving static site only; all /api/* return 503."
+    );
+  } else {
+    try {
+      await connectDb();
+      console.log("[muhizi] Connected to MongoDB");
+    } catch (e) {
+      console.error(e);
+      process.exit(1);
+    }
+    await ensureAdminUser();
   }
-
-  await ensureAdminUser();
 
   app.listen(PORT, () => {
     const site = process.env.PUBLIC_SITE_URL || "";

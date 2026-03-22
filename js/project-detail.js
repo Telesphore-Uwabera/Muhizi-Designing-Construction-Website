@@ -1,6 +1,14 @@
 (function () {
   "use strict";
 
+  function apiUrl(p) {
+    if (typeof muhiziApiUrl === "function") return muhiziApiUrl(p);
+    return p.charAt(0) === "/" ? p : "/" + p;
+  }
+  function apiCreds() {
+    return typeof window !== "undefined" && window.MUHIZI_API_BASE ? "include" : "same-origin";
+  }
+
   function getQueryId() {
     var p = new URLSearchParams(window.location.search);
     return (p.get("id") || "").trim();
@@ -14,14 +22,14 @@
     var id = getQueryId();
     if (!id || !/^[a-f0-9]{24}$/i.test(id)) {
       root.innerHTML =
-        '<p class="km-project-detail__error">No project selected. <a href="architecture">Back to gallery</a></p>';
+        '<p class="km-project-detail__error">No project selected. <a href="architecture.html">Back to gallery</a></p>';
       if (titleEl) titleEl.textContent = "Project";
       return;
     }
 
     root.innerHTML = '<p class="km-project-detail__loading">Loading…</p>';
 
-    fetch("/api/projects/" + encodeURIComponent(id), { credentials: "same-origin" })
+    fetch(apiUrl("/api/projects/" + encodeURIComponent(id)), { credentials: apiCreds() })
       .then(function (r) {
         return r.json().then(function (j) {
           return { ok: r.ok, j: j };
@@ -30,7 +38,7 @@
       .then(function (x) {
         if (!x.ok) {
           root.innerHTML =
-            '<p class="km-project-detail__error">Project not found. <a href="architecture">Back to gallery</a></p>';
+            '<p class="km-project-detail__error">Project not found. <a href="architecture.html">Back to gallery</a></p>';
           if (titleEl) titleEl.textContent = "Project";
           return;
         }
@@ -68,14 +76,14 @@
         var back = document.createElement("p");
         back.className = "km-project-detail__back";
         var a = document.createElement("a");
-        a.href = "architecture";
+        a.href = "architecture.html";
         a.textContent = "← Architectural gallery";
         back.appendChild(a);
         root.appendChild(back);
       })
       .catch(function () {
         root.innerHTML =
-          '<p class="km-project-detail__error">Could not load project. <a href="architecture">Back to gallery</a></p>';
+          '<p class="km-project-detail__error">Could not load project. <a href="architecture.html">Back to gallery</a></p>';
       });
   });
 })();

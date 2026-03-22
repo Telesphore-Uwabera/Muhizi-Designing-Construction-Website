@@ -7,8 +7,9 @@
 </head>
 <body>
   <p>Signing out… <a href="index.html">Continue</a></p>
+  <script src="../js/muhizi-runtime-config.js"></script>
   <script>
-    fetch("/api/auth/logout", { method: "POST", credentials: "include" }).finally(function () {
+    fetch(muhiziApiUrl("/api/auth/logout"), { method: "POST", credentials: "include" }).finally(function () {
       window.location.replace("index.html");
     });
   </script>
