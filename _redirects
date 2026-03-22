@@ -7,3 +7,6 @@
 /service      /service.html      200
 /privacy      /privacy.html      200
 /project      /project.html      200
+# Admin UI is in admin-panel/ (301 so CSS/JS relative paths stay correct).
+/admin        /admin-panel/  301
+/admin/       /admin-panel/  301

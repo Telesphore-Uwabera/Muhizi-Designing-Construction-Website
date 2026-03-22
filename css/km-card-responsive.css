@@ -100,7 +100,8 @@
   line-height: 1.3;
 }
 
-.page-training .training-card .card-content p {
+.page-training .training-card .card-content p,
+.page-training .training-card .training-card__desc {
   font-size: clamp(0.86rem, 2.1vw, 1rem) !important;
   line-height: 1.65;
 }
