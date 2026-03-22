@@ -5,6 +5,8 @@ const gallerySchema = new mongoose.Schema({
   description: { type: String, default: "" },
   /** Same non-empty slug on multiple uploads groups them into one project on the site */
   projectSlug: { type: String, default: null, index: true },
+  /** Gallery filter / classification (e.g. Residential, Commercial) */
+  category: { type: String, default: "", trim: true, index: true },
   url: { type: String, required: true },
   publicId: { type: String, required: true },
   uploadedAt: { type: Date, default: Date.now },

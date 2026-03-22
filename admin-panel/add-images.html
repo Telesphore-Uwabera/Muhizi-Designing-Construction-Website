@@ -10,11 +10,10 @@
     <meta content="" name="description" />
     <meta content="" name="keywords" />
 
-    <!-- Favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="manifest" href="site.webmanifest">
+    <!-- Same favicon as public site -->
+    <link rel="shortcut icon" href="../assets/images/logo.png" type="image/png">
+    <link rel="icon" href="../assets/images/logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/images/logo.png">
 
     <!-- Google Fonts -->
     <link href="https://fonts.gstatic.com" rel="preconnect" />
@@ -38,6 +37,7 @@
 
     <!-- Template Main CSS File -->
     <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="assets/css/muhizi-admin-brand.css" rel="stylesheet" />
 
 </head>
 
@@ -152,19 +152,36 @@
                                     <input type="text" class="form-control" id="caption" name="caption" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="description">Project description (optional)</label>
-                                    <textarea class="form-control" id="description" name="description" rows="4"
-                                        placeholder="Shown on the project page. You can add this on the first photo only, or repeat on each image in the same project."></textarea>
+                                    <label for="description">Project description</label>
+                                    <textarea class="form-control" id="description" name="description" rows="4" required
+                                        placeholder="Shown below images on the public project page."></textarea>
+                                    <small class="form-text text-muted">Required. This text appears on the project detail page under the gallery.</small>
                                 </div>
                                 <div class="form-group">
-                                    <label for="projectSlug">Project group ID (optional)</label>
-                                    <input type="text" class="form-control" id="projectSlug" name="projectSlug"
-                                        placeholder="e.g. villa-kigali — use the same value on every photo for one project">
-                                    <small class="form-text text-muted">Leave empty for a single-image project. Same ID on multiple uploads groups them into one gallery card and one project page.</small>
+                                    <label for="projectSlug">Project group ID</label>
+                                    <input type="text" class="form-control" id="projectSlug" name="projectSlug" required
+                                        placeholder="e.g. villa-kigali — same value for every upload in this project">
+                                    <small class="form-text text-muted">Required. Use one shared ID for all photos in the same project (single- or multi-image). It also appears in the project URL when you use slug links.</small>
                                 </div>
                                 <div class="form-group">
-                                    <label for="image">Gallery Image</label>
-                                    <input class="form-control" id="image" name="image" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required />
+                                    <label for="category">Category</label>
+                                    <input type="text" class="form-control" id="category" name="category" required
+                                        placeholder="e.g. Residential, Commercial, Interior"
+                                        list="gallery-category-suggestions">
+                                    <datalist id="gallery-category-suggestions">
+                                        <option value="Residential"></option>
+                                        <option value="Commercial"></option>
+                                        <option value="Interior"></option>
+                                        <option value="Infrastructure"></option>
+                                        <option value="Landscape"></option>
+                                        <option value="Renovation"></option>
+                                    </datalist>
+                                    <small class="form-text text-muted">Required. Use the same category on every upload in a project group so gallery filters stay consistent.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="images">Gallery images</label>
+                                    <input class="form-control" id="images" name="images" type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple required />
+                                    <small class="form-text text-muted">Required — select one or more images (Ctrl/Cmd+click or Shift+click). All share the same title, description, group ID, and category.</small>
                                 </div>
                                 <button type="submit" class="btn btn-primary">Publish</button>
                             </form>
@@ -199,19 +216,43 @@
       requireAdmin().catch(function () { window.location.href = "index.html"; });
       document.getElementById("uploadForm").addEventListener("submit", function (e) {
         e.preventDefault();
+        var cap = document.getElementById("caption").value.trim();
+        var desc = document.getElementById("description").value.trim();
+        var slug = document.getElementById("projectSlug").value.trim();
+        var cat = document.getElementById("category").value.trim();
+        if (!cap || !desc || !slug || !cat) {
+          alert("Please fill in every field (title, description, project group ID, category, and at least one image).");
+          return;
+        }
+        var input = document.getElementById("images");
+        var files = input && input.files;
+        if (!files || !files.length) {
+          alert("Please select at least one image.");
+          return;
+        }
         var fd = new FormData();
-        fd.append("caption", document.getElementById("caption").value);
-        fd.append("description", document.getElementById("description").value);
-        fd.append("projectSlug", document.getElementById("projectSlug").value);
-        fd.append("image", document.getElementById("image").files[0]);
+        fd.append("caption", cap);
+        fd.append("description", desc);
+        fd.append("projectSlug", slug);
+        fd.append("category", cat);
+        for (var i = 0; i < files.length; i++) {
+          fd.append("images", files[i]);
+        }
         var msg = document.getElementById("uploadMsg");
-        msg.textContent = "Uploading…";
+        var btn = e.target.querySelector('[type="submit"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.dataset.prevLabel = btn.textContent;
+          btn.textContent = "Uploading…";
+        }
+        msg.textContent = "Uploading " + files.length + " image(s)…";
         msg.className = "mt-2 small text-muted";
         fetch(muhiziApi("/api/admin/gallery"), { method: "POST", credentials: "include", body: fd })
           .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
           .then(function (x) {
             if (x.r.ok) {
-              msg.textContent = "Image uploaded successfully.";
+              var n = x.j.count != null ? x.j.count : (x.j.items && x.j.items.length) || 1;
+              msg.textContent = n === 1 ? "1 image uploaded successfully." : n + " images uploaded successfully.";
               msg.className = "mt-2 small text-success";
               document.getElementById("uploadForm").reset();
             } else {
@@ -222,6 +263,12 @@
           .catch(function () {
             msg.textContent = "Network error";
             msg.className = "mt-2 small text-danger";
+          })
+          .finally(function () {
+            if (btn) {
+              btn.disabled = false;
+              if (btn.dataset.prevLabel) btn.textContent = btn.dataset.prevLabel;
+            }
           });
       });
     </script>

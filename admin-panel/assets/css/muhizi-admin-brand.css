@@ -1,0 +1,156 @@
+/**
+ * Muhizi public site palette — aligns admin with frontend (navy #0e1d42 + accents).
+ * Load after assets/css/style.css on all admin pages.
+ */
+:root {
+  --muhizi-navy: #0e1d42;
+  --muhizi-navy-dark: #0a142e;
+  --muhizi-navy-mid: #1e3a72;
+  --muhizi-accent: #5c7eb8;
+  --muhizi-bg-soft: #e8ecf4;
+}
+
+/* ——— Global accents ——— */
+a {
+  color: var(--muhizi-navy-mid) !important;
+}
+
+a:hover {
+  color: var(--muhizi-accent) !important;
+}
+
+.pagetitle h1 {
+  color: var(--muhizi-navy) !important;
+}
+
+.breadcrumb a {
+  color: var(--muhizi-navy-mid) !important;
+}
+
+.breadcrumb .active {
+  color: var(--muhizi-navy) !important;
+}
+
+/* ——— Header (navy bar like site hero) ——— */
+.header {
+  background-color: var(--muhizi-navy) !important;
+  box-shadow: 0 2px 20px rgba(14, 29, 66, 0.45) !important;
+}
+
+.header .logo span {
+  color: #fff !important;
+}
+
+.header .toggle-sidebar-btn {
+  color: #fff !important;
+}
+
+.header-nav .nav-icon {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.header-nav .nav-profile {
+  color: #fff !important;
+}
+
+.header-nav .nav-profile span {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.header-nav .profile .dropdown-header h6,
+.header-nav .profile .dropdown-header span {
+  color: var(--muhizi-navy) !important;
+}
+
+/* ——— Sidebar ——— */
+.sidebar {
+  background-color: #fff !important;
+  box-shadow: 0 0 20px rgba(14, 29, 66, 0.12) !important;
+}
+
+.sidebar-nav .nav-link {
+  color: var(--muhizi-navy-mid) !important;
+  background: var(--muhizi-bg-soft) !important;
+}
+
+.sidebar-nav .nav-link i {
+  color: var(--muhizi-navy) !important;
+}
+
+.sidebar-nav .nav-link.collapsed {
+  color: var(--muhizi-navy) !important;
+  background: #fff !important;
+}
+
+.sidebar-nav .nav-link.collapsed i {
+  color: rgba(14, 29, 66, 0.45) !important;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link:not(.collapsed) {
+  color: #fff !important;
+  background: var(--muhizi-navy) !important;
+}
+
+.sidebar-nav .nav-link:hover i,
+.sidebar-nav .nav-link:not(.collapsed) i {
+  color: #fff !important;
+}
+
+.sidebar-nav .nav-content a {
+  color: var(--muhizi-navy) !important;
+}
+
+.sidebar-nav .nav-content a:hover,
+.sidebar-nav .nav-content a.active {
+  color: var(--muhizi-navy-mid) !important;
+}
+
+.sidebar-nav .nav-content a.active i {
+  background-color: var(--muhizi-navy) !important;
+}
+
+/* ——— Body / main ——— */
+body {
+  background: #f4f6fa !important;
+}
+
+.card {
+  border-color: rgba(14, 29, 66, 0.08) !important;
+}
+
+.card-title {
+  color: var(--muhizi-navy) !important;
+}
+
+/* ——— Bootstrap primary buttons ——— */
+.btn-primary,
+.btn.btn-primary {
+  background-color: var(--muhizi-navy) !important;
+  border-color: var(--muhizi-navy) !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn.btn-primary:hover,
+.btn.btn-primary:focus {
+  background-color: var(--muhizi-navy-mid) !important;
+  border-color: var(--muhizi-navy-mid) !important;
+  color: #fff !important;
+}
+
+.btn-primary:active,
+.btn.btn-primary:active {
+  background-color: var(--muhizi-navy-dark) !important;
+  border-color: var(--muhizi-navy-dark) !important;
+}
+
+/* ——— Back to top ——— */
+.back-to-top {
+  background: var(--muhizi-navy) !important;
+}
+
+.back-to-top:hover {
+  background: var(--muhizi-navy-mid) !important;
+}

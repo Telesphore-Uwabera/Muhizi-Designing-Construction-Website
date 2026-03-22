@@ -13,6 +13,7 @@ import {
   connectDb,
   listGallery,
   listProjectsSummary,
+  listGalleryCategories,
   getProjectById,
   addGalleryItem,
   removeGalleryItem,
@@ -211,8 +212,17 @@ app.get("/api/gallery", async (_req, res, next) => {
 app.get("/api/projects", async (req, res, next) => {
   try {
     const raw = Number(req.query.limit);
-    const limit = Number.isFinite(raw) && raw > 0 ? Math.min(24, Math.floor(raw)) : 6;
-    res.json({ projects: await listProjectsSummary(limit) });
+    const limit = Number.isFinite(raw) && raw > 0 ? Math.min(500, Math.floor(raw)) : 6;
+    const category =
+      typeof req.query.category === "string" ? req.query.category.trim() : "";
+    const [projects, categories] = await Promise.all([
+      listProjectsSummary({
+        limit,
+        category: category ? category : undefined,
+      }),
+      listGalleryCategories(),
+    ]);
+    res.json({ projects, categories });
   } catch (e) {
     next(e);
   }
@@ -220,7 +230,9 @@ app.get("/api/projects", async (req, res, next) => {
 
 app.get("/api/projects/:id", async (req, res, next) => {
   try {
-    const project = await getProjectById(req.params.id);
+    const raw = req.params.id;
+    const id = typeof raw === "string" ? raw : raw[0];
+    const project = await getProjectById(decodeURIComponent(id));
     if (!project) return res.status(404).json({ error: "Project not found" });
     res.json(project);
   } catch (e) {
@@ -327,29 +339,63 @@ app.post(
     }
     next();
   },
-  upload.single("image"),
+  upload.array("images", 40),
   async (req, res, next) => {
     try {
       const caption = String(req.body?.caption || "").trim();
       if (!caption) return res.status(400).json({ error: "caption required" });
-      if (!req.file?.buffer) return res.status(400).json({ error: "image file required" });
+      const files = req.files as Express.Multer.File[] | undefined;
+      if (!files?.length) return res.status(400).json({ error: "At least one image file required" });
 
       const description = String(req.body?.description || "").trim();
+      if (!description) {
+        return res.status(400).json({ error: "Project description is required" });
+      }
       const projectSlugRaw = String(req.body?.projectSlug || "").trim();
-      const projectSlug = projectSlugRaw || null;
+      if (!projectSlugRaw) {
+        return res.status(400).json({ error: "Project group ID is required" });
+      }
+      const projectSlug = projectSlugRaw;
+      const category = String(req.body?.category || "").trim();
+      if (!category) {
+        return res.status(400).json({ error: "Category is required" });
+      }
 
-      const uploaded = await new Promise<UploadApiResponse>((resolve, reject) => {
-        const stream = cloudinary.uploader.upload_stream(
-          { folder: process.env.CLOUDINARY_FOLDER || "muhizi/gallery", resource_type: "image" },
-          (err, result) => (err || !result ? reject(err) : resolve(result))
-        );
-        stream.end(req.file!.buffer);
-      });
-      const item = await addGalleryItem(caption, uploaded.secure_url, uploaded.public_id, {
-        description,
-        projectSlug,
-      });
-      res.json({ item });
+      const folder = process.env.CLOUDINARY_FOLDER || "muhizi/gallery";
+      const items: Awaited<ReturnType<typeof addGalleryItem>>[] = [];
+
+      for (const file of files) {
+        if (!file.buffer?.length) continue;
+        const uploaded = await new Promise<UploadApiResponse>((resolve, reject) => {
+          const stream = cloudinary.uploader.upload_stream(
+            {
+              folder,
+              resource_type: "image",
+              eager: [{ format: "webp", quality: "auto:good" }],
+              eager_async: false,
+            },
+            (err, result) => (err || !result ? reject(err) : resolve(result))
+          );
+          stream.end(file.buffer);
+        });
+        const webpUrl =
+          uploaded.eager?.[0]?.secure_url ||
+          cloudinary.url(uploaded.public_id, {
+            secure: true,
+            transformation: [{ format: "webp", quality: "auto:good" }],
+          });
+        const item = await addGalleryItem(caption, webpUrl, uploaded.public_id, {
+          description,
+          projectSlug,
+          category,
+        });
+        items.push(item);
+      }
+
+      if (!items.length) {
+        return res.status(400).json({ error: "No valid image files were uploaded" });
+      }
+      res.json({ items, count: items.length, item: items[0] });
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: "Upload failed" });

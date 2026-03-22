@@ -13,6 +13,13 @@
     return d.innerHTML;
   }
 
+  function escAttr(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;");
+  }
+
   function buildMarqueeStrips(urls, alt) {
     var imgs = urls
       .map(function (u) {
@@ -21,7 +28,7 @@
           escapeHtml(u) +
           '" alt="' +
           escapeHtml(alt) +
-          '" loading="lazy">'
+          '" loading="lazy" decoding="async">'
         );
       })
       .join("");
@@ -35,23 +42,33 @@
     );
   }
 
-  /** 5+ cards: 3-2-1 (km-card-grid--6); 4 → 4-2-1; 3 → 3-1-1 */
+  /** Gallery grids: 3-1-1 (one column below 992px, three columns on large screens). */
   function applyKmCardGridModifier(el, count) {
     if (!el || count < 1) return;
     [1, 2, 3, 4, 6].forEach(function (n) {
       el.classList.remove("km-card-grid--" + n);
     });
-    var mod =
-      count === 1 ? "1" : count === 2 ? "2" : count === 3 ? "3" : count === 4 ? "4" : "6";
+    var mod = count === 1 ? "1" : count === 2 ? "2" : "3";
     el.classList.add("km-card-grid--" + mod);
+  }
+
+  function projectHref(project) {
+    if (project.projectSlug) {
+      return "project.html?slug=" + encodeURIComponent(project.projectSlug);
+    }
+    if (project.id && project.id.length === 24) {
+      return "project.html?id=" + encodeURIComponent(project.id);
+    }
+    return "architecture.html";
   }
 
   function projectCardHtml(project, index) {
     var dur = 24 + (index % 7) * 2;
-    var href =
-      project.id && project.id.length === 24
-        ? "project?id=" + encodeURIComponent(project.id)
-        : "architecture";
+    var href = projectHref(project);
+    var catLabel = (project.category || "").trim();
+    var catBlock = catLabel
+      ? '<p class="km-gallery-card__category">' + escapeHtml(catLabel) + "</p>"
+      : "";
     return (
       '<div class="km-gallery-grid-cell">' +
       '<a class="km-gallery-card-link" href="' +
@@ -62,10 +79,11 @@
       '<div class="km-gallery-card__track" style="--km-gallery-dur: ' +
       dur +
       's;">' +
-      buildMarqueeStrips(project.previewUrls, project.title) +
+      buildMarqueeStrips(project.previewUrls || [], project.title || "") +
       "</div></div>" +
+      catBlock +
       '<h3 class="km-gallery-card__title">' +
-      escapeHtml(project.title) +
+      escapeHtml(project.title || "") +
       "</h3>" +
       "</article></a></div>"
     );
@@ -74,6 +92,8 @@
   var sampleProjects = [
     {
       id: "",
+      projectSlug: null,
+      category: "Showcase",
       title: "Architectural & Built Environment",
       previewUrls: [
         "assets/images/architecture.jpg",
@@ -84,6 +104,8 @@
     },
     {
       id: "",
+      projectSlug: null,
+      category: "Infrastructure",
       title: "Highway & Public Infrastructure",
       previewUrls: [
         "assets/images/highway.jpg",
@@ -94,6 +116,8 @@
     },
     {
       id: "",
+      projectSlug: null,
+      category: "Structural",
       title: "Structural Analysis",
       previewUrls: [
         "assets/images/structural.jpg",
@@ -104,6 +128,8 @@
     },
     {
       id: "",
+      projectSlug: null,
+      category: "Interior",
       title: "Interior Design",
       previewUrls: [
         "assets/images/interior.jpg",
@@ -114,6 +140,8 @@
     },
     {
       id: "",
+      projectSlug: null,
+      category: "GIS",
       title: "GIS & Remote Sensing",
       previewUrls: [
         "assets/images/gis.jpg",
@@ -124,6 +152,8 @@
     },
     {
       id: "",
+      projectSlug: null,
+      category: "Management",
       title: "Construction Management",
       previewUrls: [
         "assets/images/construction management.jpg",
@@ -133,6 +163,25 @@
       ],
     },
   ];
+
+  function hasUncategorized(projects) {
+    return projects.some(function (p) {
+      return !(p.category || "").trim();
+    });
+  }
+
+  function filterProjectsByKey(projects, key) {
+    if (key === "all") return projects.slice();
+    if (key === "__empty__") {
+      return projects.filter(function (p) {
+        return !(p.category || "").trim();
+      });
+    }
+    var want = String(key).toLowerCase();
+    return projects.filter(function (p) {
+      return (p.category || "").trim().toLowerCase() === want;
+    });
+  }
 
   async function loadHomeProjectsGrid(containerId) {
     var el = document.getElementById(containerId);
@@ -167,39 +216,116 @@
     }
   }
 
+  function renderArchitectureGallery(gridEl, filtersEl, state) {
+    var filtered = filterProjectsByKey(state.allProjects, state.filterKey);
+    if (!filtered.length) {
+      gridEl.innerHTML =
+        '<p class="km-arch-empty" role="status">No projects in this category yet.</p>';
+      applyKmCardGridModifier(gridEl, 1);
+      return;
+    }
+    gridEl.innerHTML = filtered
+      .map(function (p, i) {
+        return projectCardHtml(p, i);
+      })
+      .join("");
+    applyKmCardGridModifier(gridEl, filtered.length);
+  }
+
+  function buildArchitectureFilterButtons(filtersEl, state) {
+    var cats = state.apiCategories || [];
+    var parts = [
+      '<button type="button" class="km-arch-filters__btn' +
+        (state.filterKey === "all" ? " is-active" : "") +
+        '" data-cat="all" role="tab">All</button>',
+    ];
+    if (hasUncategorized(state.allProjects)) {
+      parts.push(
+        '<button type="button" class="km-arch-filters__btn' +
+          (state.filterKey === "__empty__" ? " is-active" : "") +
+          '" data-cat="__empty__" role="tab">Uncategorized</button>'
+      );
+    }
+    cats.forEach(function (c) {
+      var active = state.filterKey !== "all" && state.filterKey === c;
+      parts.push(
+        '<button type="button" class="km-arch-filters__btn' +
+          (active ? " is-active" : "") +
+          '" data-cat="' +
+          escAttr(c) +
+          '" role="tab">' +
+          escapeHtml(c) +
+          "</button>"
+      );
+    });
+    filtersEl.innerHTML = parts.join("");
+  }
+
+  async function loadArchitectureGalleryPage() {
+    var gridEl = document.getElementById("photo-gallery");
+    var filtersEl = document.getElementById("arch-gallery-filters");
+    if (!gridEl) return;
+
+    var state = {
+      allProjects: [],
+      apiCategories: [],
+      filterKey: "all",
+    };
+
+    function syncUi() {
+      if (filtersEl) buildArchitectureFilterButtons(filtersEl, state);
+      renderArchitectureGallery(gridEl, filtersEl, state);
+    }
+
+    if (filtersEl) {
+      filtersEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-cat]");
+        if (!btn || !filtersEl.contains(btn)) return;
+        state.filterKey = btn.getAttribute("data-cat") || "all";
+        filtersEl.querySelectorAll(".km-arch-filters__btn").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderArchitectureGallery(gridEl, filtersEl, state);
+      });
+    }
+
+    try {
+      var r = await fetch(apiUrl("/api/projects?limit=500"), { credentials: apiCreds() });
+      if (!r.ok) throw new Error("bad response");
+      var data = await r.json();
+      state.allProjects = data.projects || [];
+      state.apiCategories = data.categories || [];
+      if (!state.allProjects.length) {
+        state.allProjects = sampleProjects.slice();
+        state.apiCategories = [
+          "Showcase",
+          "Infrastructure",
+          "Structural",
+          "Interior",
+          "GIS",
+          "Management",
+        ];
+      }
+      syncUi();
+    } catch (e) {
+      state.allProjects = sampleProjects.slice();
+      state.apiCategories = [
+        "Showcase",
+        "Infrastructure",
+        "Structural",
+        "Interior",
+        "GIS",
+        "Management",
+      ];
+      syncUi();
+    }
+  }
+
+  /** @deprecated Use loadArchitectureGalleryPage when #arch-gallery-filters exists */
   async function loadArchitectureProjects(containerId) {
     var el = document.getElementById(containerId);
     if (!el) return;
-    try {
-      var r = await fetch(apiUrl("/api/projects?limit=6"), { credentials: apiCreds() });
-      if (!r.ok) throw new Error("bad response");
-      var data = await r.json();
-      var projects = data.projects || [];
-      if (!projects.length) {
-        var fallbackArch = sampleProjects.slice(0, 6);
-        el.innerHTML = fallbackArch
-          .map(function (p, i) {
-            return projectCardHtml(p, i);
-          })
-          .join("");
-        applyKmCardGridModifier(el, fallbackArch.length);
-        return;
-      }
-      el.innerHTML = projects
-        .map(function (p, i) {
-          return projectCardHtml(p, i);
-        })
-        .join("");
-      applyKmCardGridModifier(el, projects.length);
-    } catch (e) {
-      var fallbackCatch = sampleProjects.slice(0, 6);
-      el.innerHTML = fallbackCatch
-        .map(function (p, i) {
-          return projectCardHtml(p, i);
-        })
-        .join("");
-      applyKmCardGridModifier(el, fallbackCatch.length);
-    }
+    await loadArchitectureGalleryPage();
   }
 
   /** Legacy flat gallery (admin / other tools) */
@@ -282,7 +408,9 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     loadHomeProjectsGrid("home-projects-grid");
-    loadArchitectureProjects("photo-gallery");
+    if (document.getElementById("photo-gallery")) {
+      loadArchitectureGalleryPage();
+    }
     setupContactForm("contactForm");
   });
 
@@ -290,6 +418,7 @@
     loadGallery: loadGallery,
     loadHomeProjectsGrid: loadHomeProjectsGrid,
     loadArchitectureProjects: loadArchitectureProjects,
+    loadArchitectureGalleryPage: loadArchitectureGalleryPage,
     setupContactForm: setupContactForm,
   };
 })();

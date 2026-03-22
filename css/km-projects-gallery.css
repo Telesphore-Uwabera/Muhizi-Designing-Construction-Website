@@ -32,10 +32,18 @@
   margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
 }
 
+.page-home .km-gallery-grid-cell {
+  display: flex;
+  min-width: 0;
+}
+
 .page-home .km-gallery-card-link {
-  display: block;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   text-decoration: none !important;
   color: inherit;
+  min-height: 100%;
 }
 
 .page-home .km-gallery-card-link:hover .km-gallery-card__title,
@@ -45,6 +53,9 @@
 }
 
 .page-home .km-gallery-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   margin-bottom: clamp(1.5rem, 4vw, 2rem);
   text-align: center;
 }
@@ -55,6 +66,8 @@
 
 .page-home .km-gallery-card__viewport {
   position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(220px, 32vw, 300px);
   height: clamp(220px, 32vw, 300px);
   overflow: hidden;
   border-radius: 12px;
@@ -85,12 +98,36 @@
   flex-shrink: 0;
 }
 
+.page-home .km-gallery-card__category {
+  margin: 0.65rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-blue-600);
+  opacity: 0.82;
+}
+
 .page-home .km-gallery-card__title {
-  margin: 1rem 0 0;
+  margin: 0.35rem 0 0;
   font-size: clamp(1rem, 2.2vw, 1.125rem);
   font-weight: 700;
   color: var(--color-blue-600);
   line-height: 1.35;
+}
+
+.page-home .km-projects-gallery__more-link {
+  border-radius: 999px;
+  padding: 0.55rem 1.75rem;
+  font-weight: 600;
+  background: var(--color-blue-800, #0e1d42);
+  border-color: var(--color-blue-800, #0e1d42);
+}
+
+.page-home .km-projects-gallery__more-link:hover,
+.page-home .km-projects-gallery__more-link:focus {
+  background: var(--color-blue-600, #1a2f6b);
+  border-color: var(--color-blue-600, #1a2f6b);
 }
 
 @keyframes kmGalleryMarquee {
