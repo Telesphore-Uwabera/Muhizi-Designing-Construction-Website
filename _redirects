@@ -1,0 +1,9 @@
+# Pretty paths used in nav (same behaviour as local Express static).
+/index        /index.html        200
+/about        /about.html        200
+/contact      /contact.html      200
+/architecture /architecture.html 200
+/training     /training.html     200
+/service      /service.html      200
+/privacy      /privacy.html      200
+/project      /project.html      200

@@ -101,7 +101,7 @@ img {
 }
 /* Style for input fields and textarea */
 .contact-form .form-control {
-  border: 2px solid #004445; /* Set border color to #004445 */
+  border: 2px solid var(--color-blue-800);
   border-radius: 5px; /* Optional: Add rounded corners */
   padding: 10px; /* Add padding for better spacing */
   font-size: 16px; /* Set font size */
@@ -112,7 +112,7 @@ img {
 
 /* Style for input fields and textarea on focus */
 .contact-form .form-control:focus {
-  border-color: #00665c; /* Slightly lighter shade for focus */
+  border-color: var(--color-blue-600);
   outline: none; /* Remove the default focus outline */
 }
 
@@ -127,7 +127,7 @@ img {
 
 /* Hover effect for button */
 .contact-form .btn:hover {
-  background-color: #003531; /* Darker shade on hover */
+  background-color: var(--color-blue-900);
 }
 
 .custom-img {
@@ -160,7 +160,7 @@ img {
 }
 
 .header_top {
-  background-image: url('images/hero-bg.jpg'); /* Set the background image */
+  background-image: url('../assets/images/hero-bg.jpg'); /* Set the background image */
   background-size: cover; /* Ensure the image covers the section */
   background-position: center; /* Center the image */
   background-repeat: no-repeat; /* Prevent repetition of the image */
@@ -182,7 +182,7 @@ img {
 .navbar-toggler {
   border: none;
   outline: none;
-  color: #004445; /* Change icon color */
+  color: var(--color-blue-800);
 }
 
 .navbar-toggler-icon {
@@ -195,7 +195,7 @@ img {
   }
 
   .navbar-collapse {
-      background-color: #004445; /* Add a background color for the collapsed menu */
+      background-color: var(--color-blue-800);
       padding: 20px;
   }
 
@@ -207,6 +207,6 @@ img {
 
   .navbar-brand {
       font-size: 24px;
-      color: #004445 !important;
+      color: var(--color-blue-800) !important;
   }
 }

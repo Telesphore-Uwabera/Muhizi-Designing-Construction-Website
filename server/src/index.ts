@@ -1,0 +1,375 @@
+import "dotenv/config";
+import path from "path";
+import fs from "fs";
+import { fileURLToPath } from "url";
+import express from "express";
+import session from "express-session";
+import cookieParser from "cookie-parser";
+import multer from "multer";
+import bcrypt from "bcryptjs";
+import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
+import nodemailer from "nodemailer";
+import {
+  connectDb,
+  listGallery,
+  listProjectsSummary,
+  getProjectById,
+  addGalleryItem,
+  removeGalleryItem,
+  listContacts,
+  addContact,
+  removeContact,
+  getAdmin,
+  upsertAdmin,
+  countContacts,
+  countGallery,
+} from "./store.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __serverDir = path.dirname(__filename);
+const __root = path.resolve(__serverDir, "..", "..");
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 12 * 1024 * 1024 },
+});
+
+function ensureCloudinary() {
+  const { CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } =
+    process.env;
+  if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET) {
+    throw new Error(
+      "Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in server/.env"
+    );
+  }
+  cloudinary.config({
+    cloud_name: CLOUDINARY_CLOUD_NAME,
+    api_key: CLOUDINARY_API_KEY,
+    api_secret: CLOUDINARY_API_SECRET,
+  });
+}
+
+async function ensureAdminUser() {
+  const username = process.env.ADMIN_USERNAME || "admin";
+  const existing = await getAdmin();
+  if (existing) return;
+
+  const plain = process.env.ADMIN_PASSWORD;
+  if (!plain) {
+    console.warn(
+      "[muhizi] No admin in MongoDB and no ADMIN_PASSWORD — using default password 'changeme'. Change it immediately."
+    );
+  }
+  const passwordHash = await bcrypt.hash(plain || "changeme", 10);
+  await upsertAdmin({ username, passwordHash });
+  console.log(`[muhizi] Created admin user "${username}" in MongoDB`);
+}
+
+declare module "express-session" {
+  interface SessionData {
+    admin?: boolean;
+  }
+}
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+
+app.set("trust proxy", 1);
+app.use(cookieParser());
+app.use(express.json());
+app.use(
+  session({
+    name: "muhizi.sid",
+    secret: process.env.SESSION_SECRET || "dev-only-change-me",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    },
+  })
+);
+
+function requireAdmin(req: express.Request, res: express.Response, next: express.NextFunction) {
+  if (!req.session.admin) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  next();
+}
+
+/** Public API */
+app.get("/api/gallery", async (_req, res, next) => {
+  try {
+    res.json({ items: await listGallery() });
+  } catch (e) {
+    next(e);
+  }
+});
+
+app.get("/api/projects", async (req, res, next) => {
+  try {
+    const raw = Number(req.query.limit);
+    const limit = Number.isFinite(raw) && raw > 0 ? Math.min(24, Math.floor(raw)) : 6;
+    res.json({ projects: await listProjectsSummary(limit) });
+  } catch (e) {
+    next(e);
+  }
+});
+
+app.get("/api/projects/:id", async (req, res, next) => {
+  try {
+    const project = await getProjectById(req.params.id);
+    if (!project) return res.status(404).json({ error: "Project not found" });
+    res.json(project);
+  } catch (e) {
+    next(e);
+  }
+});
+
+app.post("/api/contact", async (req, res, next) => {
+  try {
+    const { name, email, subject, message, phone } = req.body || {};
+    if (!name || !email || !subject || !message) {
+      return res.status(400).json({ error: "name, email, subject, and message are required" });
+    }
+    const emailStr = String(email).trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailStr)) {
+      return res.status(400).json({ error: "Invalid email" });
+    }
+    const item = await addContact({
+      name: String(name).trim().slice(0, 200),
+      email: emailStr.slice(0, 200),
+      phone: phone ? String(phone).trim().slice(0, 80) : undefined,
+      subject: String(subject).trim().slice(0, 500),
+      message: String(message).trim().slice(0, 10000),
+    });
+
+    const notifyTo = process.env.CONTACT_NOTIFY_EMAIL;
+    if (notifyTo && process.env.SMTP_HOST) {
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT) || 587,
+        secure: process.env.SMTP_SECURE === "true",
+        auth:
+          process.env.SMTP_USER && process.env.SMTP_PASS
+            ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+            : undefined,
+      });
+      transporter
+        .sendMail({
+          from: process.env.SMTP_FROM || "no-reply@muhizi.local",
+          to: notifyTo,
+          subject: `New contact: ${item.subject}`,
+          html: `<p><strong>Name:</strong> ${item.name}</p>
+               <p><strong>Email:</strong> ${item.email}</p>
+               ${item.phone ? `<p><strong>Phone:</strong> ${item.phone}</p>` : ""}
+               <p><strong>Message:</strong><br/>${item.message.replace(/</g, "&lt;")}</p>`,
+        })
+        .catch((err) => console.error("[muhizi] SMTP error", err));
+    }
+
+    res.json({ ok: true, id: item.id });
+  } catch (e) {
+    next(e);
+  }
+});
+
+/** Auth */
+app.post("/api/auth/login", async (req, res, next) => {
+  try {
+    const { username, password } = req.body || {};
+    const admin = await getAdmin();
+    if (!admin) {
+      return res.status(500).json({ error: "Admin not initialized" });
+    }
+    if (!username || !password || username !== admin.username) {
+      return res.status(401).json({ error: "Invalid credentials" });
+    }
+    const ok = await bcrypt.compare(String(password), admin.passwordHash);
+    if (!ok) return res.status(401).json({ error: "Invalid credentials" });
+    req.session.admin = true;
+    res.json({ ok: true });
+  } catch (e) {
+    next(e);
+  }
+});
+
+app.post("/api/auth/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.clearCookie("muhizi.sid");
+    res.json({ ok: true });
+  });
+});
+
+app.get("/api/auth/me", (req, res) => {
+  res.json({ admin: Boolean(req.session.admin) });
+});
+
+/** Admin API */
+app.post(
+  "/api/admin/gallery",
+  requireAdmin,
+  (req, res, next) => {
+    try {
+      ensureCloudinary();
+    } catch (e) {
+      return res.status(500).json({ error: String(e) });
+    }
+    next();
+  },
+  upload.single("image"),
+  async (req, res, next) => {
+    try {
+      const caption = String(req.body?.caption || "").trim();
+      if (!caption) return res.status(400).json({ error: "caption required" });
+      if (!req.file?.buffer) return res.status(400).json({ error: "image file required" });
+
+      const description = String(req.body?.description || "").trim();
+      const projectSlugRaw = String(req.body?.projectSlug || "").trim();
+      const projectSlug = projectSlugRaw || null;
+
+      const uploaded = await new Promise<UploadApiResponse>((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+          { folder: process.env.CLOUDINARY_FOLDER || "muhizi/gallery", resource_type: "image" },
+          (err, result) => (err || !result ? reject(err) : resolve(result))
+        );
+        stream.end(req.file!.buffer);
+      });
+      const item = await addGalleryItem(caption, uploaded.secure_url, uploaded.public_id, {
+        description,
+        projectSlug,
+      });
+      res.json({ item });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ error: "Upload failed" });
+    }
+  }
+);
+
+app.delete("/api/admin/gallery/:id", requireAdmin, async (req, res, next) => {
+  try {
+    const id = typeof req.params.id === "string" ? req.params.id : req.params.id[0];
+    const removed = await removeGalleryItem(id);
+    if (!removed) return res.status(404).json({ error: "Not found" });
+    if (
+      process.env.CLOUDINARY_CLOUD_NAME &&
+      process.env.CLOUDINARY_API_KEY &&
+      process.env.CLOUDINARY_API_SECRET
+    ) {
+      try {
+        cloudinary.config({
+          cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+          api_key: process.env.CLOUDINARY_API_KEY,
+          api_secret: process.env.CLOUDINARY_API_SECRET,
+        });
+        await cloudinary.uploader.destroy(removed.publicId);
+      } catch {
+        /* ignore */
+      }
+    }
+    res.json({ ok: true });
+  } catch (e) {
+    next(e);
+  }
+});
+
+app.get("/api/admin/contacts", requireAdmin, async (_req, res, next) => {
+  try {
+    res.json({ items: await listContacts() });
+  } catch (e) {
+    next(e);
+  }
+});
+
+app.delete("/api/admin/contacts/:id", requireAdmin, async (req, res, next) => {
+  try {
+    const id = typeof req.params.id === "string" ? req.params.id : req.params.id[0];
+    const removed = await removeContact(id);
+    if (!removed) return res.status(404).json({ error: "Not found" });
+    res.json({ ok: true });
+  } catch (e) {
+    next(e);
+  }
+});
+
+app.post("/api/admin/change-password", requireAdmin, async (req, res, next) => {
+  try {
+    const { currentPassword, newPassword } = req.body || {};
+    const admin = await getAdmin();
+    if (!admin) return res.status(500).json({ error: "No admin" });
+    if (!currentPassword || !newPassword || String(newPassword).length < 8) {
+      return res.status(400).json({ error: "currentPassword and newPassword (min 8 chars) required" });
+    }
+    const ok = await bcrypt.compare(String(currentPassword), admin.passwordHash);
+    if (!ok) return res.status(401).json({ error: "Current password incorrect" });
+    const passwordHash = await bcrypt.hash(String(newPassword), 10);
+    await upsertAdmin({ ...admin, passwordHash });
+    res.json({ ok: true });
+  } catch (e) {
+    next(e);
+  }
+});
+
+app.get("/api/admin/stats", requireAdmin, async (_req, res, next) => {
+  try {
+    res.json({
+      requests: await countContacts(),
+      gallery: await countGallery(),
+    });
+  } catch (e) {
+    next(e);
+  }
+});
+
+/** Static site + extensionless .html */
+app.use((req, res, next) => {
+  if (req.method !== "GET") return next();
+  const p = req.path;
+  if (p.includes("..")) return next();
+  if (path.extname(p)) return next();
+  if (p === "/" || p === "") {
+    const indexFile = path.join(__root, "index.html");
+    if (fs.existsSync(indexFile)) return res.sendFile(indexFile);
+    return next();
+  }
+  const slug = p.replace(/^\//, "");
+  if (!slug || slug.startsWith("api")) return next();
+  const htmlPath = path.join(__root, `${slug}.html`);
+  if (fs.existsSync(htmlPath)) return res.sendFile(htmlPath);
+  next();
+});
+
+app.use(express.static(__root, { index: ["index.html"] }));
+
+app.use(
+  (
+    err: unknown,
+    _req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction
+  ) => {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+);
+
+async function main() {
+  try {
+    await connectDb();
+    console.log("[muhizi] Connected to MongoDB");
+  } catch (e) {
+    console.error(e);
+    process.exit(1);
+  }
+
+  await ensureAdminUser();
+
+  app.listen(PORT, () => {
+    const site = process.env.PUBLIC_SITE_URL || "";
+    console.log(`[muhizi] http://localhost:${PORT}${site ? ` (public: ${site})` : ""}`);
+  });
+}
+
+main();

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Signing out…</title>
+  <meta http-equiv="refresh" content="0;url=index.html">
+</head>
+<body>
+  <p>Signing out… <a href="index.html">Continue</a></p>
+  <script>
+    fetch("/api/auth/logout", { method: "POST", credentials: "include" }).finally(function () {
+      window.location.replace("index.html");
+    });
+  </script>
+</body>
+</html>

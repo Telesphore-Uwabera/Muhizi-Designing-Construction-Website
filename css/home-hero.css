@@ -1,0 +1,432 @@
+/**
+ * Homepage-only hero layout (case-study style: centered stack, minimal header).
+ * Scoped with .page-home on body.
+ */
+
+/* ——— Minimal header over hero ——— */
+.page-home .header_top {
+  display: none;
+}
+
+.page-home .header_section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent !important;
+  border: none;
+  box-shadow: none;
+}
+
+.page-home .header_section .header_bottom {
+  padding: 1.1rem 0;
+  border: none;
+}
+
+.page-home .header_section .container-fluid {
+  padding-left: clamp(1rem, 4vw, 2.5rem);
+  padding-right: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Logo + wordmark over hero */
+.page-home .km-hero-nav-brand {
+  gap: 0.65rem;
+  max-width: calc(100% - 11.5rem);
+  min-width: 0;
+}
+
+.page-home .km-hero-nav-logo {
+  height: clamp(36px, 7.5vw, 48px);
+  width: auto;
+  max-width: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  /* Monochrome white mark on dark hero (PNG with transparency works best) */
+  filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+}
+
+/* Solid white wordmark (no gradient clip) */
+.page-home .navbar-brand,
+.page-home .navbar-brand:hover {
+  color: #fff !important;
+}
+
+.page-home .navbar-brand span {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.page-home .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.45);
+  padding: 0.35rem 0.5rem;
+}
+
+/* MENU + icon in one row — override global .custom_nav-container .navbar-toggler span (block bars + pseudo-lines) */
+.page-home .km-nav-menu-trigger.navbar-toggler {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.65rem;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.55rem 0.75rem !important;
+}
+
+.page-home .km-nav-menu-trigger .km-nav-menu-label,
+.page-home .km-nav-menu-trigger .navbar-toggler-icon {
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  position: relative !important;
+  background-color: transparent !important;
+}
+
+.page-home .km-nav-menu-trigger .km-nav-menu-label::before,
+.page-home .km-nav-menu-trigger .km-nav-menu-label::after,
+.page-home .km-nav-menu-trigger .navbar-toggler-icon::before,
+.page-home .km-nav-menu-trigger .navbar-toggler-icon::after {
+  content: none !important;
+  display: none !important;
+}
+
+.page-home .km-nav-menu-trigger .km-nav-menu-label {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #007bff !important;
+  line-height: 1;
+  text-shadow: 0 0 22px rgba(0, 123, 255, 0.5);
+}
+
+.page-home .km-nav-menu-trigger .navbar-toggler-icon {
+  flex-shrink: 0;
+  width: clamp(1.65rem, 4.5vw, 2.15rem) !important;
+  height: clamp(1.35rem, 3.6vw, 1.75rem) !important;
+  vertical-align: middle;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%28255,255,255,0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.25' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.page-home .navbar-toggler:not(.km-nav-menu-trigger) span,
+.page-home .navbar-toggler:not(.km-nav-menu-trigger) span::before,
+.page-home .navbar-toggler:not(.km-nav-menu-trigger) span::after {
+  background-color: #fff !important;
+}
+
+.page-home .header_section.md-header-scrolled {
+  background: rgba(0, 0, 0, 0.88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ——— Full-viewport hero ——— */
+.page-home .hero_area {
+  min-height: 100vh;
+}
+
+.page-home .wrapper {
+  margin-top: 0;
+}
+
+.page-home #carousel {
+  min-height: 100vh;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.page-home #carousel .carousel-inner {
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.page-home #carousel .carousel-item {
+  position: relative;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Always cover the viewport — zoom stays “full bleed” with no gaps at edges */
+.page-home #carousel .carousel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center center;
+  z-index: 0;
+  transform: none;
+  transition: none;
+  animation: none;
+}
+
+/* Per-slide black veil: opacity rises in sync with image zoom (see keyframes below) */
+.page-home .carousel-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #000;
+  opacity: 0;
+}
+
+.page-home .carousel-item.active::before {
+  animation: kmHomeVeil 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Zoom in while veil darkens — same 14s timing as veil */
+.page-home .carousel-item.active .carousel-img {
+  animation: kmHomeZoom 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kmHomeZoom {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.18) translate3d(-0.75%, -0.35%, 0);
+  }
+}
+
+/* Black overlay 45% → 100% opacity in sync with zoom */
+@keyframes kmHomeVeil {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Global hero gradient off — each slide uses animated black veil instead */
+.page-home #carousel::after {
+  content: none;
+  display: none;
+}
+
+/* ——— Centered content stack ——— */
+.page-home .carousel-caption.km-hero-stack {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-42%);
+  max-width: min(1180px, 96vw);
+  margin-left: auto;
+  margin-right: auto;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  container-type: inline-size;
+  container-name: herohead;
+}
+
+/* Line 1: white kicker — line 2: brand blue headline */
+.page-home .km-hero-display-row {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.2rem, 1.2vw, 0.55rem);
+  margin: 0 0 1.1rem;
+  padding: 0 0.25rem;
+  max-width: 100%;
+  width: 100%;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.page-home .km-hero-pre-inline {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: clamp(0.85rem, 2.8vw + 0.55rem, 1.75rem);
+  text-shadow:
+    0 1px 2px #000,
+    0 2px 24px rgba(0, 0, 0, 0.9),
+    0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.page-home .km-hero-display-main {
+  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: clamp(1.5rem, 8.5vw + 1rem, 7.25rem);
+  color: #007bff !important;
+  -webkit-text-fill-color: #007bff;
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 42px rgba(0, 123, 255, 0.55),
+    0 4px 28px rgba(0, 0, 0, 0.9);
+}
+
+@supports (font-size: 1cqi) {
+  .page-home .km-hero-pre-inline {
+    font-size: clamp(0.75rem, 2.1cqi + 0.5rem, 1.75rem);
+  }
+
+  .page-home .km-hero-display-main {
+    font-size: clamp(1.15rem, 5.85cqi + 0.75rem, 7.25rem);
+  }
+}
+
+/* Slow crossfade between slides — smooth “flow” */
+.page-home #carousel.carousel-fade .carousel-item {
+  transition: opacity 3.2s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.page-home #carousel.carousel-fade .active.carousel-item-left,
+.page-home #carousel.carousel-fade .active.carousel-item-right {
+  transition: opacity 3.2s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.page-home .km-hero-sub {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: clamp(1rem, 2.6vw, 1.45rem);
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.65;
+  max-width: min(46rem, 92vw);
+  margin: 0 0 1.75rem;
+  text-shadow:
+    0 1px 2px #000,
+    0 2px 20px rgba(0, 0, 0, 0.95),
+    0 0 1px #000;
+}
+
+/* Black pill, white ring, blue outer glow (case-study CTA) */
+.page-home .km-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.85rem;
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.68rem, 1.65vw, 0.85rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff !important;
+  background: #000 !important;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 1px rgba(0, 123, 255, 0.5),
+    0 0 32px rgba(0, 123, 255, 0.75),
+    0 0 64px rgba(0, 123, 255, 0.35);
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease,
+    background 0.25s ease;
+}
+
+.page-home .km-hero-cta:hover {
+  color: #fff !important;
+  text-decoration: none;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 0 0 1px rgba(0, 123, 255, 0.7),
+    0 0 48px rgba(0, 123, 255, 0.95),
+    0 0 96px rgba(0, 123, 255, 0.45);
+}
+
+/* Hide legacy hero classes inside KM stack on home */
+.page-home .km-hero-stack .md-hero-kicker,
+.page-home .km-hero-stack .md-hero-lede,
+.page-home .km-hero-stack .outline-text,
+.page-home .km-hero-stack .md-cta-pill {
+  display: none !important;
+}
+
+/* Controls above veil + caption */
+.page-home .carousel-indicators {
+  bottom: 2.25rem;
+  margin-bottom: 0;
+  z-index: 4;
+}
+
+.page-home .carousel-control-prev,
+.page-home .carousel-control-next {
+  bottom: 2rem;
+  opacity: 0.85;
+  z-index: 4;
+}
+
+/* Marquee: brand blue band */
+.page-home .md-marquee {
+  background: #007bff;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.page-home .md-marquee__track {
+  color: #fff;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home #carousel.carousel-fade .carousel-item,
+  .page-home #carousel.carousel-fade .active.carousel-item-left,
+  .page-home #carousel.carousel-fade .active.carousel-item-right {
+    transition: opacity 0.4s ease;
+  }
+
+  .page-home .carousel-item.active .carousel-img {
+    animation: none;
+    transform: scale(1.08);
+  }
+
+  .page-home .carousel-item.active::before {
+    animation: none;
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 576px) {
+  .page-home .carousel-caption.km-hero-stack {
+    transform: translateY(-38%);
+    padding-top: 4.5rem;
+  }
+
+  .page-home .km-hero-display-main {
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.88);
+  }
+
+  .page-home .km-hero-display-row {
+    gap: 0.2rem;
+  }
+}

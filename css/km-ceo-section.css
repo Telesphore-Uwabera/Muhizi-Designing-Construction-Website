@@ -1,0 +1,276 @@
+/**
+ * CEO Remarks — homepage editorial block aligned with portals + motion-design tokens.
+ * Scoped with .page-home on body.
+ */
+
+.page-home .km-ceo-section {
+  position: relative;
+  z-index: 12;
+  margin-top: clamp(-88vh, -72svh, -36rem);
+  padding-top: clamp(5.5rem, 14vw, 9rem);
+  padding-bottom: clamp(5.5rem, 14vw, 9.5rem);
+  background: linear-gradient(168deg, #030303 0%, #0a0a0c 42%, #000 100%);
+  color: #f2f2f2;
+  overflow: hidden;
+  box-shadow: 0 -40px 100px rgba(0, 0, 0, 0.75);
+}
+
+.page-home .km-ceo-section__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 15% 35%, rgba(0, 123, 255, 0.14), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 92% 75%, rgba(0, 123, 255, 0.1), transparent 50%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04), transparent 38%);
+}
+
+.page-home .km-ceo-section__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: clamp(1rem, 4vw, 2.5rem);
+  padding-right: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Scroll-staggered copy (km-ceo-scroll.js toggles .is-inview) */
+.page-home .km-ceo-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: blur(5px);
+  transition:
+    opacity 0.85s var(--md-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.85s var(--md-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    filter 0.85s var(--md-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-delay: var(--km-ceo-reveal-delay, 0s);
+  will-change: opacity, transform, filter;
+}
+
+.page-home .km-ceo-reveal.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+.page-home .km-ceo-reveal--portrait {
+  transform: translate3d(0, 36px, 0) scale(0.98);
+}
+
+.page-home .km-ceo-reveal--portrait.is-inview {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.page-home .km-ceo-section .md-kicker {
+  color: #4da3ff;
+  text-shadow: 0 0 28px rgba(0, 123, 255, 0.25);
+}
+
+.page-home .km-ceo-section__title {
+  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 1.25rem;
+  max-width: 16ch;
+}
+
+.page-home .km-ceo-section__title span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.42em;
+  letter-spacing: 0.28em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.page-home .km-ceo-section__quote {
+  position: relative;
+  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.55;
+  color: #fff;
+  margin: 0 0 1.35rem;
+  padding-left: 1.35rem;
+  border-left: 3px solid #007bff;
+  max-width: 38rem;
+}
+
+.page-home .km-ceo-section__body {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: clamp(0.92rem, 1.65vw, 1.05rem);
+  line-height: 1.75;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 1.75rem;
+  max-width: 40rem;
+}
+
+.page-home .km-ceo-section__body p {
+  margin: 0 0 1rem;
+}
+
+.page-home .km-ceo-section__body p:last-child {
+  margin-bottom: 0;
+}
+
+.page-home .km-ceo-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.page-home .km-ceo-pillar {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(77, 163, 255, 0.45);
+  background: rgba(0, 123, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Name / title under portrait */
+.page-home .km-ceo-portrait__caption-wrap {
+  margin: 0;
+  padding: 0;
+}
+
+.page-home .km-ceo-portrait__meta {
+  margin: 1.2rem auto 0;
+  max-width: 22rem;
+  padding: 1.1rem 1rem 1.15rem;
+  text-align: center;
+  background: linear-gradient(145deg, #121214 0%, #0e0e12 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  border-top: 3px solid #007bff;
+  box-shadow:
+    0 0 0 1px rgba(0, 123, 255, 0.1),
+    0 14px 40px rgba(0, 0, 0, 0.4);
+}
+
+.page-home .km-ceo-signature__name {
+  display: block;
+  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.92rem, 2vw, 1.05rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 0.35rem;
+}
+
+.page-home .km-ceo-signature__role {
+  display: block;
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4da3ff;
+  margin: 0;
+}
+
+.page-home .km-ceo-signature__org {
+  display: block;
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0.55rem 0 0;
+  line-height: 1.45;
+}
+
+/* Portrait — geometry echoing portal shapes */
+.page-home .km-ceo-portrait {
+  margin: 0;
+  text-align: center;
+}
+
+.page-home .km-ceo-portrait__frame {
+  position: relative;
+  display: inline-block;
+  max-width: min(100%, 380px);
+  margin: 0 auto;
+  padding: 6px;
+  background: linear-gradient(135deg, rgba(0, 123, 255, 0.55), rgba(255, 255, 255, 0.15), rgba(0, 123, 255, 0.35));
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 64px rgba(0, 0, 0, 0.5),
+    0 0 80px rgba(0, 123, 255, 0.15);
+}
+
+.page-home .km-ceo-portrait__frame::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(77, 163, 255, 0.4);
+  pointer-events: none;
+  animation: kmCeoRing 22s linear infinite;
+}
+
+@keyframes kmCeoRing {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home .km-ceo-portrait__frame::before {
+    animation: none;
+  }
+}
+
+.page-home .km-ceo-portrait__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #0a0a0a;
+}
+
+.page-home .km-ceo-portrait__cap {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+@media (max-width: 991.98px) {
+  .page-home .km-ceo-portrait {
+    margin-top: 2rem;
+  }
+
+  .page-home .km-ceo-portrait__frame {
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home .km-ceo-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

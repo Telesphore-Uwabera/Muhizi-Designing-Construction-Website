@@ -19,25 +19,27 @@ document.addEventListener('DOMContentLoaded', function() {
     getYear();
 });
 
-//service section owl carousel
-$(".service_owl-carousel").owlCarousel({
-    autoplay: true,
-    center: true,
-    nav: true,
-    loop: true,
-    margin: 0,
-    responsive: {
-        0: {
-            items: 1
-        },
-        768: {
-            items: 3,
-        },
-        991: {
-            items: 3
+// service section owl carousel (homepage uses scroll portals instead)
+if ($(".service_owl-carousel").length) {
+    $(".service_owl-carousel").owlCarousel({
+        autoplay: true,
+        center: true,
+        nav: true,
+        loop: true,
+        margin: 0,
+        responsive: {
+            0: {
+                items: 1
+            },
+            768: {
+                items: 3,
+            },
+            991: {
+                items: 3
+            }
         }
-    }
-});
+    });
+}
 
 // owl carousel slider js
 var owl = $('.portfolio_carousel').owlCarousel({

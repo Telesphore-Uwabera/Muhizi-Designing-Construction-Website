@@ -21,9 +21,11 @@ access.log
 ehthumbs.db
 Thumbs.db
 
-# IDE files
+# IDE / tooling
 .vscode/
 .idea/
+.snapshots/
+
 *.swp
 *.swo
 *~
@@ -44,6 +46,11 @@ tmp/
 
 # Node modules (if using npm)
 node_modules/
+
+# Node API (local env; MongoDB holds app data)
+server/.env
+server/dist/
+server/data/*.json
 
 # Composer files (if using Composer)
 vendor/
