@@ -119,18 +119,17 @@
 }
 
 .page-home .km-ceo-pillars {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem 0.65rem;
   margin-bottom: 1.75rem;
+  align-items: stretch;
+  max-width: 22rem;
 }
 
-@media (max-width: 991.98px) {
+@media (min-width: 992px) {
   .page-home .km-ceo-pillars {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-items: center;
-    gap: 0.5rem 0.65rem;
+    max-width: 24rem;
   }
 }
 
@@ -140,11 +139,20 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
   border: 1px dashed rgba(77, 163, 255, 0.45);
   background: rgba(0, 123, 255, 0.08);
   color: rgba(255, 255, 255, 0.92);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+  hyphens: none;
 }
 
 /* Name / title under portrait */
