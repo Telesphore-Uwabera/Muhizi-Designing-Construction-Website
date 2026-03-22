@@ -1,0 +1,321 @@
+/**
+ * Scroll-scrubbed circular portals — alternating light / dark scenes.
+ * Cards: three unique border & surface treatments + scroll-driven motion via --card-tx.
+ */
+
+.page-home .km-values-section {
+  padding: 0;
+  margin: 0;
+  background: #000;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.page-home .km-value-scene {
+  --content-op: 0;
+  --content-y: 20px;
+  position: relative;
+  min-height: 175vh;
+  background: #000;
+}
+
+/* Objectives / “Excellence always” — doubled scroll track so the portal opens fully before the next section */
+.page-home .km-value-scene--extended {
+  min-height: 480vh;
+}
+
+.page-home .km-value-scene__sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ——— Portal: white (light) vs near-black (dark), alternating ——— */
+.page-home .km-value-scene--light .km-value-scene__portal {
+  background: #fff;
+  color: #000;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.page-home .km-value-scene--dark .km-value-scene__portal {
+  background: #0a0a0a;
+  color: #f2f2f2;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 0 80px rgba(0, 123, 255, 0.04);
+}
+
+.page-home .km-value-scene__portal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 3rem);
+  /* clip-path set by km-values-portal.js (circle | ellipse | rhombus | star) */
+  clip-path: circle(11% at 50% 45%);
+  will-change: clip-path;
+}
+
+.page-home .km-value-scene__inner {
+  width: 100%;
+  max-width: min(96vw, 72rem);
+  margin: 0 auto;
+  text-align: center;
+  opacity: var(--content-op);
+  transform: translate3d(0, var(--content-y), 0);
+}
+
+.page-home .km-value-scene__header {
+  margin-bottom: clamp(1rem, 3vw, 1.75rem);
+}
+
+.page-home .km-value-scene--light .km-value-scene__eyebrow {
+  color: #007bff;
+}
+
+.page-home .km-value-scene--dark .km-value-scene__eyebrow {
+  color: #4da3ff;
+  text-shadow: 0 0 24px rgba(0, 123, 255, 0.35);
+}
+
+.page-home .km-value-scene__eyebrow {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+
+.page-home .km-value-scene--light .km-value-scene__title {
+  color: #000;
+}
+
+.page-home .km-value-scene--dark .km-value-scene__title {
+  color: #fff;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.5);
+}
+
+.page-home .km-value-scene__title {
+  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.85rem, 5.5vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.page-home .km-value-scene--light .km-value-scene__lead {
+  color: rgba(0, 0, 0, 0.78);
+}
+
+.page-home .km-value-scene--dark .km-value-scene__lead {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.page-home .km-value-scene__lead {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: clamp(0.98rem, 2vw, 1.15rem);
+  line-height: 1.65;
+  font-weight: 500;
+  margin: 0 auto clamp(1.25rem, 3vw, 2rem);
+  max-width: 62rem;
+  text-align: center;
+}
+
+.page-home .km-value-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.85rem, 2.2vw, 1.35rem);
+  text-align: left;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 992px) {
+  .page-home .km-value-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Base card: motion from JS --card-tx */
+.page-home .km-value-card {
+  transform: var(--card-tx, translate3d(0, 0, 0));
+  will-change: transform;
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    filter 0.35s ease;
+}
+
+.page-home .km-value-card:hover {
+  filter: brightness(1.04);
+}
+
+/* ——— Light theme cards: three border personalities ——— */
+.page-home .km-value-scene--light .km-value-card--a {
+  background: linear-gradient(145deg, #fff 0%, #f6f8fb 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #007bff;
+  border-radius: 10px 16px 16px 10px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 10px 32px rgba(0, 0, 0, 0.07);
+}
+
+.page-home .km-value-scene--light .km-value-card--b {
+  background: #fafafa;
+  border: 2px dashed rgba(0, 123, 255, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(0, 123, 255, 0.08);
+  position: relative;
+}
+
+.page-home .km-value-scene--light .km-value-card--b::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 3px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, transparent, #007bff, transparent);
+  opacity: 0.85;
+}
+
+.page-home .km-value-scene--light .km-value-card--c {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 22px 8px 22px 8px;
+  box-shadow:
+    0 0 0 3px rgba(0, 123, 255, 0.12),
+    0 12px 36px rgba(0, 0, 0, 0.08);
+}
+
+.page-home .km-value-scene--light .km-value-card--a:hover,
+.page-home .km-value-scene--light .km-value-card--b:hover,
+.page-home .km-value-scene--light .km-value-card--c:hover {
+  box-shadow:
+    0 14px 44px rgba(0, 123, 255, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.page-home .km-value-scene--light .km-value-card__title {
+  color: #000;
+}
+
+.page-home .km-value-scene--light .km-value-card__text {
+  color: rgba(0, 0, 0, 0.76);
+}
+
+/* ——— Dark theme cards: three different treatments ——— */
+.page-home .km-value-scene--dark .km-value-card--a {
+  background: linear-gradient(165deg, #121214 0%, #1a1a1f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 3px solid #007bff;
+  border-radius: 16px 10px 10px 16px;
+  box-shadow:
+    0 0 0 1px rgba(0, 123, 255, 0.15),
+    0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.page-home .km-value-scene--dark .km-value-card--b {
+  position: relative;
+  background: #0e0e12;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px 12px 12px 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.page-home .km-value-scene--dark .km-value-card--b::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  border: 1px dashed rgba(77, 163, 255, 0.25);
+  pointer-events: none;
+}
+
+.page-home .km-value-scene--dark .km-value-card--c {
+  background: #101015;
+  border: none;
+  border-radius: 12px;
+  outline: 2px solid rgba(255, 255, 255, 0.12);
+  outline-offset: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.page-home .km-value-scene--dark .km-value-card--a:hover,
+.page-home .km-value-scene--dark .km-value-card--b:hover,
+.page-home .km-value-scene--dark .km-value-card--c:hover {
+  box-shadow:
+    0 0 28px rgba(0, 123, 255, 0.2),
+    0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.page-home .km-value-scene--dark .km-value-card__title {
+  color: #fff;
+}
+
+.page-home .km-value-scene--dark .km-value-card__text {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.page-home .km-value-card__title {
+  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.88rem, 2.4vw, 1.12rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 0.45rem;
+  line-height: 1.25;
+}
+
+.page-home .km-value-card__text {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: clamp(0.8rem, 2.1vw, 1rem);
+  line-height: 1.6;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Reduced motion / static */
+.page-home .km-value-scene.km-value-scene--static {
+  min-height: auto;
+}
+
+.page-home .km-value-scene.km-value-scene--static .km-value-scene__sticky {
+  position: relative;
+  height: auto;
+  min-height: 70vh;
+  padding: clamp(3rem, 10vw, 5rem) 0;
+}
+
+.page-home .km-value-scene.km-value-scene--static .km-value-scene__portal {
+  position: relative;
+  clip-path: none;
+  border-radius: 0;
+  min-height: 60vh;
+}
+
+.page-home .km-value-scene.km-value-scene--static .km-value-scene__inner {
+  opacity: 1;
+  transform: none;
+}
+
+.page-home .km-value-scene.km-value-scene--static .km-value-card {
+  transform: none !important;
+}
+

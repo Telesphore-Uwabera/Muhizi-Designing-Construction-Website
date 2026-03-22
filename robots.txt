@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Admin panel: do not index
+Disallow: /admin-panel/
+
+Sitemap: https://www.muhizidesigningconstruction.rw/sitemap.xml

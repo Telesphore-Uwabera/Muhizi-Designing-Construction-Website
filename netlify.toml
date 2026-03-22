@@ -1,0 +1,6 @@
+# Static site deploy (HTML/CSS/JS at repo root).
+# Extensionless links like /contact are mapped in _redirects.
+
+[build]
+  publish = "."
+  command = "true"
