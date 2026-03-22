@@ -82,12 +82,37 @@ function parseCorsOrigins(raw: string): string[] {
 
 const corsAllowList = parseCorsOrigins(process.env.CORS_ORIGIN || "");
 
+function envTruthy(name: string): boolean {
+  const v = String(process.env[name] ?? "").trim().toLowerCase();
+  return v === "1" || v === "true" || v === "yes";
+}
+
 /** Optional: site slug from Netlify URL (e.g. muhizi for muhizi.netlify.app). Allows that URL + deploy-preview URLs. */
 const corsNetlifySite = (process.env.CORS_NETLIFY_SITE || "").trim().toLowerCase();
+
+/** In production, also allow these frontends if Render env omits CORS_ORIGIN (set CORS_DISABLE_BUILTIN_DEFAULTS=1 to turn off). */
+const corsBuiltinOriginsDisabled = envTruthy("CORS_DISABLE_BUILTIN_DEFAULTS");
+
+const deployProductionLike =
+  process.env.NODE_ENV === "production" ||
+  String(process.env.RENDER ?? "").toLowerCase() === "true";
+
+function builtInProductionOrigins(): readonly string[] {
+  if (corsBuiltinOriginsDisabled || !deployProductionLike) return [];
+  return [
+    "https://muhizi.netlify.app",
+    "https://www.muhizidesigningconstruction.rw",
+    "https://muhizidesigningconstruction.rw",
+  ];
+}
 
 function corsOriginAllowed(origin: string | undefined): origin is string {
   if (!origin) return false;
   if (corsAllowList.includes(origin)) return true;
+  if (builtInProductionOrigins().includes(origin)) return true;
+  if (deployProductionLike && !corsBuiltinOriginsDisabled) {
+    if (/^https:\/\/[a-z0-9-]+--muhizi\.netlify\.app$/i.test(origin)) return true;
+  }
   if (corsNetlifySite) {
     const safe = corsNetlifySite.replace(/[^a-z0-9-]/g, "");
     if (!safe) return false;
@@ -101,20 +126,20 @@ function corsOriginAllowed(origin: string | undefined): origin is string {
   return false;
 }
 
-function envTruthy(name: string): boolean {
-  const v = String(process.env[name] ?? "").trim().toLowerCase();
-  return v === "1" || v === "true" || v === "yes";
-}
-
 /** Browse static pages locally without MongoDB; all /api/* respond with 503. */
 const devStaticOnly = envTruthy("DEV_STATIC_ONLY");
 
 app.set("trust proxy", 1);
 
-const corsEnabled = corsAllowList.length > 0 || Boolean(corsNetlifySite);
-if (process.env.NODE_ENV === "production" && !corsEnabled) {
+/** Run CORS middleware whenever cross-origin browser clients are possible (env, Netlify slug, or production built-in list). */
+const corsEnabled =
+  corsAllowList.length > 0 ||
+  Boolean(corsNetlifySite) ||
+  (deployProductionLike && !corsBuiltinOriginsDisabled);
+
+if (deployProductionLike && !corsEnabled) {
   console.warn(
-    "[muhizi] CORS is off (no CORS_ORIGIN / CORS_NETLIFY_SITE). Browsers on Netlify or another host cannot call this API — set CORS_ORIGIN, e.g. https://muhizi.netlify.app"
+    "[muhizi] CORS middleware disabled (CORS_DISABLE_BUILTIN_DEFAULTS=1 and no CORS_ORIGIN / CORS_NETLIFY_SITE)."
   );
 }
 
@@ -126,7 +151,7 @@ if (corsEnabled) {
       res.setHeader("Access-Control-Allow-Credentials", "true");
     }
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,DELETE,OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
     if (req.method === "OPTIONS") return res.sendStatus(204);
     next();
   });
