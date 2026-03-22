@@ -42,7 +42,9 @@ export type AdminRecord = {
 export async function connectDb(): Promise<void> {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri) {
-    throw new Error("Set MONGODB_URI in server/.env (e.g. MongoDB Atlas connection string)");
+    throw new Error(
+      "Set MONGODB_URI in server/.env (MongoDB Atlas URI). For local static preview without DB, use DEV_STATIC_ONLY=1."
+    );
   }
   await mongoose.connect(uri);
 }

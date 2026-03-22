@@ -72,8 +72,11 @@ declare module "express-session" {
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-/** Exact origin of static site when API is on another host (e.g. Netlify → Render). Enables CORS + cross-site session cookies. */
-const corsOrigin = (process.env.CORS_ORIGIN || "").trim();
+/** Origins allowed for browser API calls when static site is on another host (comma-separated). */
+const corsAllowList = (process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 
 function envTruthy(name: string): boolean {
   const v = String(process.env[name] ?? "").trim().toLowerCase();
@@ -85,10 +88,10 @@ const devStaticOnly = envTruthy("DEV_STATIC_ONLY");
 
 app.set("trust proxy", 1);
 
-if (corsOrigin) {
+if (corsAllowList.length) {
   app.use((req, res, next) => {
     const origin = req.get("origin");
-    if (origin === corsOrigin) {
+    if (origin && corsAllowList.includes(origin)) {
       res.setHeader("Access-Control-Allow-Origin", origin);
       res.setHeader("Access-Control-Allow-Credentials", "true");
     }
@@ -110,7 +113,7 @@ app.use(
     cookie: {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: corsOrigin ? "none" : "lax",
+      sameSite: corsAllowList.length ? "none" : "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     },
   })
