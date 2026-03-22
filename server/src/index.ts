@@ -151,11 +151,20 @@ if (corsEnabled) {
       res.setHeader("Access-Control-Allow-Credentials", "true");
     }
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,DELETE,OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
+    res.setHeader(
+      "Access-Control-Allow-Headers",
+      "Content-Type, Accept, X-Requested-With"
+    );
     if (req.method === "OPTIONS") return res.sendStatus(204);
     next();
   });
 }
+
+/** HTTPS on Render even when NODE_ENV is unset; SameSite=None requires Secure or browsers drop the cookie. */
+const sessionCookieSecure =
+  deployProductionLike || String(process.env.NODE_ENV).toLowerCase() === "production";
+const sessionSameSite: "none" | "lax" =
+  corsEnabled && sessionCookieSecure ? "none" : "lax";
 
 app.use(cookieParser());
 app.use(express.json());
@@ -167,8 +176,8 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: corsEnabled ? "none" : "lax",
+      secure: sessionCookieSecure,
+      sameSite: sessionSameSite,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     },
   })
@@ -280,8 +289,11 @@ app.post("/api/auth/login", async (req, res, next) => {
     }
     const ok = await bcrypt.compare(String(password), admin.passwordHash);
     if (!ok) return res.status(401).json({ error: "Invalid credentials" });
-    req.session.admin = true;
-    res.json({ ok: true });
+    req.session.regenerate((regenErr) => {
+      if (regenErr) return next(regenErr);
+      req.session.admin = true;
+      res.json({ ok: true });
+    });
   } catch (e) {
     next(e);
   }
@@ -289,7 +301,12 @@ app.post("/api/auth/login", async (req, res, next) => {
 
 app.post("/api/auth/logout", (req, res) => {
   req.session.destroy(() => {
-    res.clearCookie("muhizi.sid");
+    res.clearCookie("muhizi.sid", {
+      path: "/",
+      httpOnly: true,
+      secure: sessionCookieSecure,
+      sameSite: sessionSameSite,
+    });
     res.json({ ok: true });
   });
 });
