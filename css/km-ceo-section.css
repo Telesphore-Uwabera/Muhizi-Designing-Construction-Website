@@ -125,6 +125,15 @@
   margin-bottom: 1.75rem;
 }
 
+@media (max-width: 991.98px) {
+  .page-home .km-ceo-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 0.5rem 0.65rem;
+  }
+}
+
 .page-home .km-ceo-pillar {
   font-family: var(--md-font-body), "Outfit", sans-serif;
   font-size: 0.72rem;
