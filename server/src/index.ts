@@ -73,10 +73,33 @@ declare module "express-session" {
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 /** Origins allowed for browser API calls when static site is on another host (comma-separated). */
-const corsAllowList = (process.env.CORS_ORIGIN || "")
-  .split(",")
-  .map((s) => s.trim())
-  .filter(Boolean);
+function parseCorsOrigins(raw: string): string[] {
+  return raw
+    .split(",")
+    .map((s) => s.trim().replace(/^["']|["']$/g, ""))
+    .filter(Boolean);
+}
+
+const corsAllowList = parseCorsOrigins(process.env.CORS_ORIGIN || "");
+
+/** Optional: site slug from Netlify URL (e.g. muhizi for muhizi.netlify.app). Allows that URL + deploy-preview URLs. */
+const corsNetlifySite = (process.env.CORS_NETLIFY_SITE || "").trim().toLowerCase();
+
+function corsOriginAllowed(origin: string | undefined): origin is string {
+  if (!origin) return false;
+  if (corsAllowList.includes(origin)) return true;
+  if (corsNetlifySite) {
+    const safe = corsNetlifySite.replace(/[^a-z0-9-]/g, "");
+    if (!safe) return false;
+    if (origin === `https://${safe}.netlify.app`) return true;
+    const preview = new RegExp(
+      `^https://[a-z0-9-]+--${safe.replace(/-/g, "\\-")}\\.netlify\\.app$`,
+      "i"
+    );
+    if (preview.test(origin)) return true;
+  }
+  return false;
+}
 
 function envTruthy(name: string): boolean {
   const v = String(process.env[name] ?? "").trim().toLowerCase();
@@ -88,10 +111,17 @@ const devStaticOnly = envTruthy("DEV_STATIC_ONLY");
 
 app.set("trust proxy", 1);
 
-if (corsAllowList.length) {
+const corsEnabled = corsAllowList.length > 0 || Boolean(corsNetlifySite);
+if (process.env.NODE_ENV === "production" && !corsEnabled) {
+  console.warn(
+    "[muhizi] CORS is off (no CORS_ORIGIN / CORS_NETLIFY_SITE). Browsers on Netlify or another host cannot call this API — set CORS_ORIGIN, e.g. https://muhizi.netlify.app"
+  );
+}
+
+if (corsEnabled) {
   app.use((req, res, next) => {
     const origin = req.get("origin");
-    if (origin && corsAllowList.includes(origin)) {
+    if (corsOriginAllowed(origin)) {
       res.setHeader("Access-Control-Allow-Origin", origin);
       res.setHeader("Access-Control-Allow-Credentials", "true");
     }
@@ -113,7 +143,7 @@ app.use(
     cookie: {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: corsAllowList.length ? "none" : "lax",
+      sameSite: corsEnabled ? "none" : "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     },
   })
