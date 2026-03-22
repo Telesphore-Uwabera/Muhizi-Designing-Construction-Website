@@ -165,17 +165,18 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="category">Category</label>
-                                    <input type="text" class="form-control" id="category" name="category" required
-                                        placeholder="e.g. Residential, Commercial, Interior"
-                                        list="gallery-category-suggestions">
-                                    <datalist id="gallery-category-suggestions">
-                                        <option value="Residential"></option>
-                                        <option value="Commercial"></option>
-                                        <option value="Interior"></option>
-                                        <option value="Infrastructure"></option>
-                                        <option value="Landscape"></option>
-                                        <option value="Renovation"></option>
-                                    </datalist>
+                                    <select class="form-control" id="category" name="category" required>
+                                        <option value="" disabled selected>Choose a category…</option>
+                                        <option value="Residential">Residential</option>
+                                        <option value="Commercial">Commercial</option>
+                                        <option value="Interior">Interior</option>
+                                        <option value="Infrastructure">Infrastructure</option>
+                                        <option value="Landscape">Landscape</option>
+                                        <option value="Renovation">Renovation</option>
+                                        <option value="__other__">Other…</option>
+                                    </select>
+                                    <input type="text" class="form-control mt-2" id="categoryOther" name="categoryOther"
+                                        placeholder="Type category name" style="display:none" autocomplete="off">
                                     <small class="form-text text-muted">Required. Use the same category on every upload in a project group so gallery filters stay consistent.</small>
                                 </div>
                                 <div class="form-group">
@@ -214,13 +215,28 @@
     <script src="admin-common.js"></script>
     <script>
       requireAdmin().catch(function () { window.location.href = "index.html"; });
+      (function () {
+        var catSel = document.getElementById("category");
+        var catOther = document.getElementById("categoryOther");
+        if (catSel && catOther) {
+          catSel.addEventListener("change", function () {
+            var show = catSel.value === "__other__";
+            catOther.style.display = show ? "block" : "none";
+            catOther.required = show;
+            if (!show) catOther.value = "";
+          });
+        }
+      })();
       document.getElementById("uploadForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var cap = document.getElementById("caption").value.trim();
         var desc = document.getElementById("description").value.trim();
         var slug = document.getElementById("projectSlug").value.trim();
-        var cat = document.getElementById("category").value.trim();
-        if (!cap || !desc || !slug || !cat) {
+        var catSel = document.getElementById("category");
+        var cat = catSel.value === "__other__"
+          ? document.getElementById("categoryOther").value.trim()
+          : catSel.value.trim();
+        if (!cap || !desc || !slug || !catSel.value || (catSel.value === "__other__" && !cat)) {
           alert("Please fill in every field (title, description, project group ID, category, and at least one image).");
           return;
         }
@@ -256,6 +272,12 @@
               msg.className = "mt-2 small text-success";
               document.getElementById("uploadForm").reset();
             } else {
+              if (x.r.status === 401) {
+                msg.textContent = "Session expired or not signed in. Redirecting to sign-in…";
+                msg.className = "mt-2 small text-danger";
+                setTimeout(function () { window.location.href = "index.html"; }, 1500);
+                return;
+              }
               msg.textContent = x.j.error || "Upload failed";
               msg.className = "mt-2 small text-danger";
             }

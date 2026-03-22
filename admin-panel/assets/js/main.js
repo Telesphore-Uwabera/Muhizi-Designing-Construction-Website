@@ -121,21 +121,21 @@
   });
 
   /**
-   * Initiate quill editors
+   * Initiate quill editors (only if Quill is loaded on the page)
    */
-  if (select(".quill-editor-default")) {
+  if (typeof Quill !== "undefined" && select(".quill-editor-default")) {
     new Quill(".quill-editor-default", {
       theme: "snow",
     });
   }
 
-  if (select(".quill-editor-bubble")) {
+  if (typeof Quill !== "undefined" && select(".quill-editor-bubble")) {
     new Quill(".quill-editor-bubble", {
       theme: "bubble",
     });
   }
 
-  if (select(".quill-editor-full")) {
+  if (typeof Quill !== "undefined" && select(".quill-editor-full")) {
     new Quill(".quill-editor-full", {
       modules: {
         toolbar: [
@@ -193,11 +193,12 @@
   }
 
   /**
-   * Initiate TinyMCE Editor
+   * Initiate TinyMCE Editor (only if tinymce.js is loaded and a target exists)
    */
   const useDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const isSmallScreen = window.matchMedia("(max-width: 1023.5px)").matches;
 
+  if (typeof tinymce !== "undefined" && document.querySelector("textarea.tinymce-editor")) {
   tinymce.init({
     selector: "textarea.tinymce-editor",
     plugins:
@@ -301,6 +302,7 @@
     content_style:
       "body { font-family:Helvetica,Arial,sans-serif; font-size:16px }",
   });
+  }
 
   /**
    * Initiate Bootstrap validation check
@@ -325,20 +327,23 @@
   /**
    * Initiate Datatables
    */
-  const datatables = select(".datatable", true);
-  datatables.forEach((datatable) => {
-    new simpleDatatables.DataTable(datatable);
-  });
+  if (typeof simpleDatatables !== "undefined") {
+    const datatables = select(".datatable", true);
+    datatables.forEach((datatable) => {
+      new simpleDatatables.DataTable(datatable);
+    });
+  }
 
   /**
    * Autoresize echart charts
    */
   const mainContainer = select("#main");
-  if (mainContainer) {
+  if (mainContainer && typeof echarts !== "undefined") {
     setTimeout(() => {
       new ResizeObserver(function () {
         select(".echart", true).forEach((getEchart) => {
-          echarts.getInstanceByDom(getEchart).resize();
+          const inst = echarts.getInstanceByDom(getEchart);
+          if (inst) inst.resize();
         });
       }).observe(mainContainer);
     }, 200);
