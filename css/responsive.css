@@ -160,7 +160,7 @@ img {
 }
 
 .header_top {
-  background-image: url('../assets/images/hero-bg.jpg'); /* Set the background image */
+  background-image: url('../assets/images/hero-bg.webp'); /* Set the background image */
   background-size: cover; /* Ensure the image covers the section */
   background-position: center; /* Center the image */
   background-repeat: no-repeat; /* Prevent repetition of the image */

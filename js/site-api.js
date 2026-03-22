@@ -89,6 +89,14 @@
     );
   }
 
+  /**
+   * Offline / API-failure fallback for the home and architecture *project grids* only.
+   * When GET /api/projects succeeds, cards use `previewUrls` from the API (Mongo + Cloudinary), not these paths.
+   * This data is used only if the request fails or returns an empty `projects` array (see loadHomeProjectsGrid / loadArchitectureGalleryPage).
+   * Several URLs below are shared with static pages (e.g. training card images, index hero) — those pages always load them from disk.
+   * Extra strip images used *only* in this fallback marquee (nowhere in HTML/CSS): 1.webp, 2.webp, 3.webp, 4.webp,
+   * back2.webp, s.webp, image1.webp, 1a.webp, 2a.webp, 3a.webp, about.webp, e.webp.
+   */
   var sampleProjects = [
     {
       id: "",
@@ -96,10 +104,10 @@
       category: "Showcase",
       title: "Architectural & Built Environment",
       previewUrls: [
-        "assets/images/architecture.jpg",
-        "assets/images/abouta.jpg",
-        "assets/images/hero/699c32f051784.jpg",
-        "assets/images/1.JPG",
+        "assets/images/architecture.webp",
+        "assets/images/abouta.webp",
+        "assets/images/hero/699c32f051784.webp",
+        "assets/images/1.webp",
       ],
     },
     {
@@ -108,10 +116,10 @@
       category: "Infrastructure",
       title: "Highway & Public Infrastructure",
       previewUrls: [
-        "assets/images/highway.jpg",
-        "assets/images/2.JPG",
-        "assets/images/back2.jpg",
-        "assets/images/3.JPG",
+        "assets/images/highway.webp",
+        "assets/images/2.webp",
+        "assets/images/back2.webp",
+        "assets/images/3.webp",
       ],
     },
     {
@@ -120,10 +128,10 @@
       category: "Structural",
       title: "Structural Analysis",
       previewUrls: [
-        "assets/images/structural.jpg",
-        "assets/images/4.jpg",
-        "assets/images/hero/694c49d0e148d.jpeg",
-        "assets/images/s.jpg",
+        "assets/images/structural.webp",
+        "assets/images/4.webp",
+        "assets/images/hero/694c49d0e148d.webp",
+        "assets/images/s.webp",
       ],
     },
     {
@@ -132,10 +140,10 @@
       category: "Interior",
       title: "Interior Design",
       previewUrls: [
-        "assets/images/interior.jpg",
-        "assets/images/image1.jpg",
-        "assets/images/1a.jpg",
-        "assets/images/2a.jpg",
+        "assets/images/interior.webp",
+        "assets/images/image1.webp",
+        "assets/images/1a.webp",
+        "assets/images/2a.webp",
       ],
     },
     {
@@ -144,10 +152,10 @@
       category: "GIS",
       title: "GIS & Remote Sensing",
       previewUrls: [
-        "assets/images/gis.jpg",
-        "assets/images/3a.jpg",
-        "assets/images/training.jpg",
-        "assets/images/about.jpg",
+        "assets/images/gis.webp",
+        "assets/images/3a.webp",
+        "assets/images/training.webp",
+        "assets/images/about.webp",
       ],
     },
     {
@@ -156,10 +164,10 @@
       category: "Management",
       title: "Construction Management",
       previewUrls: [
-        "assets/images/construction management.jpg",
-        "assets/images/5.jpg",
-        "assets/images/e.jpg",
-        "assets/images/back.jpg",
+        "assets/images/construction management.webp",
+        "assets/images/5.webp",
+        "assets/images/e.webp",
+        "assets/images/back.webp",
       ],
     },
   ];

@@ -99,7 +99,7 @@
   content: "";
   position: absolute;
   inset: -12%;
-  background: url("../assets/images/hero/699c32f051784.jpg") center center / cover no-repeat;
+  background: url("../assets/images/hero/699c32f051784.webp") center center / cover no-repeat;
   animation: km-home-contact-bg-drift 42s ease-in-out infinite alternate;
   will-change: transform;
   z-index: 0;
