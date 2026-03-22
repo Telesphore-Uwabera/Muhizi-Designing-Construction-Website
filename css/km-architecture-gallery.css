@@ -17,7 +17,7 @@
 }
 
 .page-architecture .km-arch-gallery-section .heading_container h2 span {
-  color: #66b0ff !important;
+  color: var(--color-blue-400) !important;
 }
 
 /* architecture.html uses .team_section for this block — same treatment as .km-arch-gallery-section */
@@ -54,7 +54,7 @@
   height: clamp(220px, 32vw, 300px);
   overflow: hidden;
   border-radius: 12px;
-  border: 2px solid rgba(0, 123, 255, 0.45);
+  border: 2px solid rgba(14, 29, 66, 0.45);
   background: #050505;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
@@ -85,7 +85,7 @@
   margin: 1rem 0 0;
   font-size: clamp(1rem, 2.2vw, 1.125rem);
   font-weight: 700;
-  color: #66b0ff;
+  color: var(--color-blue-400);
   line-height: 1.35;
 }
 

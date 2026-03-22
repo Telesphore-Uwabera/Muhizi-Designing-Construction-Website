@@ -16,7 +16,7 @@
 }
 
 .page-home .km-projects-gallery .md-kicker {
-  color: #007bff;
+  color: var(--color-blue-600);
 }
 
 .page-home .km-projects-gallery .md-section-title {
@@ -40,7 +40,7 @@
 
 .page-home .km-gallery-card-link:hover .km-gallery-card__title,
 .page-home .km-gallery-card-link:focus .km-gallery-card__title {
-  color: #0056b3;
+  color: var(--color-blue-800);
   text-decoration: underline;
 }
 
@@ -58,7 +58,7 @@
   height: clamp(220px, 32vw, 300px);
   overflow: hidden;
   border-radius: 12px;
-  border: 2px solid rgba(0, 123, 255, 0.35);
+  border: 2px solid rgba(14, 29, 66, 0.35);
   background: #0a0a0a;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
 }
@@ -89,7 +89,7 @@
   margin: 1rem 0 0;
   font-size: clamp(1rem, 2.2vw, 1.125rem);
   font-weight: 700;
-  color: #007bff;
+  color: var(--color-blue-600);
   line-height: 1.35;
 }
 

@@ -62,10 +62,11 @@
 .page-training .training-card .card-title {
   border-radius: 0 0 8px 8px;
   flex-shrink: 0;
+  color: #fff;
 }
 
 .page-training .training-card:focus {
-  outline: 2px solid var(--color-blue-800, #0d47a1);
+  outline: 2px solid var(--color-blue-800, #0e1d42);
   outline-offset: 3px;
 }
 

@@ -7,11 +7,11 @@
 :root {
   --md-font-display: "Roboto Slab", serif;
   --md-font-body: "Roboto", sans-serif;
-  /* Blue #007bff, white #fff, black #000 */
+  /* Align with css/style.css --color-blue-* */
   --md-black: #000;
   --md-charcoal: #000;
-  --md-accent: #007bff;
-  --md-accent-bright: #66b0ff;
+  --md-accent: var(--color-blue-600);
+  --md-accent-bright: var(--color-blue-400);
   --md-white: #fff;
   --md-muted: rgba(255, 255, 255, 0.78);
   --md-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -158,7 +158,7 @@ body {
     135deg,
     rgba(0, 0, 0, 0.88) 0%,
     rgba(0, 68, 148, 0.9) 45%,
-    rgba(0, 123, 255, 0.88) 100%
+    rgba(14, 29, 66, 0.88) 100%
   ) !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -218,7 +218,7 @@ body {
     105deg,
     rgba(0, 0, 0, 0.78) 0%,
     rgba(0, 86, 179, 0.42) 50%,
-    rgba(0, 123, 255, 0.2) 100%
+    rgba(14, 29, 66, 0.2) 100%
   );
 }
 
@@ -340,7 +340,7 @@ body {
   border-radius: 999px;
   border: none;
   box-shadow:
-    0 4px 24px rgba(0, 123, 255, 0.35),
+    0 4px 24px rgba(14, 29, 66, 0.35),
     0 0 0 1px rgba(255, 255, 255, 0.2);
   transition:
     transform 0.35s var(--md-ease-spring),
@@ -350,7 +350,7 @@ body {
 .md-cta-pill:hover {
   transform: translateY(-3px) scale(1.02);
   box-shadow:
-    0 12px 40px rgba(0, 123, 255, 0.45),
+    0 12px 40px rgba(14, 29, 66, 0.45),
     0 0 0 1px rgba(255, 255, 255, 0.35);
   color: var(--md-black) !important;
   text-decoration: none;
@@ -466,8 +466,8 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 123, 255, 0.12), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(0, 123, 255, 0.16), transparent 50%);
+  background: radial-gradient(ellipse 80% 50% at 20% 40%, rgba(14, 29, 66, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(14, 29, 66, 0.16), transparent 50%);
   pointer-events: none;
 }
 
@@ -526,7 +526,12 @@ body {
 .md-section-title .md-section-title__accent {
   display: block;
   margin-top: 0.2rem;
-  background: linear-gradient(105deg, #0056b3 0%, var(--md-accent) 45%, var(--md-accent-bright) 100%);
+  background: linear-gradient(
+    105deg,
+    var(--color-blue-800) 0%,
+    var(--md-accent) 45%,
+    var(--md-accent-bright) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
@@ -545,7 +550,7 @@ body {
   background: linear-gradient(180deg, #fff 0%, #fff 100%);
   box-shadow:
     0 4px 24px rgba(0, 0, 0, 0.06),
-    0 0 0 1px rgba(0, 123, 255, 0.08);
+    0 0 0 1px rgba(14, 29, 66, 0.08);
   transition:
     transform 0.45s var(--md-ease-out),
     box-shadow 0.45s var(--md-ease-out),
@@ -554,17 +559,17 @@ body {
 
 .service_section .box:hover {
   transform: translateY(-8px);
-  border-color: rgba(0, 123, 255, 0.35);
+  border-color: rgba(14, 29, 66, 0.35);
   box-shadow:
-    0 20px 50px rgba(0, 123, 255, 0.15),
-    0 0 0 1px rgba(0, 123, 255, 0.18);
+    0 20px 50px rgba(14, 29, 66, 0.15),
+    0 0 0 1px rgba(14, 29, 66, 0.18);
 }
 
 .service_section .box .detail-box h5 {
   font-family: var(--md-font-display);
   font-size: 1.25rem;
   letter-spacing: -0.02em;
-  background: linear-gradient(120deg, var(--md-accent), #0056b3);
+  background: linear-gradient(120deg, var(--md-accent), var(--color-blue-800));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;

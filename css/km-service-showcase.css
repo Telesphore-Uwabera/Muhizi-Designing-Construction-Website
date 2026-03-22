@@ -15,8 +15,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 50% at 10% 20%, rgba(0, 123, 255, 0.07), transparent 55%),
-    radial-gradient(ellipse 60% 45% at 90% 80%, rgba(0, 123, 255, 0.06), transparent 50%);
+    radial-gradient(ellipse 70% 50% at 10% 20%, rgba(14, 29, 66, 0.07), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 90% 80%, rgba(14, 29, 66, 0.06), transparent 50%);
   animation: km-service-bg-shift 20s ease-in-out infinite alternate;
 }
 
@@ -45,7 +45,7 @@
 }
 
 .page-service .km-service-showcase__head .md-kicker {
-  color: #66b0ff;
+  color: var(--color-blue-400);
 }
 
 .page-service .km-service-showcase__head .md-section-title {
@@ -90,7 +90,7 @@
   background: linear-gradient(145deg, #ffffff 0%, #eef2f7 100%);
   box-shadow:
     0 20px 50px rgba(0, 20, 60, 0.12),
-    0 0 0 1px rgba(0, 123, 255, 0.1);
+    0 0 0 1px rgba(14, 29, 66, 0.1);
   transform:
     perspective(1100px)
     rotateX(calc((0.5 - var(--km-scroll)) * 10deg))
@@ -109,14 +109,14 @@
 .page-service .km-service-card:hover {
   box-shadow:
     0 28px 60px rgba(0, 40, 100, 0.18),
-    0 0 0 1px rgba(0, 123, 255, 0.22);
+    0 0 0 1px rgba(14, 29, 66, 0.22);
 }
 
 .page-service .km-service-card__head {
   padding: 1.25rem 1.35rem;
   border-radius: 20px 20px 0 0;
-  background: linear-gradient(135deg, rgba(0, 123, 255, 0.12) 0%, rgba(0, 60, 120, 0.06) 100%);
-  border-bottom: 1px solid rgba(0, 123, 255, 0.15);
+  background: linear-gradient(135deg, rgba(14, 29, 66, 0.12) 0%, rgba(14, 29, 66, 0.06) 100%);
+  border-bottom: 1px solid rgba(14, 29, 66, 0.15);
 }
 
 .page-service .km-service-card__head h3 {
@@ -142,7 +142,7 @@
   height: 6px;
   margin-top: 0.5rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, #007bff, #66b0ff, #007bff);
+  background: linear-gradient(90deg, var(--color-blue-600), var(--color-blue-400), var(--color-blue-600));
   background-size: 200% 100%;
   animation: km-service-accent-flow 8s linear infinite;
   opacity: 0.85;

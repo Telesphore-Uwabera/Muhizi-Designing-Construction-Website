@@ -103,9 +103,9 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #007bff !important;
+  color: var(--color-blue-600) !important;
   line-height: 1;
-  text-shadow: 0 0 22px rgba(0, 123, 255, 0.5);
+  text-shadow: 0 0 22px rgba(14, 29, 66, 0.5);
 }
 
 .page-home .km-nav-menu-trigger .navbar-toggler-icon {
@@ -287,12 +287,12 @@
   flex: 0 1 auto;
   min-width: 0;
   font-size: clamp(1.5rem, 8.5vw + 1rem, 7.25rem);
-  color: #007bff !important;
-  -webkit-text-fill-color: #007bff;
+  color: var(--color-blue-600) !important;
+  -webkit-text-fill-color: var(--color-blue-600);
   -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5);
   paint-order: stroke fill;
   text-shadow:
-    0 0 42px rgba(0, 123, 255, 0.55),
+    0 0 42px rgba(14, 29, 66, 0.55),
     0 4px 28px rgba(0, 0, 0, 0.9);
 }
 
@@ -346,9 +346,9 @@
   border: 2px solid #fff;
   border-radius: 999px;
   box-shadow:
-    0 0 0 1px rgba(0, 123, 255, 0.5),
-    0 0 32px rgba(0, 123, 255, 0.75),
-    0 0 64px rgba(0, 123, 255, 0.35);
+    0 0 0 1px rgba(14, 29, 66, 0.5),
+    0 0 32px rgba(14, 29, 66, 0.75),
+    0 0 64px rgba(14, 29, 66, 0.35);
   transition:
     transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.35s ease,
@@ -360,9 +360,9 @@
   text-decoration: none;
   transform: translateY(-3px) scale(1.02);
   box-shadow:
-    0 0 0 1px rgba(0, 123, 255, 0.7),
-    0 0 48px rgba(0, 123, 255, 0.95),
-    0 0 96px rgba(0, 123, 255, 0.45);
+    0 0 0 1px rgba(14, 29, 66, 0.7),
+    0 0 48px rgba(14, 29, 66, 0.95),
+    0 0 96px rgba(14, 29, 66, 0.45);
 }
 
 /* Hide legacy hero classes inside KM stack on home */
@@ -389,7 +389,7 @@
 
 /* Marquee: brand blue band */
 .page-home .md-marquee {
-  background: #007bff;
+  background: var(--color-blue-600);
   border-color: rgba(255, 255, 255, 0.12);
 }
 
