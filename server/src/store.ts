@@ -352,8 +352,11 @@ export async function removeContact(id: string): Promise<ContactItem | null> {
 }
 
 export async function getAdmin(): Promise<AdminRecord | null> {
-  const username = process.env.ADMIN_USERNAME || "admin";
-  const doc = (await AdminModel.findOne({ username }).lean()) as AdminDocLean | null;
+  const preferred = (process.env.ADMIN_USERNAME || process.env.ADMIN_EMAIL || "admin").trim();
+  let doc = (await AdminModel.findOne({ username: preferred }).lean()) as AdminDocLean | null;
+  if (!doc) {
+    doc = (await AdminModel.findOne().sort({ _id: 1 }).lean()) as AdminDocLean | null;
+  }
   if (!doc) return null;
   return { username: doc.username, passwordHash: doc.passwordHash };
 }

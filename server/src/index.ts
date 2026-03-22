@@ -50,7 +50,7 @@ function ensureCloudinary() {
 }
 
 async function ensureAdminUser() {
-  const username = process.env.ADMIN_USERNAME || "admin";
+  const username = (process.env.ADMIN_USERNAME || process.env.ADMIN_EMAIL || "admin").trim();
   const existing = await getAdmin();
   if (existing) return;
 
@@ -88,7 +88,7 @@ function envTruthy(name: string): boolean {
   return v === "1" || v === "true" || v === "yes";
 }
 
-/** Optional: site slug from Netlify URL (e.g. muhizi for muhizi.netlify.app). Allows that URL + deploy-preview URLs. */
+/** Optional: site slug from Netlify URL (e.g. muhizi). Allows *.netlify.app + deploy-preview URLs. */
 const corsNetlifySite = (process.env.CORS_NETLIFY_SITE || "").trim().toLowerCase();
 
 /** In production, also allow these frontends if Render env omits CORS_ORIGIN (set CORS_DISABLE_BUILTIN_DEFAULTS=1 to turn off). */
@@ -101,9 +101,10 @@ const deployProductionLike =
 function builtInProductionOrigins(): readonly string[] {
   if (corsBuiltinOriginsDisabled || !deployProductionLike) return [];
   return [
-    "https://muhizi.netlify.app",
     "https://www.muhizidesigningconstruction.rw",
     "https://muhizidesigningconstruction.rw",
+    // Netlify host: canonical/OG use .rw via build inject; CORS still allows admin API from this origin.
+    "https://muhizi.netlify.app",
   ];
 }
 
@@ -296,7 +297,13 @@ app.post("/api/auth/login", async (req, res, next) => {
     if (!admin) {
       return res.status(500).json({ error: "Admin not initialized" });
     }
-    if (!username || !password || username !== admin.username) {
+    const loginUser = String(username || "").trim();
+    const emailAlias = (process.env.ADMIN_EMAIL || "").trim();
+    const usernameOk =
+      loginUser === admin.username ||
+      (emailAlias.length > 0 &&
+        loginUser.toLowerCase() === emailAlias.toLowerCase());
+    if (!loginUser || !password || !usernameOk) {
       return res.status(401).json({ error: "Invalid credentials" });
     }
     const ok = await bcrypt.compare(String(password), admin.passwordHash);

@@ -3,4 +3,5 @@
 
 [build]
   publish = "."
-  command = "true"
+  # Injects public site origin into __MUHIZI_SITE_ORIGIN__ (canonical, OG, Twitter). muhizi.netlify.app → www.muhizidesigningconstruction.rw.
+  command = "npm run netlify-build"
