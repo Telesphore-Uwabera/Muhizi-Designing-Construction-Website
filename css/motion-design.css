@@ -660,3 +660,45 @@ body {
     right: 4.5rem;
   }
 }
+
+/* ——— Small & medium: keep layout within viewport (no horizontal page drag) ——— */
+@media (max-width: 1199.98px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body.page-site img,
+  body.page-site video,
+  body.page-site iframe,
+  body.page-home img,
+  body.page-home video,
+  body.page-home iframe {
+    max-width: 100%;
+    height: auto;
+  }
+
+  body.page-site .row > [class*="col-"],
+  body.page-home .row > [class*="col-"] {
+    min-width: 0;
+  }
+
+  body.page-site .container,
+  body.page-site .container-fluid,
+  body.page-home .container,
+  body.page-home .container-fluid {
+    max-width: 100%;
+  }
+
+  body.page-site .hero_area,
+  body.page-site .header_section,
+  body.page-home .hero_area,
+  body.page-home .header_section {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}

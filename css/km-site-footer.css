@@ -51,14 +51,17 @@
 }
 
 .km-site-footer__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.3rem, 2vw, 0.55rem);
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
 }
 
 @media (min-width: 992px) {
   .km-site-footer__badges {
+    display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     max-width: none;
@@ -72,6 +75,18 @@
     padding: 0.55rem 0.65rem;
     font-size: 0.56rem;
     letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .km-site-footer__badge {
+    min-height: 3.25rem;
+    padding: 0.4rem 0.35rem;
+    font-size: clamp(0.48rem, 2.15vw, 0.58rem);
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    hyphens: none;
+    word-break: normal;
   }
 }
 
