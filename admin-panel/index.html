@@ -33,6 +33,23 @@
     <!-- Template Main CSS File -->
     <link href="assets/css/style.css" rel="stylesheet">
 
+    <!-- Login must POST to Render API; Netlify has no /api. Inlined so this never 404s. -->
+    <script>
+      (function (w) {
+        if (!w) return;
+        if (typeof w.MUHIZI_API_BASE === "undefined") w.MUHIZI_API_BASE = "";
+        w.muhiziApiUrl = function (path) {
+          var p = path.charAt(0) === "/" ? path : "/" + path;
+          var b = String(w.MUHIZI_API_BASE || "").replace(/\/$/, "");
+          return b ? b + p : p;
+        };
+        var h = (w.location && w.location.hostname) || "";
+        if (h && h !== "localhost" && h !== "127.0.0.1" && !/\.onrender\.com$/i.test(h)) {
+          w.MUHIZI_API_BASE = "https://muhizi-designing-construction-website.onrender.com";
+        }
+      })(window);
+    </script>
+
 </head>
 
 <body>
@@ -116,8 +133,6 @@
 
     <!-- Template Main JS File -->
     <script src="assets/js/main.js"></script>
-    <script src="../js/muhizi-runtime-config.js"></script>
-    <script src="../js/muhizi-deploy-config.js"></script>
     <script>
       document.getElementById("loginForm").addEventListener("submit", async function (e) {
         e.preventDefault();
