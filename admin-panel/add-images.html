@@ -192,6 +192,8 @@
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <!-- Template Main JS File -->
     <script src="assets/js/main.js"></script>
+    <script src="../js/muhizi-runtime-config.js"></script>
+    <script src="../js/muhizi-deploy-config.js"></script>
     <script src="admin-common.js"></script>
     <script>
       requireAdmin().catch(function () { window.location.href = "index.html"; });
@@ -205,7 +207,7 @@
         var msg = document.getElementById("uploadMsg");
         msg.textContent = "Uploading…";
         msg.className = "mt-2 small text-muted";
-        fetch("/api/admin/gallery", { method: "POST", credentials: "include", body: fd })
+        fetch(muhiziApi("/api/admin/gallery"), { method: "POST", credentials: "include", body: fd })
           .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
           .then(function (x) {
             if (x.r.ok) {

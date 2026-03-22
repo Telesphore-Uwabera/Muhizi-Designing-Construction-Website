@@ -183,6 +183,8 @@
     <script src="assets/vendor/simple-datatables/simple-datatables.js"></script>
     <script src="assets/vendor/tinymce/tinymce.min.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="../js/muhizi-runtime-config.js"></script>
+    <script src="../js/muhizi-deploy-config.js"></script>
     <script src="admin-common.js"></script>
     <script>
       function esc(s) {
@@ -191,7 +193,7 @@
         return d.innerHTML;
       }
       function loadRows() {
-        fetch("/api/gallery", { credentials: "include" })
+        fetch(muhiziApi("/api/gallery"), { credentials: "include" })
           .then(function (r) { return r.json(); })
           .then(function (d) {
             var items = d.items || [];
@@ -217,7 +219,7 @@
               btn.addEventListener("click", function () {
                 if (!confirm("Delete this image?")) return;
                 var id = btn.getAttribute("data-del");
-                fetch("/api/admin/gallery/" + encodeURIComponent(id), { method: "DELETE", credentials: "include" })
+                fetch(muhiziApi("/api/admin/gallery/" + encodeURIComponent(id)), { method: "DELETE", credentials: "include" })
                   .then(function (r) {
                     if (r.ok) loadRows();
                     else alert("Delete failed");

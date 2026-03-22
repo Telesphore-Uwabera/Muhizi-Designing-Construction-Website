@@ -159,6 +159,8 @@
     <script src="assets/vendor/simple-datatables/simple-datatables.js"></script>
     <script src="assets/vendor/tinymce/tinymce.min.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="../js/muhizi-runtime-config.js"></script>
+    <script src="../js/muhizi-deploy-config.js"></script>
     <script src="admin-common.js"></script>
     <script>
       function esc(s) {
@@ -167,7 +169,7 @@
         return d.innerHTML;
       }
       function loadRequests() {
-        fetch("/api/admin/contacts", { credentials: "include" })
+        fetch(muhiziApi("/api/admin/contacts"), { credentials: "include" })
           .then(function (r) {
             if (r.status === 401) throw new Error("auth");
             return r.json();
@@ -204,7 +206,7 @@
               btn.addEventListener("click", function () {
                 if (!confirm("Delete this enquiry?")) return;
                 var id = btn.getAttribute("data-del");
-                fetch("/api/admin/contacts/" + encodeURIComponent(id), { method: "DELETE", credentials: "include" }).then(
+                fetch(muhiziApi("/api/admin/contacts/" + encodeURIComponent(id)), { method: "DELETE", credentials: "include" }).then(
                   function (r) {
                     if (r.ok) loadRequests();
                     else alert("Delete failed");
