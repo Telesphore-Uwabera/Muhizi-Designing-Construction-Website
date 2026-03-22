@@ -25,6 +25,42 @@
   min-height: 480vh;
 }
 
+/* Small / medium: longer scroll distance + calmer inner layout so titles read before the next scene */
+@media (max-width: 991.98px) {
+  .page-home .km-value-scene {
+    min-height: 240vh;
+  }
+
+  .page-home .km-value-scene--extended {
+    min-height: 600vh;
+  }
+
+  .page-home .km-value-scene__portal {
+    padding: clamp(1.1rem, 4vw, 1.75rem) clamp(0.85rem, 4vw, 1.5rem);
+    align-items: flex-start;
+    padding-top: clamp(4.5rem, 14vh, 7rem);
+  }
+
+  .page-home .km-value-scene__inner {
+    max-width: 100%;
+  }
+
+  .page-home .km-value-scene__header {
+    margin-bottom: clamp(0.85rem, 3vw, 1.35rem);
+  }
+
+  .page-home .km-value-scene__title {
+    font-size: clamp(1.45rem, 6.5vw, 2.35rem);
+    line-height: 1.12;
+  }
+
+  .page-home .km-value-scene__lead {
+    font-size: clamp(0.9rem, 3.6vw, 1.05rem);
+    line-height: 1.6;
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+  }
+}
+
 .page-home .km-value-scene__sticky {
   position: sticky;
   top: 0;

@@ -73,6 +73,10 @@
     return 1 - Math.pow(1 - t, 3);
   }
 
+  function isCompactViewport() {
+    return (window.innerWidth || 0) < 992;
+  }
+
   function getProgress(scene) {
     var vh = window.innerHeight || 1;
     var h = scene.offsetHeight;
@@ -87,9 +91,21 @@
   function targetsForProgress(p) {
     var e = easeOutCubic(p);
     var pct = 10 + e * 132;
-    var cStart = 0.16;
-    var cProg = Math.min(1, Math.max(0, (p - cStart) / (1 - cStart)));
-    var cY = (1 - cProg) * 18;
+    var compact = isCompactViewport();
+    /* Desktop: text fades in over most of the track. Compact: appear sooner and hit full opacity earlier
+       so headings stay readable before scroll moves on (fast thumb flicks + lerp lag). */
+    var cStart = compact ? 0.04 : 0.16;
+    var cFull = compact ? 0.38 : 1;
+    var cProg;
+    if (p <= cStart) {
+      cProg = 0;
+    } else if (p >= cFull) {
+      cProg = 1;
+    } else {
+      cProg = (p - cStart) / (cFull - cStart);
+    }
+    var yMax = compact ? 12 : 18;
+    var cY = (1 - cProg) * yMax;
     return { pct: pct, cOp: cProg, cY: cY };
   }
 
@@ -145,12 +161,14 @@
     }
   }
 
-  var LERP = 0.11;
+  var LERP_DESKTOP = 0.11;
+  var LERP_COMPACT = 0.28;
   var EPS = 0.04;
   var rafId = null;
 
   function step() {
     var moving = false;
+    var lerp = isCompactViewport() ? LERP_COMPACT : LERP_DESKTOP;
     for (var i = 0; i < scenes.length; i++) {
       var scene = scenes[i];
       var p = getProgress(scene);
@@ -161,9 +179,9 @@
         scene._sOp = t.cOp;
         scene._sY = t.cY;
       } else {
-        scene._sPct += (t.pct - scene._sPct) * LERP;
-        scene._sOp += (t.cOp - scene._sOp) * LERP;
-        scene._sY += (t.cY - scene._sY) * LERP;
+        scene._sPct += (t.pct - scene._sPct) * lerp;
+        scene._sOp += (t.cOp - scene._sOp) * lerp;
+        scene._sY += (t.cY - scene._sY) * lerp;
       }
 
       if (
