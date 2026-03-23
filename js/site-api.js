@@ -92,83 +92,67 @@
   /**
    * Offline / API-failure fallback for the home and architecture *project grids* only.
    * When GET /api/projects succeeds, cards use `previewUrls` from the API (Mongo + Cloudinary), not these paths.
-   * This data is used only if the request fails or returns an empty `projects` array (see loadHomeProjectsGrid / loadArchitectureGalleryPage).
-   * Several URLs below are shared with static pages (e.g. training card images, index hero) — those pages always load them from disk.
-   * Extra strip images used *only* in this fallback marquee (nowhere in HTML/CSS): 1.webp, 2.webp, 3.webp, 4.webp,
-   * back2.webp, s.webp, image1.webp, 1a.webp, 2a.webp, 3a.webp, about.webp, e.webp.
+   * Uses only `assets/images/hero/*.webp` so marquees stay consistent with the site hero imagery.
    */
+  var heroFallbackStrip = [
+    "assets/images/hero/699c32f051784.webp",
+    "assets/images/hero/6983238fcb343.webp",
+    "assets/images/hero/694c49d0e148d.webp",
+    "assets/images/hero/69a84878de119.webp",
+    "assets/images/hero/699c33253c948.webp",
+  ];
+
+  function previewUrlsFromHeroRotation(start) {
+    var urls = [];
+    var n = heroFallbackStrip.length;
+    for (var i = 0; i < 4; i++) {
+      urls.push(heroFallbackStrip[(start + i) % n]);
+    }
+    return urls;
+  }
+
   var sampleProjects = [
     {
       id: "",
       projectSlug: null,
       category: "Showcase",
       title: "Architectural & Built Environment",
-      previewUrls: [
-        "assets/images/architecture.webp",
-        "assets/images/abouta.webp",
-        "assets/images/hero/699c32f051784.webp",
-        "assets/images/1.webp",
-      ],
+      previewUrls: previewUrlsFromHeroRotation(0),
     },
     {
       id: "",
       projectSlug: null,
       category: "Infrastructure",
       title: "Highway & Public Infrastructure",
-      previewUrls: [
-        "assets/images/highway.webp",
-        "assets/images/2.webp",
-        "assets/images/back2.webp",
-        "assets/images/3.webp",
-      ],
+      previewUrls: previewUrlsFromHeroRotation(1),
     },
     {
       id: "",
       projectSlug: null,
       category: "Structural",
       title: "Structural Analysis",
-      previewUrls: [
-        "assets/images/structural.webp",
-        "assets/images/4.webp",
-        "assets/images/hero/694c49d0e148d.webp",
-        "assets/images/s.webp",
-      ],
+      previewUrls: previewUrlsFromHeroRotation(2),
     },
     {
       id: "",
       projectSlug: null,
       category: "Interior",
       title: "Interior Design",
-      previewUrls: [
-        "assets/images/interior.webp",
-        "assets/images/image1.webp",
-        "assets/images/1a.webp",
-        "assets/images/2a.webp",
-      ],
+      previewUrls: previewUrlsFromHeroRotation(3),
     },
     {
       id: "",
       projectSlug: null,
       category: "GIS",
       title: "GIS & Remote Sensing",
-      previewUrls: [
-        "assets/images/gis.webp",
-        "assets/images/3a.webp",
-        "assets/images/training.webp",
-        "assets/images/about.webp",
-      ],
+      previewUrls: previewUrlsFromHeroRotation(4),
     },
     {
       id: "",
       projectSlug: null,
       category: "Management",
       title: "Construction Management",
-      previewUrls: [
-        "assets/images/construction management.webp",
-        "assets/images/5.webp",
-        "assets/images/e.webp",
-        "assets/images/back.webp",
-      ],
+      previewUrls: previewUrlsFromHeroRotation(5),
     },
   ];
 
