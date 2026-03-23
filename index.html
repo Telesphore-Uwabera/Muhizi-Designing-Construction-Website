@@ -7,6 +7,63 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <!-- Mobile Metas -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <style>
+        html.km-welcome-gate,
+        html.km-welcome-gate body {
+            background: #05070f;
+            overflow: hidden !important;
+        }
+        html.km-welcome-gate body>* {
+            visibility: hidden !important;
+        }
+        html.km-welcome-gate::before {
+            content: "Welcome to Muhizi\A Design and Construction Company";
+            position: fixed;
+            left: 50%;
+            top: calc(50% - 130px);
+            transform: translateX(-50%);
+            z-index: 100000;
+            text-align: center;
+            color: #f8f9ff;
+            font-size: clamp(20px, 2.8vw, 34px);
+            font-weight: 700;
+            letter-spacing: .3px;
+            white-space: pre-line;
+            line-height: 1.35;
+            width: min(720px, 88vw);
+            padding-top: 112px;
+            background: url('assets/images/logo.webp') no-repeat top center / 82px 82px;
+        }
+        html.km-welcome-gate::after {
+            content: "";
+            position: fixed;
+            left: 50%;
+            top: calc(50% + 52px);
+            width: min(260px, 72vw);
+            height: 8px;
+            transform: translateX(-50%);
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f3d388 0, #ffd34d 50%, rgba(255,255,255,0.2) 50%);
+            background-size: 200% 100%;
+            animation: kmWelcomeGateBar 7s linear forwards;
+            z-index: 100000;
+        }
+        @keyframes kmWelcomeGateBar {
+            from { background-position: 100% 0; }
+            to { background-position: 0 0; }
+        }
+    </style>
+    <script>
+        (function () {
+            try {
+                if (sessionStorage.getItem("muhizi_welcome_seen") !== "1") {
+                    document.documentElement.classList.add("km-welcome-gate");
+                }
+            } catch (e) {
+                document.documentElement.classList.add("km-welcome-gate");
+            }
+        })();
+    </script>
     <!-- Site Metas -->
     <meta name="keywords" content="" />
     <meta name="description"
