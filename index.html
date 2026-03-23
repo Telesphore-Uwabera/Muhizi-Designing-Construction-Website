@@ -55,6 +55,23 @@
     </style>
     <script>
         (function () {
+            var skip = false;
+            try {
+                var q = window.location.search || "";
+                if (/[?&]no_welcome=1(?:&|$)/.test(q)) {
+                    skip = true;
+                } else if (typeof navigator !== "undefined" && navigator.webdriver === true) {
+                    skip = true;
+                } else {
+                    var ua = (navigator.userAgent || "").toLowerCase();
+                    skip = /\b(netlify|headlesschrome|phantomjs|puppeteer|playwright)\b/.test(ua)
+                        || /thumbnail|screenshot|site[-_]preview|prerender|lighthouse/.test(ua);
+                }
+            } catch (e) { /* ignore */ }
+            window.__MUHIZI_SKIP_WELCOME_GATE = skip;
+            if (skip) {
+                return;
+            }
             try {
                 if (sessionStorage.getItem("muhizi_welcome_seen") !== "1") {
                     document.documentElement.classList.add("km-welcome-gate");

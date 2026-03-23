@@ -16,6 +16,10 @@ function getYear() {
 function initWelcomeSplash() {
     var key = "muhizi_welcome_seen";
     var root = document.documentElement;
+    if (typeof window !== "undefined" && window.__MUHIZI_SKIP_WELCOME_GATE === true) {
+        root.classList.remove("km-welcome-gate");
+        return;
+    }
     var seen = false;
     try {
         seen = window.sessionStorage && window.sessionStorage.getItem(key) === "1";
