@@ -103,7 +103,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-blue-600) !important;
+  color: #fff !important;
   line-height: 1;
   text-shadow: 0 0 22px rgba(14, 29, 66, 0.5);
 }
@@ -191,12 +191,12 @@
 }
 
 .page-home .carousel-item.active::before {
-  animation: kmHomeVeil 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: kmHomeVeil 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Zoom in while veil darkens — same 14s timing as veil */
+/* Zoom in while veil darkens — same 7s timing as veil */
 .page-home .carousel-item.active .carousel-img {
-  animation: kmHomeZoom 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: kmHomeZoom 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes kmHomeZoom {
@@ -294,6 +294,30 @@
   text-shadow:
     0 0 42px rgba(14, 29, 66, 0.55),
     0 4px 28px rgba(0, 0, 0, 0.9);
+}
+
+/* As each slide darkens, hero headline transitions blue -> white */
+.page-home .carousel-item.active .km-hero-display-main {
+  animation: kmHeroHeadlineTint 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kmHeroHeadlineTint {
+  0% {
+    color: var(--color-blue-600);
+    -webkit-text-fill-color: var(--color-blue-600);
+  }
+  72% {
+    color: var(--color-blue-600);
+    -webkit-text-fill-color: var(--color-blue-600);
+  }
+  72.1% {
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+  }
+  100% {
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+  }
 }
 
 @supports (font-size: 1cqi) {
