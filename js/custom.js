@@ -36,7 +36,7 @@ function initWelcomeSplash() {
 
     window.setTimeout(function () {
         root.classList.remove("km-welcome-gate");
-    }, 7000);
+    }, 3000);
 }
 
 document.addEventListener('DOMContentLoaded', function () {

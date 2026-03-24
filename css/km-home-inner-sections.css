@@ -69,7 +69,7 @@
   color: #fff;
   overflow: hidden;
   /* Solid base so no white flash if children use scroll-reveal opacity */
-  background: #05070f;
+  background: #006ca5;
 }
 
 @keyframes km-home-contact-bg-drift {

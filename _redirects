@@ -3,7 +3,9 @@
 /about        /about.html        200
 /contact      /contact.html      200
 /architecture /architecture.html 200
-/training     /training.html     200
+/materials    /materials.html    200
+/training     /materials         301
+/training.html /materials.html   301
 /service      /service.html      200
 /privacy      /privacy.html      200
 /project      /project.html      200

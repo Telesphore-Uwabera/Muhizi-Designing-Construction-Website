@@ -413,7 +413,7 @@ body {
 .md-marquee {
   position: relative;
   overflow: hidden;
-  background: var(--md-black);
+  background: #006ca5;
   color: #fff;
   padding: 0.65rem 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -457,7 +457,7 @@ body {
 
 /* ——— Section rhythm ——— */
 .md-section-dark {
-  background: linear-gradient(165deg, #000 0%, #000 55%, #050505 100%);
+  background: linear-gradient(165deg, #006ca5 0%, #006ca5 55%, #005b8c 100%);
   color: var(--md-white);
   position: relative;
 }
@@ -591,7 +591,7 @@ body {
 
 /* ——— Footer polish ——— */
 .footer_section {
-  background: var(--md-black);
+  background: #006ca5;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 

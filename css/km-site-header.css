@@ -6,14 +6,14 @@
 .page-site:not(.page-home) {
   padding-top: 76px;
   /* Avoid a bright “blank” band under the fixed header before the first section paints */
-  background-color: #030303;
+  background-color: #006ca5;
 }
 
 /*
  * Cause of the “black gap” under the navbar:
  * style.css gives .hero_area { min-height: 100vh }. On inner pages the bar is position:fixed,
  * so that wrapper still reserves a full viewport of height with almost no in-flow content —
- * you only see body’s #030303 until .km-page-hero / .km-subpage-hero.
+ * you only see body’s #006ca5 until .km-page-hero / .km-subpage-hero.
  * Collapse the wrapper; the real hero is the next section.
  */
 .page-site:not(.page-home) .hero_area {

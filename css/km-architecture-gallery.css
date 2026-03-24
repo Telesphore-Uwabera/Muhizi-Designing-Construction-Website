@@ -3,7 +3,7 @@
  */
 
 .page-architecture .km-arch-gallery-section {
-  background: #0a0a0a;
+  background: #006ca5;
   padding-top: clamp(2.5rem, 6vw, 3.5rem);
   padding-bottom: clamp(3rem, 8vw, 4.5rem);
 }
@@ -22,7 +22,7 @@
 
 /* architecture.html uses .team_section for this block — same treatment as .km-arch-gallery-section */
 .page-architecture .team_section.layout_padding {
-  background: #0a0a0a;
+  background: #006ca5;
 }
 
 .page-architecture .team_section.layout_padding .heading_container h2 {
@@ -68,7 +68,7 @@
   overflow: hidden;
   border-radius: 12px;
   border: 2px solid rgba(14, 29, 66, 0.45);
-  background: #050505;
+  background: #006ca5;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 

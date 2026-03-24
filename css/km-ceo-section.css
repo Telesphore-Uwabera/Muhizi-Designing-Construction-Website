@@ -9,7 +9,7 @@
   margin-top: clamp(-88vh, -72svh, -36rem);
   padding-top: clamp(5.5rem, 14vw, 9rem);
   padding-bottom: clamp(5.5rem, 14vw, 9.5rem);
-  background: linear-gradient(168deg, #030303 0%, #0a0a0c 42%, #000 100%);
+  background: linear-gradient(168deg, #006ca5 0%, #00609a 42%, #004e78 100%);
   color: #f2f2f2;
   overflow: hidden;
   box-shadow: 0 -40px 100px rgba(0, 0, 0, 0.75);
@@ -259,7 +259,7 @@
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 3px solid #0a0a0a;
+  border: 3px solid var(--color-blue-800);
 }
 
 .page-home .km-ceo-portrait__cap {

@@ -126,10 +126,10 @@
 }
 
 .page-home .header_section.md-header-scrolled {
-  background: rgba(0, 0, 0, 0.88) !important;
+  background: rgba(0, 108, 165, 0.92) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 32px rgba(14, 29, 66, 0.35);
 }
 
 /* ——— Full-viewport hero ——— */
@@ -179,24 +179,24 @@
   animation: none;
 }
 
-/* Per-slide black veil: opacity rises in sync with image zoom (see keyframes below) */
+/* Per-slide brand blue veil: opacity rises in sync with image zoom (see keyframes below) */
 .page-home .carousel-item::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: #000;
+  background: #006ca5;
   opacity: 0;
 }
 
 .page-home .carousel-item.active::before {
-  animation: kmHomeVeil 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: kmHomeVeil 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Zoom in while veil darkens — same 7s timing as veil */
+/* Zoom in while veil darkens — same timing as veil */
 .page-home .carousel-item.active .carousel-img {
-  animation: kmHomeZoom 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: kmHomeZoom 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes kmHomeZoom {
@@ -208,7 +208,7 @@
   }
 }
 
-/* Black overlay 45% → 100% opacity in sync with zoom */
+/* Blue overlay 45% → 100% opacity in sync with zoom */
 @keyframes kmHomeVeil {
   0% {
     opacity: 0.45;
@@ -218,7 +218,7 @@
   }
 }
 
-/* Global hero gradient off — each slide uses animated black veil instead */
+/* Global hero gradient off — each slide uses animated blue veil instead */
 .page-home #carousel::after {
   content: none;
   display: none;
@@ -247,68 +247,71 @@
   container-name: herohead;
 }
 
-/* Line 1: white kicker — line 2: brand blue headline */
-.page-home .km-hero-display-row {
+/* Home hero: two-line brand lockup + generous gap before supporting copy */
+.page-home .km-hero-home-headline {
   display: flex;
   flex-direction: column;
-  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.2rem, 1.2vw, 0.55rem);
-  margin: 0 0 1.1rem;
-  padding: 0 0.25rem;
-  max-width: 100%;
+  gap: clamp(0.35rem, 1.4vw, 0.75rem);
+  margin: 0 0 clamp(2.5rem, 7vw, 4.75rem);
+  padding: 0 clamp(0.5rem, 3vw, 1.25rem);
+  max-width: min(40rem, 96vw);
   width: 100%;
-  line-height: 1.05;
   text-align: center;
+  line-height: 1.08;
 }
 
-.page-home .km-hero-pre-inline {
+.page-home .km-hero-home-line1 {
   font-family: var(--md-font-body), "Outfit", sans-serif;
   font-weight: 600;
-  color: #fff;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  flex: 0 1 auto;
-  min-width: 0;
-  font-size: clamp(0.85rem, 2.8vw + 0.55rem, 1.75rem);
+  font-size: clamp(0.82rem, 2.2vw + 0.45rem, 1.15rem);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
   text-shadow:
-    0 1px 2px #000,
-    0 2px 24px rgba(0, 0, 0, 0.9),
-    0 0 40px rgba(0, 0, 0, 0.6);
+    0 1px 2px rgba(14, 29, 66, 0.85),
+    0 2px 22px rgba(0, 0, 0, 0.55);
 }
 
-.page-home .km-hero-display-main {
+.page-home .km-hero-home-line2 {
   font-family: var(--md-font-display), "Syne", sans-serif;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  flex: 0 1 auto;
-  min-width: 0;
-  font-size: clamp(1.5rem, 8.5vw + 1rem, 7.25rem);
-  color: var(--color-blue-600) !important;
-  -webkit-text-fill-color: var(--color-blue-600);
-  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5);
+  font-size: clamp(1.45rem, 4.2vw + 0.85rem, 3.35rem);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.06;
+  color: var(--color-blue-800) !important;
+  -webkit-text-fill-color: var(--color-blue-800);
+  -webkit-text-stroke: 1px rgba(14, 29, 66, 0.35);
   paint-order: stroke fill;
   text-shadow:
-    0 0 42px rgba(14, 29, 66, 0.55),
-    0 4px 28px rgba(0, 0, 0, 0.9);
+    0 0 36px rgba(14, 29, 66, 0.45),
+    0 4px 24px rgba(0, 0, 0, 0.65);
+  text-wrap: balance;
+  max-width: 22ch;
 }
 
-/* As each slide darkens, hero headline transitions blue -> white */
-.page-home .carousel-item.active .km-hero-display-main {
-  animation: kmHeroHeadlineTint 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.page-home .km-hero-home-amp {
+  color: #e8c45c;
+  -webkit-text-fill-color: #e8c45c;
+  font-weight: 800;
+  margin: 0 0.08em;
+}
+
+/* As each slide’s veil deepens, main title transitions dark blue → white */
+.page-home .carousel-item.active .km-hero-home-line2 {
+  animation: kmHeroHeadlineTint 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes kmHeroHeadlineTint {
   0% {
-    color: var(--color-blue-600);
-    -webkit-text-fill-color: var(--color-blue-600);
+    color: var(--color-blue-800);
+    -webkit-text-fill-color: var(--color-blue-800);
   }
   72% {
-    color: var(--color-blue-600);
-    -webkit-text-fill-color: var(--color-blue-600);
+    color: var(--color-blue-800);
+    -webkit-text-fill-color: var(--color-blue-800);
   }
   72.1% {
     color: #fff;
@@ -320,13 +323,25 @@
   }
 }
 
+.page-home .carousel-item.active .km-hero-home-line2 .km-hero-home-amp {
+  animation: kmHeroAmpStayGold 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kmHeroAmpStayGold {
+  0%,
+  100% {
+    color: #e8c45c;
+    -webkit-text-fill-color: #e8c45c;
+  }
+}
+
 @supports (font-size: 1cqi) {
-  .page-home .km-hero-pre-inline {
-    font-size: clamp(0.75rem, 2.1cqi + 0.5rem, 1.75rem);
+  .page-home .km-hero-home-line1 {
+    font-size: clamp(0.72rem, 1.35cqi + 0.42rem, 1.12rem);
   }
 
-  .page-home .km-hero-display-main {
-    font-size: clamp(1.15rem, 5.85cqi + 0.75rem, 7.25rem);
+  .page-home .km-hero-home-line2 {
+    font-size: clamp(1.1rem, 3.85cqi + 0.55rem, 3.2rem);
   }
 }
 
@@ -342,19 +357,35 @@
 
 .page-home .km-hero-sub {
   font-family: var(--md-font-body), "Outfit", sans-serif;
-  font-size: clamp(1rem, 2.6vw, 1.45rem);
+  font-size: clamp(0.95rem, 2.35vw, 1.28rem);
   font-weight: 500;
-  color: #fff;
-  line-height: 1.65;
-  max-width: min(46rem, 92vw);
-  margin: 0 0 1.75rem;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.72;
+  max-width: min(40rem, 92vw);
+  margin: 0 0 1.85rem;
   text-shadow:
-    0 1px 2px #000,
-    0 2px 20px rgba(0, 0, 0, 0.95),
-    0 0 1px #000;
+    0 1px 2px rgba(14, 29, 66, 0.9),
+    0 2px 20px rgba(0, 0, 0, 0.75);
 }
 
-/* Black pill, white ring, blue outer glow (case-study CTA) */
+.page-home .km-hero-sub__lead {
+  display: block;
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.88rem, 2vw, 1.05rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-blue-800);
+  -webkit-text-fill-color: var(--color-blue-800);
+  margin-bottom: clamp(0.65rem, 2vw, 1rem);
+  padding-bottom: clamp(0.45rem, 1.5vw, 0.65rem);
+  border-bottom: 2px solid rgba(232, 196, 92, 0.65);
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.95),
+    0 0 14px rgba(255, 255, 255, 0.55);
+}
+
+/* Brand blue pill, white ring (case-study CTA) */
 .page-home .km-hero-cta {
   display: inline-flex;
   align-items: center;
@@ -366,7 +397,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #fff !important;
-  background: #000 !important;
+  background: #006ca5 !important;
   border: 2px solid #fff;
   border-radius: 999px;
   box-shadow:
@@ -382,6 +413,7 @@
 .page-home .km-hero-cta:hover {
   color: #fff !important;
   text-decoration: none;
+  background: var(--color-blue-800) !important;
   transform: translateY(-3px) scale(1.02);
   box-shadow:
     0 0 0 1px rgba(14, 29, 66, 0.7),
@@ -411,9 +443,9 @@
   z-index: 4;
 }
 
-/* Marquee: brand blue band */
+/* Marquee: aligned with hero surface blue */
 .page-home .md-marquee {
-  background: var(--color-blue-600);
+  background: #006ca5;
   border-color: rgba(255, 255, 255, 0.12);
 }
 
@@ -438,6 +470,18 @@
     animation: none;
     opacity: 0.72;
   }
+
+  .page-home .carousel-item.active .km-hero-home-line2,
+  .page-home .carousel-item.active .km-hero-home-line2 .km-hero-home-amp {
+    animation: none;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+  }
+
+  .page-home .carousel-item.active .km-hero-home-line2 .km-hero-home-amp {
+    color: #e8c45c;
+    -webkit-text-fill-color: #e8c45c;
+  }
 }
 
 @media (max-width: 576px) {
@@ -446,11 +490,12 @@
     padding-top: 4.5rem;
   }
 
-  .page-home .km-hero-display-main {
-    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.88);
+  .page-home .km-hero-home-line2 {
+    -webkit-text-stroke: 1px rgba(14, 29, 66, 0.45);
   }
 
-  .page-home .km-hero-display-row {
-    gap: 0.2rem;
+  .page-home .km-hero-home-headline {
+    gap: 0.25rem;
+    margin-bottom: clamp(2rem, 9vw, 3.25rem);
   }
 }

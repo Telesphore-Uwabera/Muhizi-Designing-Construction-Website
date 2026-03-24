@@ -855,7 +855,7 @@ a:focus {
   width: 50px;
   height: 50px;
   border-radius: 0px;
-  background-color: var(--color-black);
+  background-color: #006ca5;
   opacity: 1;
   top: 28%;
   color: #fff;

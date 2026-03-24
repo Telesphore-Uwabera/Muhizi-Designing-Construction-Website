@@ -89,7 +89,7 @@ body.km-menu-open .km-fullmenu__topbar {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
-  background: #000;
+  background: #006ca5;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
   cursor: pointer;
@@ -120,7 +120,7 @@ body.km-menu-open .km-fullmenu__topbar {
   width: 100%;
   max-width: min(820px, 94vw);
   padding: clamp(1.75rem, 4vw, 3.25rem);
-  background: #000;
+  background: #006ca5;
   border-radius: 40px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
   box-sizing: border-box;

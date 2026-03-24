@@ -6,7 +6,7 @@
 .page-home .km-values-section {
   padding: 0;
   margin: 0;
-  background: #000;
+  background: #006ca5;
   position: relative;
   z-index: 1;
   isolation: isolate;
@@ -17,7 +17,7 @@
   --content-y: 20px;
   position: relative;
   min-height: 175vh;
-  background: #000;
+  background: #006ca5;
 }
 
 /* Objectives / “Excellence always” — doubled scroll track so the portal opens fully before the next section */
@@ -72,10 +72,60 @@
   min-height: 100vh;
   width: 100%;
   overflow: hidden;
-  background: #000;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
+  isolation: isolate;
+}
+
+/* Photo + brand blue overlay (45%) on sticky — visible around/behind the portal mask */
+.page-home .km-values-section > .km-value-scene:nth-of-type(1) .km-value-scene__sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/images/section-gahanga-3.webp") center / cover no-repeat;
+}
+
+.page-home .km-values-section > .km-value-scene:nth-of-type(2) .km-value-scene__sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/images/section-gahanga-8.webp") center / cover no-repeat;
+}
+
+.page-home .km-values-section > .km-value-scene:nth-of-type(3) .km-value-scene__sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/images/section-bedroom-5.webp") center / cover no-repeat;
+}
+
+.page-home .km-values-section > .km-value-scene:nth-of-type(4) .km-value-scene__sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/images/section-fabiola-5.webp") center / cover no-repeat;
+}
+
+.page-home .km-values-section > .km-value-scene:nth-of-type(1) .km-value-scene__sticky::after,
+.page-home .km-values-section > .km-value-scene:nth-of-type(2) .km-value-scene__sticky::after,
+.page-home .km-values-section > .km-value-scene:nth-of-type(3) .km-value-scene__sticky::after,
+.page-home .km-values-section > .km-value-scene:nth-of-type(4) .km-value-scene__sticky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(14, 29, 66, 0.45);
 }
 
 /* ——— Portal: white (light) vs near-black (dark), alternating ——— */
@@ -86,7 +136,7 @@
 }
 
 .page-home .km-value-scene--dark .km-value-scene__portal {
-  background: #0a0a0a;
+  background: #005b8c;
   color: #f2f2f2;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.09),
@@ -96,6 +146,7 @@
 .page-home .km-value-scene__portal {
   position: absolute;
   inset: 0;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -367,12 +418,45 @@
     position: relative;
     z-index: 2;
     padding: clamp(0.75rem, 3vw, 1.25rem) 0 clamp(2.75rem, 9vw, 4.25rem);
-    background: linear-gradient(180deg, #010101 0%, #0b0e14 42%, #050508 100%);
+    background: linear-gradient(180deg, #006ca5 0%, #005b8c 42%, #004e78 100%);
   }
 
   .page-home .km-value-scene.km-value-scene--static {
     counter-increment: kmvaluestep;
     margin-bottom: clamp(1.35rem, 4vw, 2rem);
+  }
+
+  /* Photo + blue 45% behind stacked cards (sticky layer has no height here) */
+  .page-home .km-values-section > .km-value-scene:nth-of-type(1).km-value-scene--static {
+    background:
+      linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
+      url("../assets/images/section-gahanga-3.webp") center / cover no-repeat;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-of-type(2).km-value-scene--static {
+    background:
+      linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
+      url("../assets/images/section-gahanga-8.webp") center / cover no-repeat;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-of-type(3).km-value-scene--static {
+    background:
+      linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
+      url("../assets/images/section-bedroom-5.webp") center / cover no-repeat;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .page-home .km-values-section > .km-value-scene:nth-of-type(4).km-value-scene--static {
+    background:
+      linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
+      url("../assets/images/section-fabiola-5.webp") center / cover no-repeat;
+    border-radius: 22px;
+    overflow: hidden;
   }
 
   .page-home .km-value-scene.km-value-scene--static:last-child {
@@ -398,7 +482,7 @@
 
   .page-home .km-value-scene.km-value-scene--static.km-value-scene--light .km-value-scene__portal {
     background: linear-gradient(165deg, #ffffff 0%, #f4f6fa 100%);
-    color: #0a0a0a;
+    color: var(--color-blue-800);
     box-shadow:
       0 4px 0 rgba(14, 29, 66, 0.35),
       0 24px 48px rgba(0, 0, 0, 0.28);
