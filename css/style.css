@@ -10,6 +10,14 @@
   --color-white-soft: #fff;
   --color-black: #000;
   --color-gray-body: #000;
+  /* Same wash as homepage CEO remarks (.km-ceo-section) */
+  --km-ceo-bg: linear-gradient(168deg, #006ca5 0%, #00609a 42%, #004e78 100%);
+  --km-ceo-bg-header: linear-gradient(
+    168deg,
+    rgba(0, 108, 165, 0.92) 0%,
+    rgba(0, 96, 154, 0.92) 42%,
+    rgba(0, 78, 120, 0.94) 100%
+  );
 }
 
 body {
@@ -855,7 +863,7 @@ a:focus {
   width: 50px;
   height: 50px;
   border-radius: 0px;
-  background-color: #006ca5;
+  background: var(--km-ceo-bg);
   opacity: 1;
   top: 28%;
   color: #fff;

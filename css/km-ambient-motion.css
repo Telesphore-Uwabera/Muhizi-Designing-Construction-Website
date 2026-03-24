@@ -160,7 +160,8 @@
   z-index: 1;
 }
 
-.page-site:not(.page-home) .km-subpage-hero::after {
+.page-site:not(.page-home) .km-subpage-hero::after,
+.page-supply .km-subpage-hero--tail::after {
   content: "";
   position: absolute;
   inset: -20%;
@@ -320,6 +321,7 @@
   .page-about .km-about-ceo__frame img,
   .page-site .km-drift-bg::before,
   .page-site:not(.page-home) .km-subpage-hero::after,
+  .page-supply .km-subpage-hero--tail::after,
   .page-architecture .team_section.layout_padding::before,
   .page-service .km-service-showcase::before,
   .page-training .trainings::before,

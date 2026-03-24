@@ -8,9 +8,12 @@
     <!-- Mobile Metas -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <style>
+        :root {
+            --km-ceo-bg: linear-gradient(168deg, #006ca5 0%, #00609a 42%, #004e78 100%);
+        }
         html.km-welcome-gate,
         html.km-welcome-gate body {
-            background: #006ca5;
+            background: var(--km-ceo-bg);
             overflow: hidden !important;
         }
         html.km-welcome-gate body>* {

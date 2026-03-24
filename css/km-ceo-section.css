@@ -9,7 +9,7 @@
   margin-top: clamp(-88vh, -72svh, -36rem);
   padding-top: clamp(5.5rem, 14vw, 9rem);
   padding-bottom: clamp(5.5rem, 14vw, 9.5rem);
-  background: linear-gradient(168deg, #006ca5 0%, #00609a 42%, #004e78 100%);
+  background: var(--km-ceo-bg);
   color: #f2f2f2;
   overflow: hidden;
   box-shadow: 0 -40px 100px rgba(0, 0, 0, 0.75);

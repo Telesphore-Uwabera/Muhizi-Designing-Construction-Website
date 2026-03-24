@@ -6,14 +6,14 @@
 .page-site:not(.page-home) {
   padding-top: 76px;
   /* Avoid a bright “blank” band under the fixed header before the first section paints */
-  background-color: #006ca5;
+  background: var(--km-ceo-bg);
 }
 
 /*
  * Cause of the “black gap” under the navbar:
  * style.css gives .hero_area { min-height: 100vh }. On inner pages the bar is position:fixed,
  * so that wrapper still reserves a full viewport of height with almost no in-flow content —
- * you only see body’s #006ca5 until .km-page-hero / .km-subpage-hero.
+ * you only see body’s CEO blue wash until .km-page-hero / .km-subpage-hero.
  * Collapse the wrapper; the real hero is the next section.
  */
 .page-site:not(.page-home) .hero_area {
@@ -208,6 +208,48 @@
   color: rgba(255, 255, 255, 0.78);
   max-width: 38rem;
   margin: 1.25rem 0 0;
+}
+
+/* Materials: copy band matches subpage hero (no separate drift photo) */
+.page-supply .km-subpage-hero--tail {
+  position: relative;
+  margin-top: 0;
+  padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(3rem, 8vw, 5rem);
+  background: linear-gradient(
+    155deg,
+    rgba(3, 3, 3, 0.45) 0%,
+    rgba(10, 22, 40, 0.45) 38%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  color: #fff;
+  overflow: hidden;
+}
+
+.page-supply .km-subpage-hero--tail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 40% at 20% 30%, rgba(14, 29, 66, 0.12), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 95% 80%, rgba(14, 29, 66, 0.08), transparent 50%);
+}
+
+.page-supply .km-subpage-hero--tail .container {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+}
+
+.page-supply .km-subpage-hero--tail__lead {
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.page-supply .km-subpage-hero--tail__cta {
+  border-radius: 50px;
+  background-color: var(--color-blue-800, #0e1d42);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .page-privacy main.container {

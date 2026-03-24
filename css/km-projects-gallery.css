@@ -72,7 +72,7 @@
   overflow: hidden;
   border-radius: 12px;
   border: 2px solid rgba(14, 29, 66, 0.35);
-  background: #006ca5;
+  background: var(--km-ceo-bg);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
 }
 

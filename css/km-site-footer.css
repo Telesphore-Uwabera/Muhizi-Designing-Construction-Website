@@ -4,7 +4,7 @@
 
 .km-site-footer {
   position: relative;
-  background: #006ca5;
+  background: var(--km-ceo-bg);
   color: #fff;
   overflow: hidden;
 }

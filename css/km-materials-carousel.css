@@ -8,7 +8,7 @@
   width: 100%;
   margin: 0;
   padding: 0;
-  background: #006ca5;
+  background: var(--km-ceo-bg);
 }
 
 .page-supply #km-materials-carousel {
@@ -55,7 +55,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: #006ca5;
+  background: var(--km-ceo-bg);
   opacity: 0;
 }
 
@@ -207,22 +207,6 @@
 .page-supply #km-materials-carousel .carousel-control-next:hover {
   background: var(--color-blue-600) !important;
   opacity: 1;
-}
-
-.page-supply .km-materials-carousel__credit {
-  font-family: var(--md-font-body), "Roboto", sans-serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.55);
-  text-align: center;
-  padding: 0.5rem 1rem 0.85rem;
-  margin: 0;
-  background: #006ca5;
-}
-
-.page-supply .km-materials-carousel__credit a {
-  color: rgba(255, 255, 255, 0.85);
-  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {

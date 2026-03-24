@@ -6,7 +6,7 @@
 .page-home .km-values-section {
   padding: 0;
   margin: 0;
-  background: #006ca5;
+  background: var(--km-ceo-bg);
   position: relative;
   z-index: 1;
   isolation: isolate;
@@ -17,7 +17,7 @@
   --content-y: 20px;
   position: relative;
   min-height: 175vh;
-  background: #006ca5;
+  background: var(--km-ceo-bg);
 }
 
 /* Objectives / “Excellence always” — doubled scroll track so the portal opens fully before the next section */
@@ -418,7 +418,7 @@
     position: relative;
     z-index: 2;
     padding: clamp(0.75rem, 3vw, 1.25rem) 0 clamp(2.75rem, 9vw, 4.25rem);
-    background: linear-gradient(180deg, #006ca5 0%, #005b8c 42%, #004e78 100%);
+    background: var(--km-ceo-bg);
   }
 
   .page-home .km-value-scene.km-value-scene--static {

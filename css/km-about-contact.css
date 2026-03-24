@@ -184,7 +184,7 @@
 /* ——— About: CEO band ——— */
 .page-about .km-about-ceo {
   padding: clamp(4rem, 11vw, 6rem) 0;
-  background: linear-gradient(168deg, #006ca5 0%, #00609a 45%, #004e78 100%);
+  background: var(--km-ceo-bg);
   color: #f2f2f2;
   position: relative;
   overflow: hidden;
@@ -335,7 +335,7 @@
 }
 
 .page-contact .km-contact-panel {
-  background: linear-gradient(165deg, #006ca5 0%, #005b8c 50%, #004064 100%);
+  background: var(--km-ceo-bg);
   color: #fff;
   border-radius: 24px;
   padding: clamp(1.75rem, 4vw, 2.5rem);
