@@ -86,7 +86,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/section-gahanga-3.webp") center / cover no-repeat;
+  background: url("../assets/images/values-bg-1.webp") center / cover no-repeat;
 }
 
 .page-home .km-values-section > .km-value-scene:nth-of-type(2) .km-value-scene__sticky::before {
@@ -95,7 +95,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/section-gahanga-8.webp") center / cover no-repeat;
+  background: url("../assets/images/values-bg-a.webp") center / cover no-repeat;
 }
 
 .page-home .km-values-section > .km-value-scene:nth-of-type(3) .km-value-scene__sticky::before {
@@ -104,7 +104,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/section-bedroom-5.webp") center / cover no-repeat;
+  background: url("../assets/images/values-bg-b.webp") center / cover no-repeat;
 }
 
 .page-home .km-values-section > .km-value-scene:nth-of-type(4) .km-value-scene__sticky::before {
@@ -113,7 +113,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/section-fabiola-5.webp") center / cover no-repeat;
+  background: url("../assets/images/values-bg-render-3.webp") center / cover no-repeat;
 }
 
 .page-home .km-values-section > .km-value-scene:nth-of-type(1) .km-value-scene__sticky::after,
@@ -126,6 +126,63 @@
   z-index: 1;
   pointer-events: none;
   background: rgba(14, 29, 66, 0.45);
+}
+
+/* Scene 3: continuous background motion + stronger blue overlay */
+@keyframes km-values-bg-drift {
+  0% {
+    transform: scale(1.06) translate3d(-1.2%, -1.0%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(1.2%, 1.0%, 0);
+  }
+}
+
+.page-home .km-values-section > .km-value-scene--bg-motion .km-value-scene__sticky::before {
+  animation: km-values-bg-drift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.page-home .km-values-section > .km-value-scene--bg-motion .km-value-scene__sticky::after {
+  background: rgba(0, 108, 165, 0.33);
+}
+
+/* Scene 3: no circular reveal, content slides in from both sides */
+.page-home .km-values-section > .km-value-scene--two-sides .km-value-scene__portal {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+}
+
+.page-home .km-values-section > .km-value-scene--two-sides .km-value-scene__header {
+  transform: translateX(calc(-72px * (1 - var(--content-op, 0))));
+  will-change: transform;
+}
+
+.page-home .km-values-section > .km-value-scene--two-sides .km-value-scene__lead {
+  transform: translateX(calc(-30px * (1 - var(--content-op, 0))));
+  will-change: transform;
+}
+
+.page-home .km-values-section > .km-value-scene--two-sides .km-value-cards {
+  transform: translateX(calc(72px * (1 - var(--content-op, 0))));
+  will-change: transform;
+}
+
+/* Scene 4: shown automatically (no reveal mask) */
+.page-home .km-values-section > .km-value-scene--auto-show {
+  --content-op: 1;
+  --content-y: 0px;
+}
+
+.page-home .km-values-section > .km-value-scene--auto-show .km-value-scene__portal {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+}
+
+.page-home .km-values-section > .km-value-scene--auto-show .km-value-scene__inner {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
 }
 
 /* ——— Portal: white (light) vs near-black (dark), alternating ——— */
@@ -163,6 +220,8 @@
   text-align: center;
   opacity: var(--content-op);
   transform: translate3d(0, var(--content-y), 0);
+  position: relative;
+  z-index: 1;
 }
 
 .page-home .km-value-scene__header {
@@ -204,6 +263,42 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   margin: 0;
+}
+
+/* Scene 4: distinct fade-in / pop + animated sheen */
+@keyframes km-values-sheen {
+  0% {
+    transform: translateX(-35%) rotate(12deg);
+  }
+  100% {
+    transform: translateX(35%) rotate(12deg);
+  }
+}
+
+.page-home .km-values-section > .km-value-scene--fade-pop .km-value-scene__inner {
+  filter: blur(calc((1 - var(--content-op, 0)) * 12px)) saturate(1.15);
+  transform: translate3d(0, var(--content-y), 0) scale(calc(0.96 + var(--content-op, 0) * 0.06));
+}
+
+.page-home .km-values-section > .km-value-scene--fade-pop .km-value-scene__portal {
+  overflow: hidden;
+}
+
+.page-home .km-values-section > .km-value-scene--fade-pop .km-value-scene__portal::before {
+  content: "";
+  position: absolute;
+  inset: -55%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(77, 163, 255, 0.26) 46%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  opacity: calc(0.12 + var(--content-op, 0) * 0.75);
+  transform: translateX(-35%) rotate(12deg);
+  animation: km-values-sheen 2.9s ease-in-out infinite;
 }
 
 .page-home .km-value-scene--light .km-value-scene__lead {
@@ -430,7 +525,7 @@
   .page-home .km-values-section > .km-value-scene:nth-of-type(1).km-value-scene--static {
     background:
       linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
-      url("../assets/images/section-gahanga-3.webp") center / cover no-repeat;
+      url("../assets/images/values-bg-1.webp") center / cover no-repeat;
     border-radius: 22px;
     overflow: hidden;
   }
@@ -438,7 +533,7 @@
   .page-home .km-values-section > .km-value-scene:nth-of-type(2).km-value-scene--static {
     background:
       linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
-      url("../assets/images/section-gahanga-8.webp") center / cover no-repeat;
+      url("../assets/images/values-bg-a.webp") center / cover no-repeat;
     border-radius: 22px;
     overflow: hidden;
   }
@@ -446,7 +541,7 @@
   .page-home .km-values-section > .km-value-scene:nth-of-type(3).km-value-scene--static {
     background:
       linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
-      url("../assets/images/section-bedroom-5.webp") center / cover no-repeat;
+      url("../assets/images/values-bg-b.webp") center / cover no-repeat;
     border-radius: 22px;
     overflow: hidden;
   }
@@ -454,7 +549,7 @@
   .page-home .km-values-section > .km-value-scene:nth-of-type(4).km-value-scene--static {
     background:
       linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
-      url("../assets/images/section-fabiola-5.webp") center / cover no-repeat;
+      url("../assets/images/values-bg-render-3.webp") center / cover no-repeat;
     border-radius: 22px;
     overflow: hidden;
   }

@@ -132,6 +132,7 @@
     var gSpan = compact ? 102 : 124;
     var g = 8 + open * gSpan;
     var s = (shape || "circle").toLowerCase();
+    if (s === "none") return "none";
     if (s === "ellipse") {
       var ex = compact ? 0.92 : 1.06;
       var ey = compact ? 0.62 : 0.7;
@@ -201,13 +202,16 @@
     return Math.min(1, Math.max(0, scrolled / travel));
   }
 
-  function targetsForProgress(p) {
+  function targetsForProgress(p, sceneIndex) {
     var e = easeOutCubic(p);
     var pct = 10 + e * 132;
     var compact = isCompactViewport();
     /* Desktop: text fades in over most of the track. Compact: appear sooner and hit full opacity earlier
        so headings stay readable before scroll moves on (fast thumb flicks + lerp lag). */
-    var cStart = compact ? 0.02 : 0.16;
+    var cStartBase = compact ? 0.02 : 0.16;
+    // Scene overlap so adjacent portals feel interconnected during scroll.
+    var overlap = sceneIndex * (compact ? 0.01 : 0.035);
+    var cStart = Math.max(0, cStartBase - overlap);
     var cFull = compact ? 0.3 : 1;
     var cProg;
     if (p <= cStart) {
@@ -232,22 +236,23 @@
   var lastScrollY = window.pageYOffset || 0;
   var scrollSign = 1;
 
-  function cardTransform(ek, mod, themeDark) {
+  function cardTransform(ek, mod, themeDark, popBoost) {
     var sx = scrollSign;
     var tx = 0;
     var ty = 0;
     var sc = 1;
     var rz = 0;
+    var b = popBoost || 1;
     if (mod === 0) {
-      tx = -40 * (1 - ek) * sx;
-      rz = -1.5 * (1 - ek) * sx;
+      tx = -40 * (1 - ek) * sx * b;
+      rz = -1.5 * (1 - ek) * sx * b;
     } else if (mod === 1) {
-      ty = 34 * (1 - ek);
-      tx = 24 * (1 - ek) * sx * (themeDark ? -1 : 1);
+      ty = 34 * (1 - ek) * b;
+      tx = 24 * (1 - ek) * sx * (themeDark ? -1 : 1) * b;
     } else {
       sc = 0.88 + 0.12 * ek;
-      ty = 18 * (1 - ek);
-      rz = 2.5 * (1 - ek) * (themeDark ? 1 : -1) * sx;
+      ty = 18 * (1 - ek) * b;
+      rz = 2.5 * (1 - ek) * (themeDark ? 1 : -1) * sx * b;
     }
     return (
       "translate3d(" +
@@ -267,10 +272,11 @@
     var op = scene._sOp;
     if (op === undefined) return;
     var themeDark = scene.classList.contains("km-value-scene--dark");
+    var popBoost = scene.classList.contains("km-value-scene--fade-pop") ? 1.25 : 1;
     for (var k = 0; k < cards.length; k++) {
       var ek = staggerLocal(op, k, 0.1, 0.11);
       var mod = k % 3;
-      cards[k].style.setProperty("--card-tx", cardTransform(ek, mod, themeDark));
+      cards[k].style.setProperty("--card-tx", cardTransform(ek, mod, themeDark, popBoost));
     }
   }
 
@@ -284,8 +290,21 @@
     var lerp = isCompactViewport() ? LERP_COMPACT : LERP_DESKTOP;
     for (var i = 0; i < scenes.length; i++) {
       var scene = scenes[i];
+      if (scene.classList.contains("km-value-scene--auto-show")) {
+        scene._sPct = 132;
+        scene._sOp = 1;
+        scene._sY = 0;
+
+        scene.style.setProperty("--content-op", "1");
+        scene.style.setProperty("--content-y", "0px");
+
+        applyPortalClip(scene);
+        applyCardTransforms(scene);
+        continue;
+      }
+
       var p = getProgress(scene);
-      var t = targetsForProgress(p);
+      var t = targetsForProgress(p, i);
 
       if (scene._sPct === undefined) {
         scene._sPct = t.pct;
