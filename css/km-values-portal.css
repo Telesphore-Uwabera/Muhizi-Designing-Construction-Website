@@ -22,7 +22,7 @@
 
 /* Objectives / “Excellence always” — doubled scroll track so the portal opens fully before the next section */
 .page-home .km-value-scene--extended {
-  min-height: 480vh;
+  min-height: 210vh;
 }
 
 /* Small / medium: longer scroll distance + calmer inner layout so titles read before the next scene */
@@ -33,7 +33,7 @@
   }
 
   .page-home .km-value-scene--extended:not(.km-value-scene--static) {
-    min-height: 520vh;
+    min-height: 240vh;
   }
 
   /* Scroll-portal tuning only if non-static (compact normally uses stacked panels). */

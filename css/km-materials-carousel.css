@@ -48,19 +48,19 @@
   animation: none;
 }
 
-/* Brand veil — same cadence as home hero */
+/* Same black overlay as home hero */
 .page-supply #km-materials-carousel .carousel-item::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: var(--km-ceo-bg);
-  opacity: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 1;
 }
 
 .page-supply #km-materials-carousel .carousel-item.active::before {
-  animation: kmMaterialsVeil 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: none;
 }
 
 .page-supply #km-materials-carousel .carousel-item.active .carousel-img {

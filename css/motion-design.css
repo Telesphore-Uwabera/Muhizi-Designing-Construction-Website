@@ -707,3 +707,130 @@ body {
     overflow-x: hidden;
   }
 }
+
+/* --- Non-home section flow choreography --- */
+.page-site:not(.page-home) .km-scroll-section {
+  position: relative;
+  opacity: 0;
+  transform: translate3d(0, 56px, 0) scale(0.985);
+  filter: blur(5px) saturate(0.92);
+  transition:
+    opacity 0.95s var(--md-ease-out),
+    transform 0.95s var(--md-ease-out),
+    filter 0.95s var(--md-ease-out);
+  transition-delay: var(--km-flow-delay, 0s);
+  will-change: opacity, transform, filter;
+}
+
+.page-site:not(.page-home) .km-scroll-section.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0) saturate(1);
+}
+
+.page-site:not(.page-home) .km-scroll-section--slide-left {
+  transform: translate3d(-64px, 34px, 0) scale(0.988);
+}
+
+.page-site:not(.page-home) .km-scroll-section--slide-right {
+  transform: translate3d(64px, 34px, 0) scale(0.988);
+}
+
+.page-site:not(.page-home) .km-scroll-section--tilt {
+  transform: perspective(1100px) translate3d(0, 58px, 0) rotateX(7deg);
+}
+
+.page-site:not(.page-home) .km-scroll-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(135, 206, 235, 0.1), transparent 40%),
+    radial-gradient(circle at 82% 78%, rgba(173, 216, 230, 0.08), transparent 44%);
+  opacity: 0;
+  transition: opacity 1.05s var(--md-ease-out);
+}
+
+.page-site:not(.page-home) .km-scroll-section.is-inview::after {
+  opacity: 1;
+}
+
+/* Safety: section decorative layers must never block scroll/pointer near footer */
+.page-site:not(.page-home) .km-scroll-section::before,
+.page-site:not(.page-home) .km-scroll-section::after {
+  pointer-events: none !important;
+}
+
+.page-site:not(.page-home) .km-scroll-section > * {
+  pointer-events: auto;
+}
+
+.page-site:not(.page-home) .km-scroll-section > .container,
+.page-site:not(.page-home) .km-scroll-section > .main2,
+.page-site:not(.page-home) .km-scroll-section > .row {
+  position: relative;
+  z-index: 1;
+}
+
+.page-site:not(.page-home) .km-scroll-section > .container > *,
+.page-site:not(.page-home) .km-scroll-section > .main2 > *,
+.page-site:not(.page-home) .km-scroll-section > .row > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.72s var(--md-ease-out),
+    transform 0.72s var(--md-ease-out);
+}
+
+.page-site:not(.page-home) .km-scroll-section.is-inview > .container > *,
+.page-site:not(.page-home) .km-scroll-section.is-inview > .main2 > *,
+.page-site:not(.page-home) .km-scroll-section.is-inview > .row > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.page-site:not(.page-home) .km-scroll-section.is-inview > .container > *:nth-child(1),
+.page-site:not(.page-home) .km-scroll-section.is-inview > .main2 > *:nth-child(1),
+.page-site:not(.page-home) .km-scroll-section.is-inview > .row > *:nth-child(1) {
+  transition-delay: 0.04s;
+}
+
+.page-site:not(.page-home) .km-scroll-section.is-inview > .container > *:nth-child(2),
+.page-site:not(.page-home) .km-scroll-section.is-inview > .main2 > *:nth-child(2),
+.page-site:not(.page-home) .km-scroll-section.is-inview > .row > *:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.page-site:not(.page-home) .km-scroll-section.is-inview > .container > *:nth-child(3),
+.page-site:not(.page-home) .km-scroll-section.is-inview > .main2 > *:nth-child(3),
+.page-site:not(.page-home) .km-scroll-section.is-inview > .row > *:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+/* Richer sub-element motion in contact/service/about sections */
+.page-site:not(.page-home) .km-scroll-section .km-contact-item,
+.page-site:not(.page-home) .km-scroll-section .km-contact-btn,
+.page-site:not(.page-home) .km-scroll-section .km-contact-faq details,
+.page-site:not(.page-home) .km-scroll-section .km-service-card,
+.page-site:not(.page-home) .km-scroll-section .km-about-pillar {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.98);
+  filter: blur(2px);
+  transition:
+    opacity 0.72s var(--md-ease-out),
+    transform 0.72s var(--md-ease-out),
+    filter 0.72s var(--md-ease-out);
+  transition-delay: calc(0.1s + var(--km-item-i, 0) * 0.06s);
+}
+
+.page-site:not(.page-home) .km-scroll-section.is-inview .km-contact-item,
+.page-site:not(.page-home) .km-scroll-section.is-inview .km-contact-btn,
+.page-site:not(.page-home) .km-scroll-section.is-inview .km-contact-faq details,
+.page-site:not(.page-home) .km-scroll-section.is-inview .km-service-card,
+.page-site:not(.page-home) .km-scroll-section.is-inview .km-about-pillar {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}

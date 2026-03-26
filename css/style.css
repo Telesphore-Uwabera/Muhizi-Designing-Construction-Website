@@ -1,22 +1,38 @@
 :root {
-  /* Brand navy #0e1d42 + ramp; white #fff, black #000 */
-  --color-blue-900: #0a142e;
-  --color-blue-800: #0e1d42;
-  --color-blue-700: #152a55;
-  --color-blue-600: #1e3a72;
-  --color-blue-500: #264d8f;
-  --color-blue-400: #5c7eb8;
+  /* Core palette: Steel Blue 50%, Light Blue 20%, Sky Blue 20%, White 10% */
+  --km-steel-blue: #4682b4;
+  --km-light-blue: #add8e6;
+  --km-sky-blue: #87ceeb;
+  --km-white: #fff;
+  --km-brand-mix: linear-gradient(
+    160deg,
+    var(--km-steel-blue) 0%,
+    var(--km-steel-blue) 50%,
+    var(--km-light-blue) 70%,
+    var(--km-sky-blue) 90%,
+    var(--km-white) 100%
+  );
+
+  /* Mapped brand ramp */
+  --color-blue-900: #2f5d82;
+  --color-blue-800: var(--km-steel-blue);
+  --color-blue-700: #5c9fcb;
+  --color-blue-600: #76bee0;
+  --color-blue-500: var(--km-sky-blue);
+  --color-blue-400: #cfeaf5;
   --color-white: #fff;
   --color-white-soft: #fff;
   --color-black: #000;
   --color-gray-body: #000;
-  /* Same wash as homepage CEO remarks (.km-ceo-section) */
-  --km-ceo-bg: linear-gradient(168deg, #006ca5 0%, #00609a 42%, #004e78 100%);
+  /* Shared site wash now follows the 4-color palette */
+  --km-ceo-bg: var(--km-brand-mix);
   --km-ceo-bg-header: linear-gradient(
-    168deg,
-    rgba(0, 108, 165, 0.92) 0%,
-    rgba(0, 96, 154, 0.92) 42%,
-    rgba(0, 78, 120, 0.94) 100%
+    160deg,
+    rgba(70, 130, 180, 0.92) 0%,
+    rgba(70, 130, 180, 0.92) 50%,
+    rgba(173, 216, 230, 0.9) 70%,
+    rgba(135, 206, 235, 0.9) 90%,
+    rgba(255, 255, 255, 0.9) 100%
   );
 }
 
@@ -25,6 +41,14 @@ body {
   color: var(--color-gray-body);
   background-color: var(--color-white);
   overflow-x: hidden;
+}
+
+/* Keep footer pinned to viewport bottom on short pages */
+body.page-home,
+body.page-site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .layout_padding {

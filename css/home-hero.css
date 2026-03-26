@@ -179,19 +179,18 @@
   animation: none;
 }
 
-/* Per-slide brand blue veil: opacity rises in sync with image zoom (see keyframes below) */
+/* Hero image with fixed 30% black overlay */
 .page-home .carousel-item::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: var(--km-ceo-bg);
-  opacity: 0;
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .page-home .carousel-item.active::before {
-  animation: kmHomeVeil 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: none;
 }
 
 /* Zoom in while veil darkens — same timing as veil */
@@ -208,17 +207,7 @@
   }
 }
 
-/* Blue overlay 45% → 100% opacity in sync with zoom */
-@keyframes kmHomeVeil {
-  0% {
-    opacity: 0.45;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-/* Global hero gradient off — each slide uses animated blue veil instead */
+/* Global hero gradient off — no extra overlay veil */
 .page-home #carousel::after {
   content: none;
   display: none;
@@ -375,8 +364,8 @@
   font-size: clamp(0.88rem, 2vw, 1.05rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-blue-800);
-  -webkit-text-fill-color: var(--color-blue-800);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
   margin-bottom: clamp(0.65rem, 2vw, 1rem);
   padding-bottom: clamp(0.45rem, 1.5vw, 0.65rem);
   border-bottom: 2px solid rgba(232, 196, 92, 0.65);

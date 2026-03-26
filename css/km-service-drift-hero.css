@@ -18,6 +18,26 @@
   display: inline-block;
 }
 
+/* Match home hero overlay behavior across the whole drift image band */
+.page-service .km-drift-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.page-service .km-drift-bg > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Disable partial inline overlay so the full-cover layer above is the only veil */
+.page-service .km-drift-bg > .main2 {
+  background: transparent !important;
+}
+
 @media (max-width: 991.98px) {
   .page-service .km-service-drift-intro {
     text-align: left;
