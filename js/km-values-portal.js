@@ -206,21 +206,15 @@
     var e = easeOutCubic(p);
     var pct = 10 + e * 132;
     var compact = isCompactViewport();
-    /* Desktop: text fades in over most of the track. Compact: appear sooner and hit full opacity earlier
-       so headings stay readable before scroll moves on (fast thumb flicks + lerp lag). */
-    var cStartBase = compact ? 0.02 : 0.16;
-    // Scene overlap so adjacent portals feel interconnected during scroll.
-    var overlap = sceneIndex * (compact ? 0.01 : 0.035);
-    var cStart = Math.max(0, cStartBase - overlap);
-    var cFull = compact ? 0.3 : 1;
-    var cProg;
-    if (p <= cStart) {
-      cProg = 0;
-    } else if (p >= cFull) {
-      cProg = 1;
-    } else {
-      cProg = (p - cStart) / (cFull - cStart);
-    }
+    /* Fade in, hold, then fade out so adjacent scenes blend smoothly. */
+    var overlap = sceneIndex * (compact ? 0.012 : 0.03);
+    var inStart = Math.max(0, (compact ? 0.02 : 0.08) - overlap);
+    var inEnd = Math.max(inStart + 0.08, compact ? 0.3 : 0.34);
+    var outStart = compact ? 0.72 : 0.74;
+    var outEnd = compact ? 0.96 : 0.97;
+    var fadeIn = Math.max(0, Math.min(1, (p - inStart) / Math.max(0.08, inEnd - inStart)));
+    var fadeOut = 1 - Math.max(0, Math.min(1, (p - outStart) / Math.max(0.08, outEnd - outStart)));
+    var cProg = Math.max(0, Math.min(1, Math.min(fadeIn, fadeOut)));
     var yMax = compact ? 10 : 18;
     var cY = (1 - cProg) * yMax;
     return { pct: pct, cOp: cProg, cY: cY };
@@ -297,6 +291,8 @@
 
         scene.style.setProperty("--content-op", "1");
         scene.style.setProperty("--content-y", "0px");
+        scene.style.setProperty("--scene-op", "1");
+        scene.style.setProperty("--scene-bg-scale", "1.18");
 
         applyPortalClip(scene);
         applyCardTransforms(scene);
@@ -326,6 +322,8 @@
 
       scene.style.setProperty("--content-op", String(scene._sOp));
       scene.style.setProperty("--content-y", scene._sY + "px");
+      scene.style.setProperty("--scene-op", String(scene._sOp));
+      scene.style.setProperty("--scene-bg-scale", (1.03 + scene._sOp * 0.18).toFixed(4));
 
       applyPortalClip(scene);
       applyCardTransforms(scene);

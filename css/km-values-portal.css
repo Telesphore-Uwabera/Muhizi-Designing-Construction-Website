@@ -116,6 +116,14 @@
   background: url("../assets/images/gahanga-rooms-8.webp") center / cover no-repeat;
 }
 
+.page-home .km-values-section > .km-value-scene .km-value-scene__sticky::before {
+  opacity: var(--scene-op, 0);
+  transform: scale(var(--scene-bg-scale, 1.06));
+  transform-origin: center center;
+  transition: opacity 0.08s linear;
+  will-change: opacity, transform;
+}
+
 .page-home .km-values-section > .km-value-scene:nth-of-type(1) .km-value-scene__sticky::after,
 .page-home .km-values-section > .km-value-scene:nth-of-type(2) .km-value-scene__sticky::after,
 .page-home .km-values-section > .km-value-scene:nth-of-type(3) .km-value-scene__sticky::after,
@@ -126,21 +134,9 @@
   z-index: 1;
   pointer-events: none;
   background: rgba(0, 0, 0, 0.6);
-}
-
-/* Scene 3: continuous background motion + stronger blue overlay */
-@keyframes km-values-bg-drift {
-  0% {
-    transform: scale(1.06) translate3d(-1.2%, -1.0%, 0);
-  }
-  100% {
-    transform: scale(1.14) translate3d(1.2%, 1.0%, 0);
-  }
-}
-
-.page-home .km-values-section > .km-value-scene--bg-motion .km-value-scene__sticky::before {
-  animation: km-values-bg-drift 20s ease-in-out infinite alternate;
-  will-change: transform;
+  opacity: var(--scene-op, 0);
+  transition: opacity 0.08s linear;
+  will-change: opacity;
 }
 
 .page-home .km-values-section > .km-value-scene--bg-motion .km-value-scene__sticky::after {
@@ -211,6 +207,26 @@
   /* clip-path set by km-values-portal.js (circle | ellipse | rhombus | star) */
   clip-path: circle(11% at 50% 45%);
   will-change: clip-path;
+}
+
+/* When reveal masks are disabled, keep portal transparent so background photos remain visible */
+.page-home .km-value-scene[data-portal-shape="none"] .km-value-scene__portal {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Improve readability over photo + 60% black overlay */
+.page-home .km-value-scene[data-portal-shape="none"] .km-value-scene__eyebrow {
+  color: var(--color-blue-400) !important;
+}
+
+.page-home .km-value-scene[data-portal-shape="none"] .km-value-scene__title {
+  color: #fff !important;
+  text-shadow: 0 2px 36px rgba(0, 0, 0, 0.55);
+}
+
+.page-home .km-value-scene[data-portal-shape="none"] .km-value-scene__lead {
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
 .page-home .km-value-scene__inner {
@@ -591,6 +607,13 @@
       0 0 0 1px rgba(14, 29, 66, 0.22),
       0 20px 56px rgba(0, 0, 0, 0.55),
       inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Compact mode: keep no-mask scenes transparent too */
+  .page-home .km-value-scene.km-value-scene--static[data-portal-shape="none"] .km-value-scene__portal {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
   }
 
   /* Step index — all four sections stay visible in sequence */
