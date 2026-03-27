@@ -133,6 +133,95 @@ const devStaticOnly = envTruthy("DEV_STATIC_ONLY");
 
 app.set("trust proxy", 1);
 
+function envStr(name: string): string {
+  return String(process.env[name] ?? "").trim();
+}
+
+function envInt(name: string): number | undefined {
+  const raw = envStr(name);
+  if (!raw) return undefined;
+  const n = Number(raw);
+  return Number.isFinite(n) ? Math.floor(n) : undefined;
+}
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+async function brevoSendEmail(args: {
+  toEmail: string;
+  toName?: string;
+  subject: string;
+  html: string;
+  replyToEmail?: string;
+  replyToName?: string;
+}): Promise<void> {
+  const apiKey = envStr("BREVO_API_KEY");
+  if (!apiKey) throw new Error("Missing BREVO_API_KEY");
+
+  const fromEmail = envStr("BREVO_FROM_EMAIL") || envStr("SMTP_FROM") || "no-reply@muhizi.local";
+  const fromName = envStr("BREVO_FROM_NAME") || "Muhizi Designing & Construction";
+
+  const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      "api-key": apiKey,
+    },
+    body: JSON.stringify({
+      sender: { email: fromEmail, name: fromName },
+      to: [{ email: args.toEmail, name: args.toName || args.toEmail }],
+      replyTo: args.replyToEmail ? { email: args.replyToEmail, name: args.replyToName } : undefined,
+      subject: args.subject,
+      htmlContent: args.html,
+    }),
+  });
+
+  if (!r.ok) {
+    const text = await r.text().catch(() => "");
+    throw new Error(`Brevo send failed: ${r.status} ${r.statusText}${text ? ` — ${text}` : ""}`);
+  }
+}
+
+async function brevoUpsertContact(args: {
+  email: string;
+  attributes?: Record<string, unknown>;
+  listId?: number;
+}): Promise<void> {
+  const apiKey = envStr("BREVO_API_KEY");
+  if (!apiKey) throw new Error("Missing BREVO_API_KEY");
+
+  const payload: Record<string, unknown> = {
+    email: args.email,
+    updateEnabled: true,
+  };
+  if (args.attributes) payload.attributes = args.attributes;
+  if (typeof args.listId === "number") payload.listIds = [args.listId];
+
+  const r = await fetch("https://api.brevo.com/v3/contacts", {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      "api-key": apiKey,
+    },
+    body: JSON.stringify(payload),
+  });
+
+  // 201/204 typical; treat 409 as ok if Brevo returns that for existing contact (varies by API behavior).
+  if (r.ok) return;
+  if (r.status === 409) return;
+
+  const text = await r.text().catch(() => "");
+  throw new Error(`Brevo contact upsert failed: ${r.status} ${r.statusText}${text ? ` — ${text}` : ""}`);
+}
+
 /** Run CORS middleware whenever cross-origin browser clients are possible (env, Netlify slug, or production built-in list). */
 const corsEnabled =
   corsAllowList.length > 0 ||
@@ -259,28 +348,89 @@ app.post("/api/contact", async (req, res, next) => {
       message: String(message).trim().slice(0, 10000),
     });
 
-    const notifyTo = process.env.CONTACT_NOTIFY_EMAIL;
-    if (notifyTo && process.env.SMTP_HOST) {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT) || 587,
-        secure: process.env.SMTP_SECURE === "true",
-        auth:
-          process.env.SMTP_USER && process.env.SMTP_PASS
-            ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
-            : undefined,
-      });
-      transporter
-        .sendMail({
-          from: process.env.SMTP_FROM || "no-reply@muhizi.local",
-          to: notifyTo,
-          subject: `New contact: ${item.subject}`,
-          html: `<p><strong>Name:</strong> ${item.name}</p>
-               <p><strong>Email:</strong> ${item.email}</p>
-               ${item.phone ? `<p><strong>Phone:</strong> ${item.phone}</p>` : ""}
-               <p><strong>Message:</strong><br/>${item.message.replace(/</g, "&lt;")}</p>`,
-        })
-        .catch((err) => console.error("[muhizi] SMTP error", err));
+    const notifyTo = envStr("BREVO_NOTIFY_EMAIL") || envStr("CONTACT_NOTIFY_EMAIL");
+    const useBrevo = Boolean(envStr("BREVO_API_KEY"));
+
+    const adminHtml = `<p><strong>New contact form submission</strong></p>
+<p><strong>Name:</strong> ${escapeHtml(item.name)}</p>
+<p><strong>Email:</strong> ${escapeHtml(item.email)}</p>
+${item.phone ? `<p><strong>Phone:</strong> ${escapeHtml(item.phone)}</p>` : ""}
+<p><strong>Subject:</strong> ${escapeHtml(item.subject)}</p>
+<p><strong>Message:</strong><br/>${escapeHtml(item.message).replace(/\n/g, "<br/>")}</p>`;
+
+    const siteUrl = envStr("PUBLIC_SITE_URL");
+    const userHtml = `<p>Dear ${escapeHtml(item.name)},</p>
+<p>Thank you for contacting <strong>Muhizi Designing &amp; Construction</strong>. We have received your message and our team will review it shortly.</p>
+<p><strong>Your message summary</strong></p>
+<p><strong>Subject:</strong> ${escapeHtml(item.subject)}<br/>
+<strong>Message:</strong><br/>${escapeHtml(item.message).replace(/\n/g, "<br/>")}</p>
+<p>We typically respond within <strong>1 business day</strong>. If your request is urgent, you can reply to this email${siteUrl ? ` or visit our website: <a href="${escapeHtml(siteUrl)}">${escapeHtml(siteUrl)}</a>` : ""}.</p>
+<p>Kind regards,<br/>
+Muhizi Designing &amp; Construction<br/>
+${siteUrl ? `<a href="${escapeHtml(siteUrl)}">${escapeHtml(siteUrl)}</a>` : ""}</p>`;
+
+    if (notifyTo) {
+      if (useBrevo) {
+        const listId = envInt("BREVO_CONTACT_LIST_ID");
+        Promise.allSettled([
+          brevoSendEmail({
+            toEmail: notifyTo,
+            subject: `New contact: ${item.subject}`,
+            html: adminHtml,
+            replyToEmail: item.email,
+            replyToName: item.name,
+          }),
+          brevoSendEmail({
+            toEmail: item.email,
+            toName: item.name,
+            subject: `We received your message: ${item.subject}`,
+            html: userHtml,
+          }),
+          listId
+            ? brevoUpsertContact({
+                email: item.email,
+                listId,
+                attributes: {
+                  FIRSTNAME: item.name,
+                  SMS: item.phone || undefined,
+                },
+              })
+            : Promise.resolve(),
+        ]).then((settled) => {
+          for (const s of settled) {
+            if (s.status === "rejected") console.error("[muhizi] Brevo error", s.reason);
+          }
+        });
+      } else if (process.env.SMTP_HOST) {
+        const transporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST,
+          port: Number(process.env.SMTP_PORT) || 587,
+          secure: process.env.SMTP_SECURE === "true",
+          auth:
+            process.env.SMTP_USER && process.env.SMTP_PASS
+              ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+              : undefined,
+        });
+        Promise.allSettled([
+          transporter.sendMail({
+            from: process.env.SMTP_FROM || "no-reply@muhizi.local",
+            to: notifyTo,
+            replyTo: item.email,
+            subject: `New contact: ${item.subject}`,
+            html: adminHtml,
+          }),
+          transporter.sendMail({
+            from: process.env.SMTP_FROM || "no-reply@muhizi.local",
+            to: item.email,
+            subject: `We received your message: ${item.subject}`,
+            html: userHtml,
+          }),
+        ]).then((settled) => {
+          for (const s of settled) {
+            if (s.status === "rejected") console.error("[muhizi] SMTP error", s.reason);
+          }
+        });
+      }
     }
 
     res.json({ ok: true, id: item.id });
