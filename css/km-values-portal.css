@@ -86,7 +86,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/values-bg-1.webp") center / cover no-repeat;
+  background: url("../assets/images/back.webp") center / cover no-repeat;
 }
 
 .page-home .km-values-section > .km-value-scene:nth-of-type(2) .km-value-scene__sticky::before {
@@ -95,7 +95,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/values-bg-a.webp") center / cover no-repeat;
+  background: url("../assets/images/architecture.webp") center / cover no-repeat;
 }
 
 .page-home .km-values-section > .km-value-scene:nth-of-type(3) .km-value-scene__sticky::before {
@@ -104,7 +104,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/values-bg-b.webp") center / cover no-repeat;
+  background: url("../assets/images/values-bg-render-3.webp") center / cover no-repeat;
 }
 
 .page-home .km-values-section > .km-value-scene:nth-of-type(4) .km-value-scene__sticky::before {
@@ -113,7 +113,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("../assets/images/values-bg-render-3.webp") center / cover no-repeat;
+  background: url("../assets/images/gahanga-rooms-8.webp") center / cover no-repeat;
 }
 
 .page-home .km-values-section > .km-value-scene:nth-of-type(1) .km-value-scene__sticky::after,
@@ -125,7 +125,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: rgba(14, 29, 66, 0.45);
+  background: rgba(0, 0, 0, 0.6);
 }
 
 /* Scene 3: continuous background motion + stronger blue overlay */
@@ -144,7 +144,7 @@
 }
 
 .page-home .km-values-section > .km-value-scene--bg-motion .km-value-scene__sticky::after {
-  background: rgba(0, 108, 165, 0.33);
+  background: rgba(0, 0, 0, 0.6);
 }
 
 /* Scene 3: no circular reveal, content slides in from both sides */
@@ -524,32 +524,32 @@
   /* Photo + blue 45% behind stacked cards (sticky layer has no height here) */
   .page-home .km-values-section > .km-value-scene:nth-of-type(1).km-value-scene--static {
     background:
-      linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
-      url("../assets/images/values-bg-1.webp") center / cover no-repeat;
+      linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("../assets/images/back.webp") center / cover no-repeat;
     border-radius: 22px;
     overflow: hidden;
   }
 
   .page-home .km-values-section > .km-value-scene:nth-of-type(2).km-value-scene--static {
     background:
-      linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
-      url("../assets/images/values-bg-a.webp") center / cover no-repeat;
+      linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("../assets/images/architecture.webp") center / cover no-repeat;
     border-radius: 22px;
     overflow: hidden;
   }
 
   .page-home .km-values-section > .km-value-scene:nth-of-type(3).km-value-scene--static {
     background:
-      linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
-      url("../assets/images/values-bg-b.webp") center / cover no-repeat;
+      linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("../assets/images/values-bg-render-3.webp") center / cover no-repeat;
     border-radius: 22px;
     overflow: hidden;
   }
 
   .page-home .km-values-section > .km-value-scene:nth-of-type(4).km-value-scene--static {
     background:
-      linear-gradient(rgba(14, 29, 66, 0.45), rgba(14, 29, 66, 0.45)),
-      url("../assets/images/values-bg-render-3.webp") center / cover no-repeat;
+      linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("../assets/images/gahanga-rooms-8.webp") center / cover no-repeat;
     border-radius: 22px;
     overflow: hidden;
   }
