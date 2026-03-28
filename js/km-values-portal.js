@@ -196,10 +196,17 @@
     var h = scene.offsetHeight;
     var travel = Math.max(1, h - vh);
     var rect = scene.getBoundingClientRect();
-    var scrolled = -rect.top;
     if (rect.top > vh) return 0;
-    if (rect.top + rect.height <= 0) return 1;
-    return Math.min(1, Math.max(0, scrolled / travel));
+    if (rect.bottom <= 0) return 1;
+    /*
+     * Old formula used scrolled = -rect.top, so p stayed 0 while the scene top moved from
+     * viewport bottom (rect.top === vh) to viewport top (rect.top === 0). The sticky panel
+     * was already full-viewport, but --scene-op stayed 0 → solid blue .km-value-scene bg.
+     * Start progress as soon as the scene enters from the bottom.
+     */
+    var denom = Math.max(1, vh + travel - 1);
+    var scrolled = vh - rect.top;
+    return Math.min(1, Math.max(0, scrolled / denom));
   }
 
   function targetsForProgress(p, sceneIndex) {

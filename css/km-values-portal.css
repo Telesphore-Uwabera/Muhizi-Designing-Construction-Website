@@ -6,7 +6,8 @@
 .page-home .km-values-section {
   padding: 0;
   margin: 0;
-  background: var(--km-ceo-bg);
+  /* Avoid solid blue between hero and scenes when --scene-op is still ramping */
+  background: transparent;
   position: relative;
   z-index: 1;
   isolation: isolate;
@@ -17,7 +18,7 @@
   --content-y: 20px;
   position: relative;
   min-height: 175vh;
-  background: var(--km-ceo-bg);
+  background: transparent;
 }
 
 /* Objectives / “Excellence always” — doubled scroll track so the portal opens fully before the next section */

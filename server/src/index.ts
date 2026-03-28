@@ -358,16 +358,27 @@ ${item.phone ? `<p><strong>Phone:</strong> ${escapeHtml(item.phone)}</p>` : ""}
 <p><strong>Subject:</strong> ${escapeHtml(item.subject)}</p>
 <p><strong>Message:</strong><br/>${escapeHtml(item.message).replace(/\n/g, "<br/>")}</p>`;
 
-    const siteUrl = envStr("PUBLIC_SITE_URL");
+    const siteUrl = envStr("PUBLIC_SITE_URL").split(",")[0].trim();
+    const contactEmail = envStr("BREVO_FROM_EMAIL") || envStr("CONTACT_NOTIFY_EMAIL") || "muhizidesigningacademy@gmail.com";
+    const contactPhone = envStr("PUBLIC_CONTACT_PHONE") || "+250 780 620 735";
+    const contactAddress = envStr("PUBLIC_CONTACT_ADDRESS") || "Nyamirambo, KN 2 Ave, Kigali, Rwanda";
+    const contactWhatsapp = envStr("PUBLIC_CONTACT_WHATSAPP_URL") || "https://wa.me/message/PG4P52HZ36YKP1";
+
     const userHtml = `<p>Dear ${escapeHtml(item.name)},</p>
 <p>Thank you for contacting <strong>Muhizi Designing &amp; Construction</strong>. We have received your message and our team will review it shortly.</p>
 <p><strong>Your message summary</strong></p>
 <p><strong>Subject:</strong> ${escapeHtml(item.subject)}<br/>
 <strong>Message:</strong><br/>${escapeHtml(item.message).replace(/\n/g, "<br/>")}</p>
 <p>We typically respond within <strong>1 business day</strong>. If your request is urgent, you can reply to this email${siteUrl ? ` or visit our website: <a href="${escapeHtml(siteUrl)}">${escapeHtml(siteUrl)}</a>` : ""}.</p>
-<p>Kind regards,<br/>
-Muhizi Designing &amp; Construction<br/>
-${siteUrl ? `<a href="${escapeHtml(siteUrl)}">${escapeHtml(siteUrl)}</a>` : ""}</p>`;
+<hr style="border:0;border-top:1px solid rgba(0,0,0,0.12);margin:16px 0;" />
+<p style="margin:0"><strong>Muhizi Designing &amp; Construction</strong></p>
+<p style="margin:6px 0 0 0">
+  <strong>Phone:</strong> <a href="tel:${escapeHtml(contactPhone.replace(/\s+/g, ""))}">${escapeHtml(contactPhone)}</a><br/>
+  <strong>WhatsApp:</strong> <a href="${escapeHtml(contactWhatsapp)}">Chat with us</a><br/>
+  <strong>Email:</strong> <a href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a><br/>
+  <strong>Address:</strong> ${escapeHtml(contactAddress)}<br/>
+  ${siteUrl ? `<strong>Website:</strong> <a href="${escapeHtml(siteUrl)}">${escapeHtml(siteUrl)}</a>` : ""}
+</p>`;
 
     if (notifyTo) {
       if (useBrevo) {
