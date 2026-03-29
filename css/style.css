@@ -24,15 +24,20 @@
   --color-white-soft: #fff;
   --color-black: #000;
   --color-gray-body: #000;
-  /* Shared site wash now follows the 4-color palette */
-  --km-ceo-bg: var(--km-brand-mix);
+  /* Shared dark navy wash (matches services subpage hero “What we deliver”) */
+  --km-ceo-bg: linear-gradient(
+    160deg,
+    #2c4a6a 0%,
+    #284460 38%,
+    #243e58 72%,
+    #1e354c 100%
+  );
   --km-ceo-bg-header: linear-gradient(
     160deg,
-    rgba(70, 130, 180, 0.92) 0%,
-    rgba(70, 130, 180, 0.92) 50%,
-    rgba(173, 216, 230, 0.9) 70%,
-    rgba(135, 206, 235, 0.9) 90%,
-    rgba(255, 255, 255, 0.9) 100%
+    rgba(44, 74, 106, 0.95) 0%,
+    rgba(40, 68, 96, 0.93) 40%,
+    rgba(36, 62, 88, 0.92) 70%,
+    rgba(30, 53, 76, 0.9) 100%
   );
 }
 

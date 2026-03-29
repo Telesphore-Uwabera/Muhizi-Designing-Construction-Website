@@ -4,8 +4,8 @@
 
 .km-site-footer {
   position: relative;
-  /* Keep footer strictly blue (no white blend from global brand mix). */
-  background: linear-gradient(160deg, #4682b4 0%, #3f78a8 55%, #2f5d82 100%);
+  /* Same navy wash as CEO strip / subpage heroes (see --km-ceo-bg in style.css). */
+  background: var(--km-ceo-bg);
   color: #fff;
   overflow: hidden;
   margin-top: auto;

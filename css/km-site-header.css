@@ -161,12 +161,7 @@
   position: relative;
   margin-top: -76px;
   padding: calc(76px + clamp(3rem, 8vw, 5rem)) 0 clamp(2.5rem, 6vw, 4rem);
-  background: linear-gradient(
-    155deg,
-    rgba(3, 3, 3, 0.45) 0%,
-    rgba(10, 22, 40, 0.45) 38%,
-    rgba(0, 0, 0, 0.45) 100%
-  );
+  background: var(--km-ceo-bg);
   color: #fff;
   overflow: hidden;
 }
@@ -215,12 +210,7 @@
   position: relative;
   margin-top: 0;
   padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(3rem, 8vw, 5rem);
-  background: linear-gradient(
-    155deg,
-    rgba(3, 3, 3, 0.45) 0%,
-    rgba(10, 22, 40, 0.45) 38%,
-    rgba(0, 0, 0, 0.45) 100%
-  );
+  background: var(--km-ceo-bg);
   color: #fff;
   overflow: hidden;
 }

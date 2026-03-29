@@ -6,12 +6,7 @@
 .page-contact .km-page-hero {
   position: relative;
   padding: clamp(4.5rem, 12vw, 7rem) 0 clamp(3rem, 8vw, 4.5rem);
-  background: linear-gradient(
-    155deg,
-    rgba(3, 3, 3, 0.45) 0%,
-    rgba(10, 22, 40, 0.45) 38%,
-    rgba(0, 0, 0, 0.45) 100%
-  );
+  background: var(--km-ceo-bg);
   color: #fff;
   overflow: hidden;
 }
