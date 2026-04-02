@@ -8,7 +8,8 @@
     "convert-webp": "node scripts/convert-assets-webp.mjs",
     "patch-webp-refs": "node scripts/patch-refs-webp.mjs",
     "prune-unused-images": "node scripts/find-unused-images.mjs --delete",
-    "netlify-build": "node scripts/inject-site-origin.mjs"
+    "netlify-build": "node scripts/inject-site-origin.mjs",
+    "recompress-webp": "node scripts/recompress-webp.mjs"
   },
   "devDependencies": {
     "sharp": "^0.33.5"

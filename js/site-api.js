@@ -28,7 +28,7 @@
           escapeHtml(u) +
           '" alt="' +
           escapeHtml(alt) +
-          '" loading="lazy" decoding="async">'
+          '" width="400" height="225" sizes="(max-width: 600px) 50vw, 280px" loading="lazy" decoding="async">'
         );
       })
       .join("");
