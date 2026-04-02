@@ -67,8 +67,15 @@
                     skip = true;
                 } else {
                     var ua = (navigator.userAgent || "").toLowerCase();
-                    skip = /\b(netlify|headlesschrome|phantomjs|puppeteer|playwright)\b/.test(ua)
-                        || /thumbnail|screenshot|site[-_]preview|prerender|lighthouse/.test(ua);
+                    /* Preview/screenshot crawlers (Netlify card thumb, link unfurlers, Lighthouse, etc.) */
+                    skip =
+                        /\b(netlify|headlesschrome|phantomjs|puppeteer|playwright|microlink|embedly|iframely)\b/.test(
+                            ua
+                        ) ||
+                        /thumbnail|screenshot|site[-_]preview|prerender|lighthouse|facebookexternalhit|twitterbot|slackbot|discordbot|whatsapp|telegrambot|preview/.test(
+                            ua
+                        ) ||
+                        /\b(googlebot|bingbot|duckduckbot|baiduspider|yandexbot|applebot)\b/.test(ua);
                 }
             } catch (e) { /* ignore */ }
             window.__MUHIZI_SKIP_WELCOME_GATE = skip;
@@ -80,7 +87,7 @@
                     document.documentElement.classList.add("km-welcome-gate");
                 }
             } catch (e) {
-                document.documentElement.classList.add("km-welcome-gate");
+                /* sessionStorage blocked (some headless/preview contexts) — never hide the whole page */
             }
         })();
     </script>
