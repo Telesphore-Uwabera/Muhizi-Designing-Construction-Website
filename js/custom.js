@@ -13,34 +13,7 @@ function getYear() {
     }
 }
 
-function initWelcomeSplash() {
-    var key = "muhizi_welcome_seen";
-    var root = document.documentElement;
-    if (typeof window !== "undefined" && window.__MUHIZI_SKIP_WELCOME_GATE === true) {
-        root.classList.remove("km-welcome-gate");
-        return;
-    }
-    var seen = false;
-    try {
-        seen = window.sessionStorage && window.sessionStorage.getItem(key) === "1";
-    } catch (e) {
-        seen = false;
-    }
-    if (seen) {
-        root.classList.remove("km-welcome-gate");
-        return;
-    }
-    try {
-        if (window.sessionStorage) window.sessionStorage.setItem(key, "1");
-    } catch (e) { /* ignore */ }
-
-    window.setTimeout(function () {
-        root.classList.remove("km-welcome-gate");
-    }, 3000);
-}
-
 document.addEventListener('DOMContentLoaded', function () {
-    initWelcomeSplash();
     getYear();
 });
 
