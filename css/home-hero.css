@@ -143,6 +143,8 @@
 
 .page-home .km-hero-carousel-wrap {
   position: relative;
+  /* Allow vertical scroll to pass through naturally on phones */
+  touch-action: auto;
 }
 
 .page-home #carousel {
@@ -150,7 +152,7 @@
   height: 100vh;
   max-height: 100vh;
   overflow: hidden;
-  /* Let vertical page scroll win over horizontal slide gestures on touch devices */
+  /* Default pan-y; narrow screens override to auto so page scroll matches desktop */
   touch-action: pan-y pinch-zoom;
 }
 
@@ -479,23 +481,21 @@
   }
 }
 
-/* Mobile: stable viewport height + easy scroll to content (carousel touch-swipe disabled in HTML) */
+/* Mobile: stable viewport height + page scroll that feels like desktop (no touch-action fight) */
 @media (max-width: 991.98px) {
   .page-home #carousel {
-    min-height: 100vh;
-    height: 100vh;
-    max-height: 100vh;
+    /* Single stable viewport unit; dvh handles mobile browser chrome without triple-stacking */
     min-height: 100svh;
     height: 100svh;
     max-height: 100svh;
     min-height: 100dvh;
     height: 100dvh;
     max-height: 100dvh;
+    touch-action: auto;
   }
 
   .page-home #carousel .carousel-inner,
   .page-home #carousel .carousel-item {
-    min-height: 100vh;
     min-height: 100svh;
     min-height: 100dvh;
   }

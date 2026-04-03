@@ -1,6 +1,7 @@
 /**
- * Defer off-screen hero carousel slides so only the first slide downloads immediately.
- * Depends on Bootstrap 4 carousel events (slide.bs.carousel).
+ * Optional: load slides that still use data-src (placeholder + data-src).
+ * Bootstrap 4 fires slide.bs.carousel via jQuery — native addEventListener does not receive it,
+ * so use jQuery when present so slides 3+ actually load.
  */
 (function () {
   "use strict";
@@ -20,11 +21,20 @@
     return slideEl ? slideEl.querySelector("img.carousel-img[data-src]") : null;
   }
 
-  carousel.addEventListener("slide.bs.carousel", function (e) {
-    var next = e.relatedTarget;
-    var img = imgInSlide(next);
+  function onSlideTo(relatedTarget) {
+    var img = imgInSlide(relatedTarget);
     if (img) loadDeferred(img);
-  });
+  }
+
+  if (typeof jQuery !== "undefined") {
+    jQuery(carousel).on("slide.bs.carousel", function (e) {
+      onSlideTo(e.relatedTarget);
+    });
+  } else {
+    carousel.addEventListener("slide.bs.carousel", function (e) {
+      onSlideTo(e.relatedTarget);
+    });
+  }
 
   var idle = window.requestIdleCallback || function (cb) {
     setTimeout(cb, 400);
