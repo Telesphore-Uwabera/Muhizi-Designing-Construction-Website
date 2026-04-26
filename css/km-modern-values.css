@@ -47,15 +47,14 @@
   justify-content: flex-end;
   backdrop-filter: blur(8px); /* Reduced blur to see images better */
   -webkit-backdrop-filter: blur(8px);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-color 0.5s ease;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+  box-shadow: none;
   min-height: 420px;
 }
 
 .bento-card:hover {
   transform: translateY(-8px);
   border-color: var(--km-accent);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25), 0 0 40px rgba(118, 190, 224, 0.1) inset;
+  box-shadow: none;
 }
 
 /* Card Sizes for Bento Layout */

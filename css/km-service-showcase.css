@@ -41,7 +41,7 @@
   border-radius: 20px;
   background: linear-gradient(155deg, #0b0e14 0%, #141b26 45%, #0d1118 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22);
+  box-shadow: none;
 }
 
 .page-service .km-service-showcase__head .md-kicker {
@@ -88,9 +88,7 @@
   border: none;
   border-radius: 20px;
   background: linear-gradient(145deg, #ffffff 0%, #eef2f7 100%);
-  box-shadow:
-    0 20px 50px rgba(0, 20, 60, 0.12),
-    0 0 0 1px rgba(14, 29, 66, 0.1);
+  box-shadow: none;
   transform:
     perspective(1100px)
     rotateX(calc((0.5 - var(--km-scroll)) * 10deg))
@@ -107,9 +105,7 @@
 }
 
 .page-service .km-service-card:hover {
-  box-shadow:
-    0 28px 60px rgba(0, 40, 100, 0.18),
-    0 0 0 1px rgba(14, 29, 66, 0.22);
+  box-shadow: none;
 }
 
 .page-service .km-service-card__head {
