@@ -1,44 +1,33 @@
 :root {
-  /* Core palette: Steel Blue 50%, Light Blue 20%, Sky Blue 20%, White 10% */
-  --km-steel-blue: #4682b4;
-  --km-light-blue: #add8e6;
-  --km-sky-blue: #87ceeb;
-  --km-white: #fff;
-  --km-brand-mix: linear-gradient(
-    160deg,
-    var(--km-steel-blue) 0%,
-    var(--km-steel-blue) 50%,
-    var(--km-light-blue) 70%,
-    var(--km-sky-blue) 90%,
-    var(--km-white) 100%
-  );
+  /* 60% Dominant Background (Light Navy / Steel Blue) */
+  --km-primary: #4682b4;
+  /* 30% Secondary (White) */
+  --km-secondary: #ffffff;
+  /* 10% Accent (Light Sky Blue) */
+  --km-accent: #76bee0;
+
+  --km-steel-blue: var(--km-primary);
+  --km-light-blue: var(--km-accent);
+  --km-sky-blue: #cfeaf5;
+  --km-white: #ffffff;
+  
+  --km-brand-mix: linear-gradient(160deg, var(--km-primary) 0%, var(--km-accent) 100%);
 
   /* Mapped brand ramp */
-  --color-blue-900: #2f5d82;
-  --color-blue-800: var(--km-steel-blue);
+  --color-blue-900: #2a5273;
+  --color-blue-800: var(--km-primary);
   --color-blue-700: #5c9fcb;
-  --color-blue-600: #76bee0;
-  --color-blue-500: var(--km-sky-blue);
+  --color-blue-600: var(--km-accent);
+  --color-blue-500: #87ceeb;
   --color-blue-400: #cfeaf5;
   --color-white: #fff;
-  --color-white-soft: #fff;
-  --color-black: #000;
-  --color-gray-body: #000;
-  /* Shared dark navy wash (matches services subpage hero “What we deliver”) */
-  --km-ceo-bg: linear-gradient(
-    160deg,
-    #2c4a6a 0%,
-    #284460 38%,
-    #243e58 72%,
-    #1e354c 100%
-  );
-  --km-ceo-bg-header: linear-gradient(
-    160deg,
-    rgba(44, 74, 106, 0.95) 0%,
-    rgba(40, 68, 96, 0.93) 40%,
-    rgba(36, 62, 88, 0.92) 70%,
-    rgba(30, 53, 76, 0.9) 100%
-  );
+  --color-white-soft: #f8f9fa;
+  --color-black: #050814;
+  --color-gray-body: #ffffff;
+
+  /* Global Section Background */
+  --km-ceo-bg: var(--km-primary);
+  --km-ceo-bg-header: rgba(70, 130, 180, 0.95);
 }
 
 body {
@@ -1177,4 +1166,22 @@ a:focus {
   .info_bottom {
     margin-top: 30px;
   }
+}
+
+/* Modern Carousel Item (News Carousel) */
+.modern-carousel-item {
+  border-radius: 20px;
+  margin: 15px; /* Margin to prevent shadow clipping */
+  box-shadow: 0 10px 30px rgba(14, 29, 66, 0.1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  background-color: var(--color-white);
+}
+
+.modern-carousel-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(14, 29, 66, 0.2);
+}
+
+.modern-carousel-item img {
+  border-radius: 20px;
 }

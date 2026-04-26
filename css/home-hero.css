@@ -269,6 +269,12 @@
   text-shadow:
     0 1px 2px rgba(14, 29, 66, 0.85),
     0 2px 22px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.page-home .carousel-item.active .km-hero-home-line1 {
+  animation: kmHeroFadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
 }
 
 .page-home .km-hero-home-line2 {
@@ -363,6 +369,12 @@
   text-shadow:
     0 1px 2px rgba(14, 29, 66, 0.9),
     0 2px 20px rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-home .carousel-item.active .km-hero-sub {
+  animation: kmHeroFadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
 }
 
 .page-home .km-hero-sub__lead {
@@ -405,6 +417,23 @@
     transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.35s ease,
     background 0.25s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-home .carousel-item.active .km-hero-cta {
+  animation: kmHeroFadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+}
+
+@keyframes kmHeroFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .page-home .km-hero-cta:hover {

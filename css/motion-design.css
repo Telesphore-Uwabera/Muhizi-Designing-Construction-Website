@@ -373,8 +373,8 @@ body {
 }
 
 .carousel-control-prev {
-  left: auto;
-  right: 5.5rem;
+  left: 1.5rem;
+  right: auto;
 }
 
 .carousel-control-next {
@@ -413,11 +413,13 @@ body {
 .md-marquee {
   position: relative;
   overflow: hidden;
-  background: var(--km-ceo-bg);
+  background: linear-gradient(90deg, rgba(14, 29, 66, 0.85) 0%, rgba(14, 29, 66, 0.98) 50%, rgba(14, 29, 66, 0.85) 100%);
+  backdrop-filter: blur(12px);
   color: #fff;
-  padding: 0.65rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.15rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
 }
 
 .md-marquee__track {

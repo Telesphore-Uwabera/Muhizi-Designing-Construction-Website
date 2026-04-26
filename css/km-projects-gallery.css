@@ -12,7 +12,6 @@
   padding-top: clamp(3.5rem, 8vw, 5.5rem);
   padding-bottom: clamp(4rem, 10vw, 6rem);
   background: #fff;
-  box-shadow: 0 -24px 64px rgba(0, 0, 0, 0.28);
 }
 
 .page-home .km-projects-gallery .md-kicker {
@@ -70,10 +69,17 @@
   min-height: clamp(220px, 32vw, 300px);
   height: clamp(220px, 32vw, 300px);
   overflow: hidden;
-  border-radius: 12px;
-  border: 2px solid rgba(14, 29, 66, 0.35);
+  border-radius: 20px;
+  border: 1px solid rgba(14, 29, 66, 0.1);
   background: var(--km-ceo-bg);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 16px 50px rgba(14, 29, 66, 0.08);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.page-home .km-gallery-card-link:hover .km-gallery-card__viewport,
+.page-home .km-gallery-card-link:focus .km-gallery-card__viewport {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(14, 29, 66, 0.15);
 }
 
 .page-home .km-gallery-card__track {
@@ -92,6 +98,10 @@
 
 .page-home .km-gallery-card__strip img {
   display: block;
+  margin: 0;
+  padding: 0;
+  vertical-align: top;
+  border: none;
   width: 100%;
   height: clamp(200px, 30vw, 280px);
   object-fit: cover;
