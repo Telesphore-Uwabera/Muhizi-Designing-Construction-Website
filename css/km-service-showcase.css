@@ -33,31 +33,30 @@
 
 .page-service .km-service-showcase__head {
   text-align: center;
-  max-width: 40rem;
-  margin: 0 auto 2.75rem;
+  max-width: none;
+  margin: 0 auto 3.5rem;
   position: relative;
   z-index: 1;
-  padding: clamp(1.5rem, 4vw, 2.35rem) clamp(1.25rem, 3vw, 2rem);
-  border-radius: 20px;
-  background: linear-gradient(155deg, #0b0e14 0%, #141b26 45%, #0d1118 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 1.25rem;
+  background: transparent;
+  border: none;
   box-shadow: none;
 }
 
 .page-service .km-service-showcase__head .md-kicker {
-  color: var(--color-blue-400);
+  color: var(--color-blue-600);
 }
 
 .page-service .km-service-showcase__head .md-section-title {
-  color: #fff !important;
+  color: var(--km-primary) !important;
 }
 
 .page-service .km-service-showcase__head .md-section-title__accent {
-  color: #4da3ff !important;
+  color: var(--color-blue-700) !important;
 }
 
 .page-service .km-service-showcase__head .text-muted {
-  color: rgba(255, 255, 255, 0.82) !important;
+  color: rgba(14, 29, 66, 0.7) !important;
 }
 
 .page-service .km-service-showcase__grid {
