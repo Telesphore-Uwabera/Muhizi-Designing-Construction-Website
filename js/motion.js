@@ -150,6 +150,30 @@
     window.addEventListener("scroll", apply, { passive: true });
   }
 
+  /** Hide navbar when footer is visible to avoid overlap. */
+  function initNavbarFooterAvoidance() {
+    var header = document.querySelector(".header_section");
+    var footer = document.querySelector(".km-site-footer");
+    if (!header || !footer) return;
+
+    // Only apply on larger screens if desired, but here we apply generally 
+    // and let the CSS transition handle it. 
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            header.classList.add("header-hidden");
+          } else {
+            header.classList.remove("header-hidden");
+          }
+        });
+      },
+      { root: null, rootMargin: "0px", threshold: 0.08 }
+    );
+
+    io.observe(footer);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       initReveals();
@@ -157,6 +181,7 @@
       initFooterReveal();
       initHeaderScroll();
       initNavBrandCompact();
+      initNavbarFooterAvoidance();
     });
   } else {
     initReveals();
@@ -164,5 +189,6 @@
     initFooterReveal();
     initHeaderScroll();
     initNavBrandCompact();
+    initNavbarFooterAvoidance();
   }
 })();
