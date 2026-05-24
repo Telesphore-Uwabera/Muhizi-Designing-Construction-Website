@@ -91,73 +91,6 @@
     );
   }
 
-  /**
-   * Offline / API-failure fallback for the home and architecture *project grids* only.
-   * When GET /api/projects succeeds, cards use `previewUrls` from the API (Mongo + Cloudinary), not these paths.
-   * Uses only `assets/images/hero/*.webp` so marquees stay consistent with the site hero imagery.
-   */
-  var heroFallbackStrip = [
-    "assets/images/hero/699c32f051784.webp",
-    "assets/images/hero/6983238fcb343.webp",
-    "assets/images/hero/694c49d0e148d.webp",
-    "assets/images/hero/69a84878de119.webp",
-    "assets/images/hero/699c33253c948.webp",
-  ];
-
-  function previewUrlsFromHeroRotation(start) {
-    var urls = [];
-    var n = heroFallbackStrip.length;
-    for (var i = 0; i < 4; i++) {
-      urls.push(heroFallbackStrip[(start + i) % n]);
-    }
-    return urls;
-  }
-
-  var sampleProjects = [
-    {
-      id: "",
-      projectSlug: null,
-      category: "Showcase",
-      title: "Architectural & Built Environment",
-      previewUrls: previewUrlsFromHeroRotation(0),
-    },
-    {
-      id: "",
-      projectSlug: null,
-      category: "Infrastructure",
-      title: "Highway & Public Infrastructure",
-      previewUrls: previewUrlsFromHeroRotation(1),
-    },
-    {
-      id: "",
-      projectSlug: null,
-      category: "Structural",
-      title: "Structural Analysis",
-      previewUrls: previewUrlsFromHeroRotation(2),
-    },
-    {
-      id: "",
-      projectSlug: null,
-      category: "Interior",
-      title: "Interior Design",
-      previewUrls: previewUrlsFromHeroRotation(3),
-    },
-    {
-      id: "",
-      projectSlug: null,
-      category: "GIS",
-      title: "GIS & Remote Sensing",
-      previewUrls: previewUrlsFromHeroRotation(4),
-    },
-    {
-      id: "",
-      projectSlug: null,
-      category: "Management",
-      title: "Construction Management",
-      previewUrls: previewUrlsFromHeroRotation(5),
-    },
-  ];
-
   function hasUncategorized(projects) {
     return projects.some(function (p) {
       return !(p.category || "").trim();
@@ -177,7 +110,7 @@
     });
   }
 
-  async   function afterHomeGridRendered(el, count) {
+  function afterHomeGridRendered(el, count) {
     applyKmCardGridModifier(el, count);
     if (window.MuhiziMotion && typeof window.MuhiziMotion.initGalleryZoomBlur === "function") {
       window.MuhiziMotion.initGalleryZoomBlur();
@@ -187,21 +120,37 @@
     }
   }
 
-  function loadHomeProjectsGrid(containerId) {
+  function gridLoadingHtml() {
+    return '<p class="km-gallery-loading" role="status">Loading projects…</p>';
+  }
+
+  function gridErrorHtml() {
+    return (
+      '<p class="km-arch-empty km-gallery-error" role="alert">' +
+      "Could not load projects from the server. " +
+      "Check that the API is running and MongoDB is connected, then refresh.</p>"
+    );
+  }
+
+  function gridEmptyHtml() {
+    return (
+      '<p class="km-arch-empty" role="status">' +
+      "No projects in the gallery yet. Add images in the admin panel to show them here.</p>"
+    );
+  }
+
+  async function loadHomeProjectsGrid(containerId) {
     var el = document.getElementById(containerId);
     if (!el) return;
+    el.innerHTML = gridLoadingHtml();
     try {
       var r = await fetch(apiUrl("/api/projects?limit=6"), { credentials: apiCreds() });
       if (!r.ok) throw new Error("bad response");
       var data = await r.json();
       var projects = data.projects || [];
       if (!projects.length) {
-        el.innerHTML = sampleProjects
-          .map(function (p, i) {
-            return projectCardHtml(p, i);
-          })
-          .join("");
-        afterHomeGridRendered(el, sampleProjects.length);
+        el.innerHTML = gridEmptyHtml();
+        applyKmCardGridModifier(el, 1);
         return;
       }
       el.innerHTML = projects
@@ -211,12 +160,8 @@
         .join("");
       afterHomeGridRendered(el, projects.length);
     } catch (e) {
-      el.innerHTML = sampleProjects
-        .map(function (p, i) {
-          return projectCardHtml(p, i);
-        })
-        .join("");
-      afterHomeGridRendered(el, sampleProjects.length);
+      el.innerHTML = gridErrorHtml();
+      applyKmCardGridModifier(el, 1);
     }
   }
 
@@ -301,35 +246,19 @@
       });
     }
 
+    gridEl.innerHTML = gridLoadingHtml();
+
     try {
       var r = await fetch(apiUrl("/api/projects?limit=500"), { credentials: apiCreds() });
       if (!r.ok) throw new Error("bad response");
       var data = await r.json();
       state.allProjects = data.projects || [];
       state.apiCategories = data.categories || [];
-      if (!state.allProjects.length) {
-        state.allProjects = sampleProjects.slice();
-        state.apiCategories = [
-          "Showcase",
-          "Infrastructure",
-          "Structural",
-          "Interior",
-          "GIS",
-          "Management",
-        ];
-      }
       syncUi();
     } catch (e) {
-      state.allProjects = sampleProjects.slice();
-      state.apiCategories = [
-        "Showcase",
-        "Infrastructure",
-        "Structural",
-        "Interior",
-        "GIS",
-        "Management",
-      ];
-      syncUi();
+      gridEl.innerHTML = gridErrorHtml();
+      if (filtersEl) filtersEl.innerHTML = "";
+      applyKmCardGridModifier(gridEl, 1);
     }
   }
 

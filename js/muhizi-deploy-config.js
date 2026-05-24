@@ -12,5 +12,12 @@
   var rw =
     h === "www.muhizidesigningconstruction.rw" || h === "muhizidesigningconstruction.rw";
   var netlify = h === "muhizi.netlify.app" || /\.netlify\.app$/i.test(h);
-  if (rw || netlify) w.MUHIZI_API_BASE = api;
+  var local = h === "localhost" || h === "127.0.0.1";
+  var port = w.location && w.location.port ? String(w.location.port) : "";
+  if (rw || netlify) {
+    w.MUHIZI_API_BASE = api;
+  } else if (local && port && port !== "3000") {
+    /* Static preview (e.g. Live Server on :5500) — API on default dev port */
+    w.MUHIZI_API_BASE = "http://localhost:3000";
+  }
 })(typeof window !== "undefined" ? window : undefined);
