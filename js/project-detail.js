@@ -36,12 +36,15 @@
     prev.innerHTML = '<i class="fas fa-chevron-left" aria-hidden="true"></i>';
 
     var mainWrap = document.createElement("div");
-    mainWrap.className = "km-project-slider__main";
+    mainWrap.className = "km-project-slider__main km-image-shimmer-wrapper";
     var mainImg = document.createElement("img");
     mainImg.className = "km-project-slider__img";
     mainImg.alt = "";
     mainImg.decoding = "async";
     mainImg.loading = "eager";
+    mainImg.onload = function () {
+      mainImg.classList.add("is-loaded");
+    };
     mainWrap.appendChild(mainImg);
 
     var next = document.createElement("button");
@@ -67,6 +70,7 @@
     function applyIndex(i) {
       idx = ((i % images.length) + images.length) % images.length;
       var im = images[idx];
+      mainImg.classList.remove("is-loaded");
       mainImg.src = im.url;
       mainImg.alt = (im.caption || "").trim() || titleTrim || "Project image";
       var cap = (im.caption || "").trim();

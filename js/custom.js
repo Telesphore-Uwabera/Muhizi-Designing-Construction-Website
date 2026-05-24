@@ -91,3 +91,17 @@ if (typeof jQuery !== "undefined" && typeof jQuery.fn.niceSelect === "function")
         $("select").niceSelect();
     });
 }
+
+// Skeleton image loading fade-in logic
+document.addEventListener('DOMContentLoaded', function () {
+    var images = document.querySelectorAll('.km-image-shimmer-wrapper img');
+    images.forEach(function (img) {
+        if (img.complete) {
+            img.classList.add('is-loaded');
+        } else {
+            img.addEventListener('load', function () {
+                img.classList.add('is-loaded');
+            });
+        }
+    });
+});

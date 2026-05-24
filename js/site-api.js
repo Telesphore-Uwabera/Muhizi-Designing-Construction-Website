@@ -24,11 +24,13 @@
     var imgs = urls
       .map(function (u) {
         return (
+          '<div class="km-image-shimmer-wrapper" style="display: inline-block; vertical-align: middle; border-radius: 12px; overflow: hidden;">' +
           '<img src="' +
           escapeHtml(u) +
           '" alt="' +
           escapeHtml(alt) +
-          '" width="400" height="225" sizes="(max-width: 600px) 50vw, 280px" loading="lazy" decoding="async">'
+          '" width="400" height="225" sizes="(max-width: 600px) 50vw, 280px" loading="lazy" decoding="async" onload="this.classList.add(\'is-loaded\')">' +
+          '</div>'
         );
       })
       .join("");
@@ -175,7 +177,17 @@
     });
   }
 
-  async function loadHomeProjectsGrid(containerId) {
+  async   function afterHomeGridRendered(el, count) {
+    applyKmCardGridModifier(el, count);
+    if (window.MuhiziMotion && typeof window.MuhiziMotion.initGalleryZoomBlur === "function") {
+      window.MuhiziMotion.initGalleryZoomBlur();
+    }
+    if (window.MuhiziMotion && typeof window.MuhiziMotion.revealFallback === "function") {
+      window.MuhiziMotion.revealFallback();
+    }
+  }
+
+  function loadHomeProjectsGrid(containerId) {
     var el = document.getElementById(containerId);
     if (!el) return;
     try {
@@ -189,7 +201,7 @@
             return projectCardHtml(p, i);
           })
           .join("");
-        applyKmCardGridModifier(el, sampleProjects.length);
+        afterHomeGridRendered(el, sampleProjects.length);
         return;
       }
       el.innerHTML = projects
@@ -197,14 +209,14 @@
           return projectCardHtml(p, i);
         })
         .join("");
-      applyKmCardGridModifier(el, projects.length);
+      afterHomeGridRendered(el, projects.length);
     } catch (e) {
       el.innerHTML = sampleProjects
         .map(function (p, i) {
           return projectCardHtml(p, i);
         })
         .join("");
-      applyKmCardGridModifier(el, sampleProjects.length);
+      afterHomeGridRendered(el, sampleProjects.length);
     }
   }
 
@@ -222,6 +234,14 @@
       })
       .join("");
     applyKmCardGridModifier(gridEl, filtered.length);
+    if (window.MuhiziMotion) {
+      if (typeof window.MuhiziMotion.initGalleryZoomBlur === "function") {
+        window.MuhiziMotion.initGalleryZoomBlur();
+      }
+      if (typeof window.MuhiziMotion.revealFallback === "function") {
+        window.MuhiziMotion.revealFallback();
+      }
+    }
   }
 
   function buildArchitectureFilterButtons(filtersEl, state) {
@@ -335,11 +355,13 @@
           return (
             '<div class="col-md-3 col-sm-6 mb-4">' +
             '<div class="gallery-item">' +
+            '<div class="km-image-shimmer-wrapper" style="border-radius: 10px; overflow: hidden; width: 100%; height: 250px;">' +
             '<img src="' +
             escapeHtml(item.url) +
             '" alt="' +
             escapeHtml(item.caption) +
-            '" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">' +
+            '" class="img-fluid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;" onload="this.classList.add(\'is-loaded\')">' +
+            '</div>' +
             '<p class="text-center mt-2">' +
             escapeHtml(item.caption) +
             "</p>" +

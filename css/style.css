@@ -1,33 +1,39 @@
 :root {
-  /* 60% Dominant Background (Light Navy / Steel Blue) */
-  --km-primary: #4682b4;
-  /* 30% Secondary (White) */
-  --km-secondary: #ffffff;
-  /* 10% Accent (Light Sky Blue) */
-  --km-accent: #76bee0;
+  /* Strict 4-color brand palette */
+  --km-primary: #233a4e;      /* Slate blue — dominant */
+  --km-secondary: #ffffff;    /* Crisp white */
+  --km-accent: #d1ac32;       /* Architectural gold */
+  --km-quaternary: #e3d0ae;   /* Warm beige — soft washes */
+  --km-primary-rgb: 35, 58, 78;
+  --km-primary-dark: #1a2d3d;
 
   --km-steel-blue: var(--km-primary);
   --km-light-blue: var(--km-accent);
-  --km-sky-blue: #cfeaf5;
+  --km-sky-blue: var(--km-quaternary);
   --km-white: #ffffff;
-  
+
   --km-brand-mix: linear-gradient(160deg, var(--km-primary) 0%, var(--km-accent) 100%);
 
-  /* Mapped brand ramp */
-  --color-blue-900: #2a5273;
+  /* Mapped brand ramp (palette-only) */
+  --color-blue-900: var(--km-primary-dark);
   --color-blue-800: var(--km-primary);
-  --color-blue-700: #5c9fcb;
+  --color-blue-700: var(--km-secondary);
   --color-blue-600: var(--km-accent);
-  --color-blue-500: #87ceeb;
-  --color-blue-400: #cfeaf5;
-  --color-white: #fff;
-  --color-white-soft: #f8f9fa;
-  --color-black: #050814;
-  --color-gray-body: #ffffff;
+  --color-blue-500: var(--km-accent);
+  --color-blue-400: var(--km-quaternary);
+  --color-white: var(--km-secondary);
+  --color-white-soft: var(--km-quaternary);
+  --color-black: var(--km-primary-dark);
+  --color-gray-body: var(--km-primary);
 
-  /* Global Section Background */
+  /* Global section backgrounds */
   --km-ceo-bg: var(--km-primary);
-  --km-ceo-bg-header: rgba(70, 130, 180, 0.95);
+  --km-ceo-bg-header: rgba(var(--km-primary-rgb), 0.95);
+
+  /* Fixed navbar — shrinks on scroll (see .km-header-compact) */
+  --km-header-height: 76px;
+  --km-header-height-compact: 54px;
+  --km-header-height-active: var(--km-header-height);
 }
 
 body {
@@ -157,9 +163,9 @@ a:focus {
 .header_section {
   background: linear-gradient(
     90deg,
-    rgba(0, 86, 179, 0.97) 0%,
-    rgba(0, 98, 204, 0.92) 45%,
-    rgba(14, 29, 66, 0.9) 100%
+    rgba(35, 58, 78, 0.97) 0%,
+    rgba(35, 58, 78, 0.96) 45%,
+    rgba(26, 36, 48, 0.98) 100%
   );
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease, box-shadow 0.3s ease;
 }
@@ -1078,7 +1084,7 @@ a:focus {
   -webkit-text-stroke: 2px var(--color-blue-600); /* WebKit compatibility */
   font-weight: bold;
   font-size: 70px; /* Adjust size as needed */
-  text-shadow: 0px 0px 10px rgba(14, 29, 66, 0.45); /* Optional glow effect */
+  text-shadow: 0px 0px 10px rgba(35, 58, 78, 0.45); /* Optional glow effect */
 }
 
 /* Responsive adjustments */
@@ -1120,7 +1126,7 @@ a:focus {
   -webkit-text-stroke: 2px var(--color-blue-600); /* WebKit compatibility */
   font-weight: bold;
   font-size: 30px; /* Adjust size as needed */
-  text-shadow: 0px 0px 10px rgba(14, 29, 66, 0.45); /* Optional glow effect */
+  text-shadow: 0px 0px 10px rgba(35, 58, 78, 0.45); /* Optional glow effect */
 }
 /* Responsive adjustments */
 @media (max-width: 1200px) {
@@ -1178,16 +1184,106 @@ a:focus {
 .modern-carousel-item {
   border-radius: 20px;
   margin: 15px; /* Margin to prevent shadow clipping */
-  box-shadow: 0 10px 30px rgba(14, 29, 66, 0.1);
+  box-shadow: 0 10px 30px rgba(35, 58, 78, 0.1);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
   background-color: var(--color-white);
 }
 
 .modern-carousel-item:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(14, 29, 66, 0.2);
+  box-shadow: 0 20px 50px rgba(35, 58, 78, 0.2);
 }
 
 .modern-carousel-item img {
   border-radius: 20px;
+}
+
+/* ==========================================================================
+   Modern Ambient Blur Orbs & Skeleton Shimmers
+   ========================================================================== */
+
+/* Floating Blur Orbs */
+.km-blur-orb-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.km-blur-orb {
+  position: absolute;
+  width: clamp(250px, 40vw, 450px);
+  height: clamp(250px, 40vw, 450px);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+
+.km-blur-orb--primary {
+  background: var(--km-primary);
+  animation: km-float-orb-1 25s ease-in-out infinite alternate;
+}
+
+.km-blur-orb--accent {
+  background: var(--km-accent);
+  animation: km-float-orb-2 20s ease-in-out infinite alternate;
+}
+
+.km-blur-orb--quaternary {
+  background: var(--km-quaternary);
+  animation: km-float-orb-3 28s ease-in-out infinite alternate;
+}
+
+@keyframes km-float-orb-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(10%, 15%) scale(1.15); }
+  100% { transform: translate(-5%, 5%) scale(0.95); }
+}
+
+@keyframes km-float-orb-2 {
+  0% { transform: translate(5%, 10%) scale(1.1); }
+  50% { transform: translate(-10%, -5%) scale(0.9); }
+  100% { transform: translate(15%, 5%) scale(1.05); }
+}
+
+@keyframes km-float-orb-3 {
+  0% { transform: translate(-10%, 5%) scale(0.95); }
+  50% { transform: translate(10%, -10%) scale(1.1); }
+  100% { transform: translate(0, 5%) scale(1); }
+}
+
+/* Skeleton Loading Shimmer Placeholders */
+.km-image-shimmer-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(35, 58, 78, 0.04) 25%,
+    rgba(35, 58, 78, 0.1) 37%,
+    rgba(35, 58, 78, 0.04) 63%
+  );
+  background-size: 400% 100%;
+  animation: km-shimmer-flow 1.6s ease-in-out infinite;
+}
+
+.km-image-shimmer-wrapper img {
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.km-image-shimmer-wrapper img.is-loaded {
+  opacity: 1;
+}
+
+@keyframes km-shimmer-flow {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }

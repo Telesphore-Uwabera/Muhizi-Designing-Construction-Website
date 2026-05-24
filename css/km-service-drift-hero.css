@@ -1,11 +1,32 @@
-/* Services page — drift hero intro: centered on large screens, left on small/medium */
+/* Services page — intro band below subpage hero (no dark image overlay) */
+.page-service .km-service-intro-band {
+  margin-top: 0;
+  padding: clamp(3rem, 8vw, 5rem) 0;
+  background: var(--km-quaternary, #e3d0ae);
+  color: var(--km-primary, #233a4e);
+}
+
 .page-service .km-service-drift-intro {
   text-align: center;
 }
 
-.page-service .km-service-drift-intro h1.display-4,
-.page-service .km-service-drift-intro h5 {
-  text-align: inherit;
+.page-service .km-service-drift-intro h1.display-4 {
+  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-weight: 800;
+  color: var(--km-primary, #233a4e);
+  margin-bottom: 1.25rem;
+}
+
+.page-service .km-service-intro-band__lead {
+  font-family: var(--md-font-body), "Outfit", sans-serif;
+  font-size: clamp(1rem, 1.65vw, 1.15rem);
+  line-height: 1.75;
+  font-weight: 500;
+  font-style: italic;
+  color: rgba(35, 58, 78, 0.88);
+  max-width: 52rem;
+  margin: 0 auto 1.5rem;
+  text-align: center;
 }
 
 .page-service .km-service-drift-cta-wrap {
@@ -16,26 +37,22 @@
 .page-service .km-service-drift-cta-link {
   text-decoration: none;
   display: inline-block;
+  border-radius: 50px;
+  padding: 0.65rem 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--km-primary, #233a4e);
+  color: var(--km-secondary, #ffffff) !important;
+  border: none;
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 
-/* Match home hero overlay behavior across the whole drift image band */
-.page-service .km-drift-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: rgba(0, 0, 0, 0.8);
-}
-
-.page-service .km-drift-bg > * {
-  position: relative;
-  z-index: 2;
-}
-
-/* Disable partial inline overlay so the full-cover layer above is the only veil */
-.page-service .km-drift-bg > .main2 {
-  background: transparent !important;
+.page-service .km-service-intro-band__cta:hover,
+.page-service .km-service-intro-band__cta:focus {
+  background: var(--km-accent, #d1ac32);
+  color: var(--km-primary, #233a4e) !important;
+  transform: translateY(-2px);
+  text-decoration: none;
 }
 
 @media (max-width: 991.98px) {
@@ -43,13 +60,14 @@
     text-align: left;
   }
 
-  .page-service .km-service-drift-intro h1.display-4,
-  .page-service .km-service-drift-intro h5 {
+  .page-service .km-service-drift-intro h1.display-4 {
     text-align: left;
   }
 
-  .page-service .km-service-drift-intro h5.text-justify {
+  .page-service .km-service-intro-band__lead {
     text-align: left;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .page-service .km-service-drift-cta-wrap {

@@ -14,14 +14,38 @@
   left: 0;
   right: 0;
   z-index: 50;
+  margin: 0;
+  width: 100%;
+  padding-top: env(safe-area-inset-top, 0);
   background: transparent !important;
   border: none;
   box-shadow: none;
+  border-radius: 0;
 }
 
 .page-home .header_section .header_bottom {
   padding: 1.1rem 0;
   border: none;
+  transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-home .header_section.km-header-compact .header_bottom {
+  padding: 0.5rem 0;
+}
+
+.page-home .header_section.km-header-compact .km-hero-nav-logo {
+  height: clamp(28px, 5.5vw, 36px);
+  max-width: 44px;
+}
+
+.page-home .header_section.km-header-compact .km-nav-menu-trigger.navbar-toggler {
+  padding: 0.4rem 0.6rem !important;
+  gap: 0.45rem;
+}
+
+.page-home .header_section.km-header-compact .km-nav-menu-trigger .km-nav-menu-label {
+  font-size: clamp(0.78rem, 2vw, 0.95rem);
+  letter-spacing: 0.12em;
 }
 
 .page-home .header_section .container-fluid {
@@ -105,7 +129,7 @@
   text-transform: uppercase;
   color: #fff !important;
   line-height: 1;
-  text-shadow: 0 0 22px rgba(14, 29, 66, 0.5);
+  text-shadow: 0 0 22px rgba(35, 58, 78, 0.5);
 }
 
 .page-home .km-nav-menu-trigger .navbar-toggler-icon {
@@ -125,11 +149,21 @@
   background-color: #fff !important;
 }
 
-.page-home .header_section.md-header-scrolled {
+/* Stay flush to top on scroll — no floating pill gap (overrides motion-design.css) */
+.page-home .header_section.md-header-scrolled,
+.page-home .header_section.km-header-compact {
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
   background: var(--km-ceo-bg-header) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 32px rgba(14, 29, 66, 0.35);
+  box-shadow: 0 8px 32px rgba(35, 58, 78, 0.35);
 }
 
 /* ——— Full-viewport hero ——— */
@@ -267,14 +301,16 @@
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.94);
   text-shadow:
-    0 1px 2px rgba(14, 29, 66, 0.85),
+    0 1px 2px rgba(35, 58, 78, 0.85),
     0 2px 22px rgba(0, 0, 0, 0.55);
   opacity: 0;
   transform: translateY(15px);
 }
 
 .page-home .carousel-item.active .km-hero-home-line1 {
-  animation: kmHeroFadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+  animation:
+    kmHeroFadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards,
+    kmTitleTrackPulse 5s ease-in-out 2s infinite;
 }
 
 .page-home .km-hero-home-line2 {
@@ -286,10 +322,10 @@
   line-height: 1.06;
   color: var(--color-blue-800) !important;
   -webkit-text-fill-color: var(--color-blue-800);
-  -webkit-text-stroke: 1px rgba(14, 29, 66, 0.35);
+  -webkit-text-stroke: 1px rgba(35, 58, 78, 0.35);
   paint-order: stroke fill;
   text-shadow:
-    0 0 36px rgba(14, 29, 66, 0.45),
+    0 0 36px rgba(35, 58, 78, 0.45),
     0 4px 24px rgba(0, 0, 0, 0.65);
   text-wrap: balance;
   max-width: 22ch;
@@ -326,9 +362,7 @@
   }
 }
 
-.page-home .carousel-item.active .km-hero-home-line2 .km-hero-home-amp {
-  animation: kmHeroAmpStayGold 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+/* Amp glow loop: motion-design.css (with kmHeroAmpStayGold) */
 
 @keyframes kmHeroAmpStayGold {
   0%,
@@ -367,7 +401,7 @@
   max-width: min(40rem, 92vw);
   margin: 0 0 1.85rem;
   text-shadow:
-    0 1px 2px rgba(14, 29, 66, 0.9),
+    0 1px 2px rgba(35, 58, 78, 0.9),
     0 2px 20px rgba(0, 0, 0, 0.75);
   opacity: 0;
   transform: translateY(20px);
@@ -375,6 +409,11 @@
 
 .page-home .carousel-item.active .km-hero-sub {
   animation: kmHeroFadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+}
+
+.page-home .carousel-item.active .km-hero-sub__lead {
+  animation: kmTitleTrackPulse 4.5s ease-in-out 3s infinite;
+  letter-spacing: 0.04em;
 }
 
 .page-home .km-hero-sub__lead {
@@ -410,9 +449,9 @@
   border: 2px solid #fff;
   border-radius: 999px;
   box-shadow:
-    0 0 0 1px rgba(14, 29, 66, 0.5),
-    0 0 32px rgba(14, 29, 66, 0.75),
-    0 0 64px rgba(14, 29, 66, 0.35);
+    0 0 0 1px rgba(35, 58, 78, 0.5),
+    0 0 32px rgba(35, 58, 78, 0.75),
+    0 0 64px rgba(35, 58, 78, 0.35);
   transition:
     transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.35s ease,
@@ -442,9 +481,9 @@
   background: var(--color-blue-800) !important;
   transform: translateY(-3px) scale(1.02);
   box-shadow:
-    0 0 0 1px rgba(14, 29, 66, 0.7),
-    0 0 48px rgba(14, 29, 66, 0.95),
-    0 0 96px rgba(14, 29, 66, 0.45);
+    0 0 0 1px rgba(35, 58, 78, 0.7),
+    0 0 48px rgba(35, 58, 78, 0.95),
+    0 0 96px rgba(35, 58, 78, 0.45);
 }
 
 /* Hide legacy hero classes inside KM stack on home */
@@ -592,7 +631,7 @@
   }
 
   .page-home .km-hero-home-line2 {
-    -webkit-text-stroke: 1px rgba(14, 29, 66, 0.45);
+    -webkit-text-stroke: 1px rgba(35, 58, 78, 0.45);
   }
 
   .page-home .km-hero-home-headline {

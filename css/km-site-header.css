@@ -4,9 +4,16 @@
  */
 
 .page-site:not(.page-home) {
-  padding-top: 76px;
-  /* Avoid a bright “blank” band under the fixed header before the first section paints */
-  background: var(--km-ceo-bg);
+  padding-top: var(--km-header-height-active);
+  background: var(--km-secondary);
+  color: var(--km-primary);
+  transition: padding-top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-site:not(.page-home).km-header-compact,
+html.km-header-compact .page-site:not(.page-home),
+body.km-header-compact.page-site:not(.page-home) {
+  --km-header-height-active: var(--km-header-height-compact);
 }
 
 /*
@@ -21,6 +28,13 @@
   height: auto;
   display: block;
   background: transparent;
+  /* Must stay visible: fixed header lives inside; overflow:hidden clips it to 0 height */
+  overflow: visible !important;
+}
+
+.page-site:not(.page-home) .header_section {
+  overflow: visible !important;
+  z-index: 1050;
 }
 
 .page-site:not(.page-home) .header_section {
@@ -28,12 +42,15 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 50;
-  background: var(--km-ceo-bg-header) !important;
+  z-index: 950;
+  background: var(--km-ceo-bg-header);
   border: none;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  transition:
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease;
 }
 
 .page-site:not(.page-home) .header_top {
@@ -43,6 +60,26 @@
 .page-site:not(.page-home) .header_section .header_bottom {
   padding: 0.85rem 0;
   border: none;
+  transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-site:not(.page-home) .header_section.km-header-compact .header_bottom {
+  padding: 0.45rem 0;
+}
+
+.page-site:not(.page-home) .header_section.km-header-compact .km-hero-nav-logo {
+  height: clamp(28px, 5.5vw, 34px);
+  max-width: 40px;
+}
+
+.page-site:not(.page-home) .header_section.km-header-compact .km-nav-menu-trigger.navbar-toggler {
+  padding: 0.4rem 0.6rem !important;
+  gap: 0.45rem;
+}
+
+.page-site:not(.page-home) .header_section.km-header-compact .km-nav-menu-trigger .km-nav-menu-label {
+  font-size: clamp(0.78rem, 2vw, 0.95rem);
+  letter-spacing: 0.12em;
 }
 
 .page-site:not(.page-home) .header_section .container-fluid {
@@ -78,10 +115,6 @@
   -webkit-text-fill-color: #fff !important;
 }
 
-.page-site:not(.page-home) .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
 /* One control: global style.css turns every .navbar-toggler span into bar + pseudo-lines — reset for our trigger */
 .page-site:not(.page-home) .km-nav-menu-trigger.navbar-toggler {
   display: inline-flex !important;
@@ -92,6 +125,20 @@
   width: auto !important;
   height: auto !important;
   padding: 0.55rem 0.75rem !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  outline: none !important;
+}
+
+.page-site:not(.page-home) .km-nav-menu-trigger.navbar-toggler:hover,
+.page-site:not(.page-home) .km-nav-menu-trigger.navbar-toggler:focus,
+.page-site:not(.page-home) .km-nav-menu-trigger.navbar-toggler:active {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: transparent !important;
 }
 
 .page-site:not(.page-home) .km-nav-menu-trigger .km-nav-menu-label,
@@ -122,7 +169,7 @@
   text-transform: uppercase;
   color: #fff !important;
   line-height: 1;
-  text-shadow: 0 0 22px rgba(14, 29, 66, 0.5);
+  text-shadow: 0 0 22px rgba(35, 58, 78, 0.5);
 }
 
 .page-site:not(.page-home) .km-nav-menu-trigger .navbar-toggler-icon {
@@ -147,15 +194,15 @@
 
 /* Pull first editorial hero under the fixed header so the offset area shows dark gradient, not white */
 .page-site:not(.page-home) .km-page-hero {
-  margin-top: -76px;
-  padding-top: calc(76px + clamp(4rem, 11vw, 6.5rem)) !important;
+  margin-top: calc(-1 * var(--km-header-height-active));
+  padding-top: calc(var(--km-header-height-active) + clamp(4rem, 11vw, 6.5rem)) !important;
 }
 
 /* Short hero strip for pages that don’t use .km-page-hero */
 .page-site:not(.page-home) .km-subpage-hero {
   position: relative;
-  margin-top: -76px;
-  padding: calc(76px + clamp(3rem, 8vw, 5rem)) 0 clamp(2.5rem, 6vw, 4rem);
+  margin-top: calc(-1 * var(--km-header-height-active));
+  padding: calc(var(--km-header-height-active) + clamp(3rem, 8vw, 5rem)) 0 clamp(2.5rem, 6vw, 4rem);
   background: var(--km-ceo-bg);
   color: #fff;
   overflow: hidden;
@@ -167,8 +214,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 40% at 20% 30%, rgba(14, 29, 66, 0.12), transparent 55%),
-    radial-gradient(ellipse 45% 35% at 95% 80%, rgba(14, 29, 66, 0.08), transparent 50%);
+    radial-gradient(ellipse 55% 40% at 20% 30%, rgba(35, 58, 78, 0.12), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 95% 80%, rgba(35, 58, 78, 0.08), transparent 50%);
 }
 
 .page-site:not(.page-home) .km-subpage-hero .container {
@@ -216,8 +263,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 40% at 20% 30%, rgba(14, 29, 66, 0.12), transparent 55%),
-    radial-gradient(ellipse 45% 35% at 95% 80%, rgba(14, 29, 66, 0.08), transparent 50%);
+    radial-gradient(ellipse 55% 40% at 20% 30%, rgba(35, 58, 78, 0.12), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 95% 80%, rgba(35, 58, 78, 0.08), transparent 50%);
 }
 
 .page-supply .km-subpage-hero--tail .container {
@@ -244,9 +291,9 @@
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
 }
 
-/* Above-the-fold heroes must not use scroll-reveal opacity:0 (reads as empty black band) */
-.page-site .km-page-hero.reveal,
-.page-site .km-subpage-hero.reveal {
+/* Legacy reveal on heroes — skew animation uses .is-visible (motion-design.css Style 6) */
+.page-site .km-page-hero.reveal:not(.is-visible),
+.page-site .km-subpage-hero.reveal:not(.is-visible) {
   opacity: 1 !important;
   transform: none !important;
   filter: none !important;
@@ -288,4 +335,91 @@ html.km-transition-enabled body {
 html.km-transition-enabled body.km-page-exit {
   opacity: 0;
   filter: blur(5px);
+}
+
+/* ——— Inner pages: alternating section surfaces (4-color palette) ——— */
+.page-about .km-about-intro {
+  background: linear-gradient(180deg, var(--km-quaternary) 0%, rgba(227, 208, 174, 0.45) 100%);
+}
+
+.page-about .km-about-intro__text {
+  color: rgba(var(--km-primary-rgb), 0.88);
+}
+
+.page-about .km-about-intro__pull {
+  color: var(--km-primary);
+  border-top-color: var(--km-accent);
+}
+
+.page-about .km-about-pillars {
+  background: var(--km-secondary);
+}
+
+.page-about .km-about-pillars .md-section-title {
+  color: var(--km-primary);
+}
+
+.page-about .km-about-ceo {
+  background: var(--km-ceo-bg);
+}
+
+.page-contact .km-contact-wrap {
+  background: linear-gradient(180deg, var(--km-secondary) 0%, var(--km-quaternary) 55%, var(--km-secondary) 100%);
+}
+
+.page-service .km-service-showcase {
+  background: linear-gradient(
+    180deg,
+    var(--km-secondary) 0%,
+    rgba(227, 208, 174, 0.35) 45%,
+    var(--km-secondary) 100%
+  );
+}
+
+.page-service .km-service-showcase__head .md-section-title__accent {
+  color: var(--km-accent) !important;
+}
+
+.page-architecture .team_section.layout_padding {
+  background: linear-gradient(180deg, var(--km-quaternary) 0%, var(--km-secondary) 100%);
+  padding-top: clamp(2.5rem, 6vw, 3.5rem);
+  padding-bottom: clamp(3rem, 8vw, 4.5rem);
+}
+
+.page-architecture .team_section.layout_padding .heading_container h2,
+.page-architecture .team_section.layout_padding .heading_container p {
+  color: var(--km-primary) !important;
+}
+
+.page-architecture .team_section.layout_padding .heading_container h2 span {
+  color: var(--km-accent) !important;
+}
+
+.page-architecture .km-arch-filters .btn {
+  color: var(--km-primary);
+  border-color: rgba(var(--km-primary-rgb), 0.25);
+}
+
+.page-supply .km-materials-carousel-section {
+  background: var(--km-secondary);
+}
+
+.page-supply .km-subpage-hero--tail {
+  background: var(--km-quaternary);
+  color: var(--km-primary);
+}
+
+.page-supply .km-subpage-hero--tail__lead {
+  color: rgba(var(--km-primary-rgb), 0.88);
+}
+
+.page-supply .km-subpage-hero--tail .md-section-title {
+  color: var(--km-primary);
+}
+
+.page-privacy main.container {
+  background: var(--km-secondary) !important;
+  color: var(--km-primary);
+  border: 1px solid rgba(var(--km-primary-rgb), 0.1);
+  box-shadow: 0 12px 40px rgba(var(--km-primary-rgb), 0.08);
 }

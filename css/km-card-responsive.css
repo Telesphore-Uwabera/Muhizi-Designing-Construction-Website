@@ -121,7 +121,7 @@
   color: #fff !important;
 }
 
-/* Contact FAQ items in 4-2-1 grid */
+/* Contact FAQ — 2 columns, full width (see km-about-contact.css) */
 .page-contact .km-contact-faq__grid.km-card-grid details summary {
   font-size: clamp(0.98rem, 2.3vw, 1.1rem);
 }

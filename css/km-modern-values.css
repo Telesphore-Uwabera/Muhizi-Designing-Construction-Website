@@ -14,8 +14,8 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at top left, rgba(70, 130, 180, 0.05), transparent 40%),
-              radial-gradient(circle at bottom right, rgba(70, 130, 180, 0.05), transparent 50%);
+  background: radial-gradient(circle at top left, rgba(35, 58, 78, 0.05), transparent 40%),
+              radial-gradient(circle at bottom right, rgba(209, 172, 50, 0.05), transparent 50%);
   pointer-events: none;
 }
 
@@ -26,6 +26,7 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 clamp(1rem, 5vw, 3rem);
+  counter-reset: bento-counter;
 }
 
 @media (min-width: 992px) {
@@ -37,8 +38,8 @@
 
 .bento-card {
   position: relative;
-  background: var(--km-primary, #4682b4); /* Dark Navy cards */
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--km-primary, #233a4e); /* Deep Indigo cards */
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 32px;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
@@ -49,12 +50,38 @@
   -webkit-backdrop-filter: blur(8px);
   box-shadow: none;
   min-height: 420px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card::after {
+  counter-increment: bento-counter;
+  content: "0" counter(bento-counter);
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-size: clamp(6.5rem, 14vw, 10rem);
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.025);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  z-index: 1;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .bento-card:hover {
   transform: translateY(-8px);
-  border-color: var(--km-accent);
-  box-shadow: none;
+  border-color: rgba(209, 172, 50, 0.4);
+  box-shadow: 
+    0 20px 40px rgba(5, 8, 20, 0.4),
+    0 0 0 1px rgba(209, 172, 50, 0.25);
+}
+
+.bento-card:hover::after {
+  color: rgba(209, 172, 50, 0.05);
+  -webkit-text-stroke: 1px rgba(209, 172, 50, 0.12);
+  transform: translateY(5px) scale(1.03);
 }
 
 /* Card Sizes for Bento Layout */
@@ -85,7 +112,7 @@
   position: absolute;
   inset: 0;
   /* Lightened overlay to make background images visible while keeping text readable */
-  background: linear-gradient(to top, rgba(14, 29, 66, 0.45) 0%, rgba(14, 29, 66, 0.1) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(35, 58, 78, 0.45) 0%, rgba(35, 58, 78, 0.1) 60%, transparent 100%);
   z-index: 1;
 }
 
@@ -172,14 +199,4 @@
   margin: 0;
 }
 
-/* Scroll reveal classes */
-.bento-reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.bento-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* Bento scroll reveal: see css/motion-design.css — Style 2 (pop-and-tilt) */

@@ -70,7 +70,7 @@
   height: clamp(220px, 32vw, 300px);
   overflow: hidden;
   border-radius: 20px;
-  border: 1px solid rgba(14, 29, 66, 0.1);
+  border: 1px solid rgba(35, 58, 78, 0.1);
   background: var(--km-ceo-bg);
   box-shadow: none;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;

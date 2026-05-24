@@ -3,7 +3,7 @@
   position: relative;
   padding-top: clamp(5.5rem, 14vw, 9rem);
   padding-bottom: clamp(5.5rem, 14vw, 9.5rem);
-  background: var(--km-ceo-bg, #4682b4);
+  background: var(--km-ceo-bg, #233a4e);
   color: var(--km-secondary);
   overflow: hidden;
 }
@@ -11,8 +11,8 @@
 .km-ceo-section__bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top right, rgba(118, 190, 224, 0.15), transparent 45%),
-              radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 50%);
+  background: radial-gradient(circle at top right, rgba(209, 172, 50, 0.12), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(227, 208, 174, 0.06), transparent 50%);
   z-index: 1;
 }
 
@@ -62,7 +62,7 @@
   font-size: clamp(1.2rem, 2.5vw, 1.5rem);
   line-height: 1.4;
   font-weight: 700;
-  color: var(--km-accent, #76bee0);
+  color: var(--km-accent, #d1ac32);
   margin: 0 0 1.75rem;
   border-left: 4px solid var(--km-accent);
   padding-left: 1.5rem;
@@ -88,23 +88,34 @@
 /* The right image card */
 .km-ceo-portrait-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 32px;
   overflow: hidden;
-  box-shadow: none;
+  box-shadow: 0 20px 50px rgba(5, 8, 20, 0.4);
   margin: 0 0 2rem 0;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   transform: rotate(2deg);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
 }
 
-.km-ceo-portrait-card:hover {
-  transform: rotate(0deg) scale(1.02);
+@media (min-width: 992px) {
+  .km-ceo-portrait-card {
+    margin-left: -50px !important;
+    transform: rotate(3deg) translateY(20px);
+  }
+  .km-ceo-portrait-card:hover {
+    transform: rotate(0deg) translateY(0) scale(1.03) !important;
+    border-color: var(--km-accent);
+    box-shadow: 
+      0 30px 60px rgba(5, 8, 20, 0.5),
+      0 0 0 1px rgba(209, 172, 50, 0.3);
+  }
 }
 
 .km-ceo-portrait-card img {
   width: 100%;
-  height: 400px;
+  height: 440px;
   object-fit: cover;
   display: block;
 }
@@ -177,24 +188,10 @@
   color: var(--km-secondary);
 }
 
-/* Reveal animations */
+/* Reveal: motion-design.css + motion.js (is-inview / is-visible) */
 .km-ceo-reveal {
-  opacity: 1; /* Fallback to visible */
-  transform: none;
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (min-width: 1025px) {
-  /* Only animate on larger screens where JS reveal is expected */
-  .km-ceo-reveal {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-}
-
-.km-ceo-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (max-width: 991.98px) {

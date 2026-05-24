@@ -50,7 +50,7 @@
   text-transform: uppercase;
   color: var(--color-blue-600) !important;
   text-decoration: none !important;
-  border-bottom: 2px solid rgba(14, 29, 66, 0.35);
+  border-bottom: 2px solid rgba(35, 58, 78, 0.35);
   padding-bottom: 0.15rem;
   transition: color 0.2s, border-color 0.2s;
 }
@@ -111,7 +111,7 @@
   inset: 0;
   /* Blue accent on top, 75% black over the photo for readability */
   background:
-    radial-gradient(ellipse 70% 55% at 70% 40%, rgba(14, 29, 66, 0.18), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 70% 40%, rgba(35, 58, 78, 0.18), transparent 60%),
     rgba(0, 0, 0, 0.75);
   pointer-events: none;
   z-index: 1;

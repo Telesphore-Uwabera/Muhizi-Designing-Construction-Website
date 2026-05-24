@@ -21,17 +21,7 @@
 }
 
 /* architecture.html uses .team_section for this block — same treatment as .km-arch-gallery-section */
-.page-architecture .team_section.layout_padding {
-  background: var(--km-ceo-bg);
-}
-
-.page-architecture .team_section.layout_padding .heading_container h2 {
-  color: #fff !important;
-}
-
-.page-architecture .team_section.layout_padding .heading_container p {
-  color: rgba(255, 255, 255, 0.78) !important;
-}
+/* Gallery band colors: km-site-header.css (beige → white) */
 
 /* Match home marquee card look on architecture */
 .page-architecture .km-gallery-grid-cell {
@@ -67,7 +57,7 @@
   height: clamp(220px, 32vw, 300px);
   overflow: hidden;
   border-radius: 12px;
-  border: 2px solid rgba(14, 29, 66, 0.45);
+  border: 2px solid rgba(35, 58, 78, 0.45);
   background: var(--km-ceo-bg);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
@@ -124,7 +114,7 @@
 
 .page-architecture .km-arch-filters__btn {
   appearance: none;
-  border: 1px solid rgba(14, 29, 66, 0.65);
+  border: 1px solid rgba(35, 58, 78, 0.65);
   background: rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.88);
   border-radius: 999px;
