@@ -26,9 +26,24 @@
     if (img) loadDeferred(img);
   }
 
+  function restartHeroCaptionMotion(slideEl) {
+    if (!slideEl || !slideEl.classList.contains("carousel-item")) return;
+    var nodes = slideEl.querySelectorAll(
+      ".km-hero-home-line1, .km-anim-hero-reveal__line"
+    );
+    nodes.forEach(function (el) {
+      el.style.animation = "none";
+      void el.offsetHeight;
+      el.style.animation = "";
+    });
+  }
+
   if (typeof jQuery !== "undefined") {
     jQuery(carousel).on("slide.bs.carousel", function (e) {
       onSlideTo(e.relatedTarget);
+    });
+    jQuery(carousel).on("slid.bs.carousel", function (e) {
+      restartHeroCaptionMotion(e.target.querySelector(".carousel-item.active"));
     });
   } else {
     carousel.addEventListener("slide.bs.carousel", function (e) {
@@ -44,4 +59,6 @@
     var img = imgInSlide(second);
     if (img) loadDeferred(img);
   });
+
+  restartHeroCaptionMotion(carousel.querySelector(".carousel-item.active"));
 })();

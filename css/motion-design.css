@@ -784,6 +784,7 @@ html.km-motion-on .reveal-tilt:not(.is-visible) {
 
 .page-home .carousel-item.active .km-hero-home-line2.km-anim-hero-reveal .km-anim-hero-reveal__line {
   animation-delay: 0.22s;
+  /* Full animation list in home-hero.css (do not override with float-only) */
 }
 
 .page-home .carousel-item.active .km-anim-hero-reveal--sub .km-anim-hero-reveal__line {
@@ -1129,10 +1130,7 @@ html.km-motion-on .page-supply .km-materials-carousel-section.km-materials-slide
   }
 }
 
-/* Home hero — active slide (entrance + loop combined in home-hero.css where needed) */
-.page-home .carousel-item.active .km-hero-home-line2 .km-anim-hero-reveal__line {
-  animation: kmTitleSoftFloat 6s ease-in-out 3.5s infinite;
-}
+/* Home hero line2 motion: combined in home-hero.css (reveal + float) */
 
 .page-home .carousel-item.active .km-hero-home-amp {
   animation: kmHeroAmpStayGold 3s cubic-bezier(0.22, 1, 0.36, 1) forwards,
