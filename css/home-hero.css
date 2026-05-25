@@ -320,25 +320,25 @@
   letter-spacing: 0.02em;
   text-transform: none;
   line-height: 1.06;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  color: var(--km-accent, #d1ac32) !important;
+  -webkit-text-fill-color: var(--km-accent, #d1ac32);
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.35);
   paint-order: stroke fill;
   text-shadow:
-    0 2px 28px rgba(0, 0, 0, 0.55),
-    0 0 40px rgba(35, 58, 78, 0.35);
+    0 2px 24px rgba(0, 0, 0, 0.65),
+    0 0 48px rgba(209, 172, 50, 0.45);
   text-wrap: balance;
   max-width: 22ch;
 }
 
 .page-home .km-hero-home-line2 .km-anim-hero-reveal__line {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff;
+  color: var(--km-accent, #d1ac32) !important;
+  -webkit-text-fill-color: var(--km-accent, #d1ac32);
 }
 
 .page-home .km-hero-home-amp {
-  color: #e8c45c;
-  -webkit-text-fill-color: #e8c45c;
+  color: #f5e078;
+  -webkit-text-fill-color: #f5e078;
   font-weight: 800;
   margin: 0 0.08em;
 }
@@ -355,8 +355,8 @@
 @keyframes kmHeroAmpStayGold {
   0%,
   100% {
-    color: #e8c45c;
-    -webkit-text-fill-color: #e8c45c;
+    color: #f5e078;
+    -webkit-text-fill-color: #f5e078;
   }
 }
 
@@ -525,15 +525,15 @@
   }
 
   .page-home .carousel-item.active .km-hero-home-line2,
-  .page-home .carousel-item.active .km-hero-home-line2 .km-hero-home-amp {
+  .page-home .carousel-item.active .km-hero-home-line2 .km-anim-hero-reveal__line {
     animation: none;
-    color: #fff;
-    -webkit-text-fill-color: #fff;
+    color: var(--km-accent, #d1ac32) !important;
+    -webkit-text-fill-color: var(--km-accent, #d1ac32);
   }
 
   .page-home .carousel-item.active .km-hero-home-line2 .km-hero-home-amp {
-    color: #e8c45c;
-    -webkit-text-fill-color: #e8c45c;
+    color: #f5e078;
+    -webkit-text-fill-color: #f5e078;
   }
 }
 
@@ -619,7 +619,7 @@
   }
 
   .page-home .km-hero-home-line2 {
-    -webkit-text-stroke: 1px rgba(35, 58, 78, 0.45);
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.4);
   }
 
   .page-home .km-hero-home-headline {
