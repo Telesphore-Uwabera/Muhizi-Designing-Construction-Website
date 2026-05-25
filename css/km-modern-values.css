@@ -26,7 +26,6 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 clamp(1rem, 5vw, 3rem);
-  counter-reset: bento-counter;
 }
 
 @media (min-width: 992px) {
@@ -53,35 +52,12 @@
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bento-card::after {
-  counter-increment: bento-counter;
-  content: "0" counter(bento-counter);
-  position: absolute;
-  top: -10px;
-  right: 20px;
-  font-family: var(--md-font-display), "Syne", sans-serif;
-  font-size: clamp(6.5rem, 14vw, 10rem);
-  font-weight: 900;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.025);
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-  z-index: 1;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 .bento-card:hover {
   transform: translateY(-8px);
   border-color: rgba(209, 172, 50, 0.4);
   box-shadow: 
     0 20px 40px rgba(5, 8, 20, 0.4),
     0 0 0 1px rgba(209, 172, 50, 0.25);
-}
-
-.bento-card:hover::after {
-  color: rgba(209, 172, 50, 0.05);
-  -webkit-text-stroke: 1px rgba(209, 172, 50, 0.12);
-  transform: translateY(5px) scale(1.03);
 }
 
 /* Card Sizes for Bento Layout */
