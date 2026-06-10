@@ -8,6 +8,10 @@
   overflow: hidden;
 }
 
+.km-ceo-section .row {
+  min-height: 600px;
+}
+
 .km-ceo-section__bg {
   position: absolute;
   inset: 0;
@@ -64,8 +68,48 @@
   font-weight: 700;
   color: var(--km-accent, #d1ac32);
   margin: 0 0 1.75rem;
-  border-left: 4px solid var(--km-accent);
-  padding-left: 1.5rem;
+  border-left: none;
+  padding-left: 0;
+  position: relative;
+  padding: 0 3rem;
+  font-style: italic;
+  background: rgba(209, 172, 50, 0.08);
+  border-radius: 12px;
+  padding: 1.5rem 3rem;
+  border: 1px solid rgba(209, 172, 50, 0.2);
+}
+
+.km-ceo-section__quote .fa-quote-left,
+.km-ceo-section__quote .fa-quote-right {
+  font-size: 2.5rem;
+  color: var(--km-accent);
+  position: absolute;
+  opacity: 0.8;
+}
+
+.km-ceo-section__quote .fa-quote-left {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.km-ceo-section__quote .fa-quote-right {
+  right: 0.5rem;
+  bottom: 0.5rem;
+}
+
+/* Visual connector between quote and CEO image */
+@media (min-width: 992px) {
+  .km-ceo-card::after {
+    content: '';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2rem;
+    height: 2px;
+    background: linear-gradient(to right, var(--km-accent), transparent);
+    opacity: 0.5;
+  }
 }
 
 .km-ceo-section__body {
@@ -88,36 +132,37 @@
 /* The right image card */
 .km-ceo-portrait-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 32px;
+  background: transparent;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(5, 8, 20, 0.4);
-  margin: 0 0 2rem 0;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transform: rotate(2deg);
+  box-shadow: none;
+  margin: 0;
+  border: none;
+  transform: none;
   transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 @media (min-width: 992px) {
   .km-ceo-portrait-card {
-    margin-left: -50px !important;
-    transform: rotate(3deg) translateY(20px);
+    margin-left: 0 !important;
+    transform: none;
   }
   .km-ceo-portrait-card:hover {
-    transform: rotate(0deg) translateY(0) scale(1.03) !important;
-    border-color: var(--km-accent);
-    box-shadow: 
-      0 30px 60px rgba(5, 8, 20, 0.5),
-      0 0 0 1px rgba(209, 172, 50, 0.3);
+    transform: scale(1.05) !important;
   }
 }
 
 .km-ceo-portrait-card img {
   width: 100%;
-  height: 440px;
+  height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 16px;
+  flex: 1;
 }
 
 .km-ceo-portrait__meta {
@@ -125,15 +170,17 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
-  padding: 3rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  padding: 2.5rem 1.5rem 1.5rem;
   display: flex;
   flex-direction: column;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
 }
 
 .km-ceo-signature__name {
   font-family: var(--md-font-display), "Syne", sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: #fff;
   letter-spacing: 0.05em;
@@ -141,12 +188,20 @@
 
 .km-ceo-signature__role {
   font-family: var(--md-font-body), "Outfit", sans-serif;
-  font-size: 0.9rem;
-  color: #ffffff;
+  font-size: 0.8rem;
+  color: var(--km-accent);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-top: 0.2rem;
+}
+
+/* Right column container */
+.km-ceo-right-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1rem;
 }
 
 /* Pillars grid */
@@ -154,6 +209,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
+  flex: 1;
 }
 
 .km-ceo-pillar-card {
@@ -197,9 +253,13 @@
 @media (max-width: 991.98px) {
   .km-ceo-portrait-card {
     transform: none;
-    height: 300px;
+    height: 250px;
+    flex: none;
   }
   .km-ceo-portrait-card img {
     height: 100%;
+  }
+  .km-ceo-pillars-grid {
+    flex: none;
   }
 }
