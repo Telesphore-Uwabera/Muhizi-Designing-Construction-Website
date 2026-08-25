@@ -8,7 +8,7 @@
   if (!w || (typeof w.MUHIZI_API_BASE === "string" && w.MUHIZI_API_BASE.length > 0)) return;
   var h = w.location && w.location.hostname;
   if (!h) return;
-  var api = "https://muhizi-designing-construction-website.onrender.com";
+  var api = "https://teletech-api.onrender.com";
   var rw =
     h === "www.muhizidesigningconstruction.rw" || h === "muhizidesigningconstruction.rw";
   var netlify = h === "muhizi.netlify.app" || /\.netlify\.app$/i.test(h);

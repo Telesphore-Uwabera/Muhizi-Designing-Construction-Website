@@ -9,5 +9,5 @@
   if (!h || h === "localhost" || h === "127.0.0.1") return;
   if (/\.onrender\.com$/i.test(h)) return;
   if (String(w.MUHIZI_API_BASE || "").trim().length > 0) return;
-  w.MUHIZI_API_BASE = "https://muhizi-designing-construction-website.onrender.com";
+  w.MUHIZI_API_BASE = "https://teletech-api.onrender.com";
 })(typeof window !== "undefined" ? window : undefined);
