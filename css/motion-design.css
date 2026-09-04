@@ -1234,3 +1234,35 @@ html.km-motion-on .page-supply .km-materials-carousel-section.km-materials-slide
     filter: none !important;
   }
 }
+
+/* ——— Screenshot / print: always show all content fully visible ——— */
+/* Netlify, social-card crawlers, and print all see the page fully rendered */
+@media print {
+  html.km-motion-on .reveal,
+  html.km-motion-on .reveal-left,
+  html.km-motion-on .reveal-right,
+  html.km-motion-on .reveal-scale,
+  html.km-motion-on .reveal-stagger,
+  html.km-motion-on .reveal-stagger > *,
+  html.km-motion-on .reveal-rise-slow,
+  html.km-motion-on .reveal-tilt,
+  html.km-motion-on .bento-reveal,
+  html.km-motion-on .km-about-left,
+  html.km-motion-on .km-about-right,
+  html.km-motion-on .km-service-card.km-service-flip,
+  html.km-motion-on .km-contact-wrap.km-contact-spring,
+  html.km-motion-on .km-materials-carousel-section.km-materials-slide-in,
+  html.km-motion-on .km-gallery-grid-cell.km-gallery-zoom-blur,
+  html.km-motion-on .km-ceo-section .km-ceo-reveal--intro,
+  html.km-motion-on .km-ceo-section .km-ceo-reveal--portrait,
+  html.km-motion-on .km-ceo-section .km-ceo-reveal--pillars,
+  html.km-motion-on .km-site-footer.km-footer-reveal .km-site-footer__cta,
+  html.km-motion-on .km-site-footer.km-footer-reveal .km-site-footer__main,
+  html.km-motion-on .km-site-footer.km-footer-reveal .km-site-footer__bar {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+}

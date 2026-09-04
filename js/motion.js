@@ -315,8 +315,20 @@
     fallbackTimer = setTimeout(revealFallback, 120);
   }
 
+  /** Detect headless / screenshot bots that don't animate — skip km-motion-on for them */
+  function isHeadless() {
+    try {
+      // Netlify screenshot bot and most crawlers set navigator.webdriver,
+      // have no real GPU, or send a headless UA string.
+      if (navigator.webdriver) return true;
+      var ua = (navigator.userAgent || "").toLowerCase();
+      if (/headless|prerender|googlebot|bingbot|slurp|duckduck|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|applebot/.test(ua)) return true;
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+
   function boot() {
-    if (!reduceMotion) {
+    if (!reduceMotion && !isHeadless()) {
       document.documentElement.classList.add("km-motion-on");
     }
 
