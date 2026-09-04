@@ -1,167 +1,110 @@
 /**
- * km-modern-values.css  —  Plain-text card grid
- * Replaces the image-heavy bento layout.
- * Palette tokens from km-redesign.css :root.
+ * km-modern-values.css  —  4-card, 2 × 2 plain-text grid
  */
 
-/* ── Section wrapper ─────────────────────────────────────── */
+/* ── Section ─────────────────────────────────────────────── */
 .km-values-section {
   padding: var(--km-section-pad, clamp(5rem,10vw,8rem)) 0;
   background: var(--r-ivory, #f8f4ee);
-  position: relative;
-  overflow: hidden;
 }
 
-/* Subtle radial wash — bottom-right */
-.km-values-section::after {
-  content: "";
-  position: absolute;
-  bottom: -80px; right: -80px;
-  width: 480px; height: 480px;
-  background: radial-gradient(circle, rgba(192,90,47,0.07) 0%, transparent 65%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ── Section header ──────────────────────────────────────── */
+/* ── Header ──────────────────────────────────────────────── */
 .km-values-section__head {
   max-width: 1360px;
   margin: 0 auto;
   padding: 0 clamp(1rem,4vw,2.5rem) clamp(2.5rem,5vw,3.5rem);
-  position: relative;
-  z-index: 1;
 }
 
-/* ── Grid container ──────────────────────────────────────── */
+/* ── 2 × 2 grid ──────────────────────────────────────────── */
 .km-values-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr;           /* 1 col on mobile  */
   gap: clamp(0.85rem,1.8vw,1.2rem);
   max-width: 1360px;
   margin: 0 auto;
   padding: 0 clamp(1rem,4vw,2.5rem);
-  position: relative;
-  z-index: 1;
 }
 
 @media (min-width: 640px) {
-  .km-values-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 992px) {
-  .km-values-grid {
-    grid-template-columns: repeat(12, 1fr);
-    grid-auto-rows: auto;
-  }
-  /* Hero card spans 7 cols, 2 rows */
-  .km-val-card--hero  { grid-column: span 7; grid-row: span 2; }
-  /* Vision + Mission stack in remaining 5 cols */
-  .km-val-card--accent { grid-column: span 5; }
-  .km-val-card--dark   { grid-column: span 5; }
-  /* Objectives fills the row gap on the left of the wide card */
-  .km-val-card--sand   { grid-column: span 7; }
-  /* Wide approach card */
-  .km-val-card--wide   { grid-column: span 12; }
-}
-
-@media (min-width: 640px) and (max-width: 991px) {
-  .km-val-card--hero  { grid-column: span 2; }
-  .km-val-card--wide  { grid-column: span 2; }
+  .km-values-grid { grid-template-columns: repeat(2, 1fr); }  /* 2 × 2 */
 }
 
 /* ── Base card ───────────────────────────────────────────── */
 .km-val-card {
-  position: relative;
   border-radius: 20px;
-  padding: clamp(1.75rem,3.5vw,2.5rem);
+  padding: clamp(2rem,4vw,2.75rem);
   display: flex;
   flex-direction: column;
-  transition:
-    transform 0.38s cubic-bezier(0.22,1,0.36,1),
-    box-shadow 0.38s ease;
-  will-change: transform;
+  min-height: clamp(240px,30vw,320px);
+  position: relative;
   overflow: hidden;
+  transition: transform 0.38s cubic-bezier(0.22,1,0.36,1),
+              box-shadow 0.38s ease;
+  will-change: transform;
 }
 
 .km-val-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(28,28,30,0.10);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 52px rgba(28,28,30,0.12);
 }
 
-/* Bottom accent line on hover */
+/* Terracotta bottom sweep on hover */
 .km-val-card::after {
   content: "";
   position: absolute;
   bottom: 0; left: 0;
   width: 0; height: 3px;
-  background: var(--r-terra, #c05a2f);
   transition: width 0.45s cubic-bezier(0.22,1,0.36,1);
-  border-radius: 0 2px 0 0;
 }
 .km-val-card:hover::after { width: 100%; }
 
-/* ── Card colour variants ────────────────────────────────── */
+/* ── Colour variants ─────────────────────────────────────── */
 
-/* Hero — charcoal dark */
+/* Charcoal dark — top-left */
 .km-val-card--hero {
   background: var(--r-charcoal, #1c1c1e);
   border: 1px solid rgba(255,255,255,0.06);
 }
 .km-val-card--hero::after { background: var(--r-terra-light, #e07a52); }
 
-/* Accent — terracotta */
+/* Terracotta — top-right */
 .km-val-card--accent {
   background: var(--r-terra, #c05a2f);
   border: 1px solid rgba(255,255,255,0.10);
 }
-.km-val-card--accent::after { background: #fff; }
+.km-val-card--accent::after { background: rgba(255,255,255,0.6); }
 
-/* Dark — slightly lighter charcoal */
-.km-val-card--dark {
-  background: #2b2b2d;
-  border: 1px solid rgba(255,255,255,0.06);
-}
-.km-val-card--dark::after { background: var(--r-terra-light, #e07a52); }
-
-/* Sand — warm neutral */
+/* Warm sand — bottom-left */
 .km-val-card--sand {
   background: var(--r-sand, #e8dcc8);
   border: 1px solid rgba(28,28,30,0.08);
 }
-.km-val-card--sand .km-val-card__tag  { color: var(--r-terra, #c05a2f); border-color: rgba(192,90,47,0.35); background: rgba(192,90,47,0.08); }
-.km-val-card--sand .km-val-card__title { color: var(--r-charcoal, #1c1c1e); }
-.km-val-card--sand .km-val-card__body  { color: rgba(28,28,30,0.65); }
-.km-val-card--sand::after { background: var(--r-terra, #c05a2f); }
+.km-val-card--sand .km-val-card__tag   { color: var(--r-terra,#c05a2f); background: rgba(192,90,47,0.08); border-color: rgba(192,90,47,0.28); }
+.km-val-card--sand .km-val-card__title { color: var(--r-charcoal,#1c1c1e); }
+.km-val-card--sand .km-val-card__body  { color: rgba(28,28,30,0.62); }
+.km-val-card--sand::after { background: var(--r-terra,#c05a2f); }
 
-/* Wide — white with left border */
-.km-val-card--wide {
-  background: var(--r-white, #fff);
-  border: 1px solid rgba(28,28,30,0.08);
-  flex-direction: row;
-  align-items: stretch;
-  gap: 0;
-  padding: 0;
+/* Dark charcoal — bottom-right */
+.km-val-card--dark {
+  background: #2b2b2d;
+  border: 1px solid rgba(255,255,255,0.06);
 }
-@media (max-width: 767px) { .km-val-card--wide { flex-direction: column; } }
-.km-val-card--wide::after { background: var(--r-terra, #c05a2f); }
+.km-val-card--dark::after { background: var(--r-terra-light,#e07a52); }
 
-/* ── Tag / label ─────────────────────────────────────────── */
+/* ── Tag ─────────────────────────────────────────────────── */
 .km-val-card__tag {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: var(--md-font-body), sans-serif;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.52);
   background: rgba(255,255,255,0.08);
   border: 1px solid rgba(255,255,255,0.14);
   border-radius: 100px;
-  padding: 0.24rem 0.75rem;
+  padding: 0.24rem 0.78rem;
   margin-bottom: 1.1rem;
   width: fit-content;
 }
@@ -170,7 +113,7 @@
 .km-val-card__title {
   font-family: var(--md-font-display), serif;
   font-weight: 800;
-  font-size: clamp(1.25rem,2.5vw,1.75rem);
+  font-size: clamp(1.3rem,2.6vw,1.85rem);
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: #fff;
@@ -179,21 +122,19 @@
 
 /* ── Body ────────────────────────────────────────────────── */
 .km-val-card__body {
-  font-family: var(--md-font-body), sans-serif;
   font-size: clamp(0.88rem,1.4vw,0.95rem);
-  line-height: 1.75;
-  color: rgba(255,255,255,0.60);
+  line-height: 1.76;
+  color: rgba(255,255,255,0.58);
   margin: 0;
   flex: 1;
 }
 
-/* ── CTA link (hero card only) ───────────────────────────── */
+/* ── CTA link ────────────────────────────────────────────── */
 .km-val-card__link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--md-font-body), sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -205,93 +146,8 @@
   width: fit-content;
   transition: gap 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s ease;
 }
-.km-val-card__link:hover {
-  gap: 0.7rem;
-  border-bottom-color: var(--r-terra-light, #e07a52);
+.km-val-card--dark .km-val-card__link {
+  color: rgba(255,255,255,0.55) !important;
+  border-bottom-color: rgba(255,255,255,0.18);
 }
-
-/* ── Wide card internals ─────────────────────────────────── */
-.km-val-card__wide-copy {
-  flex: 1;
-  padding: clamp(1.75rem,3.5vw,2.5rem);
-  border-right: 1px solid rgba(28,28,30,0.08);
-  display: flex;
-  flex-direction: column;
-}
-@media (max-width: 767px) {
-  .km-val-card__wide-copy {
-    border-right: none;
-    border-bottom: 1px solid rgba(28,28,30,0.08);
-  }
-}
-
-.km-val-card--wide .km-val-card__tag   { color: var(--r-terra, #c05a2f); background: rgba(192,90,47,0.07); border-color: rgba(192,90,47,0.25); }
-.km-val-card--wide .km-val-card__title  { color: var(--r-charcoal, #1c1c1e); }
-.km-val-card--wide .km-val-card__body   { color: rgba(28,28,30,0.58); }
-
-/* Pillars strip */
-.km-val-card__pillars {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  flex: 0 0 auto;
-}
-@media (min-width: 680px) { .km-val-card__pillars { grid-template-columns: repeat(4, 1fr); } }
-
-.km-val-pillar {
-  padding: clamp(1.25rem,2.5vw,1.9rem) clamp(1rem,2vw,1.5rem);
-  border-left: 1px solid rgba(28,28,30,0.07);
-  border-bottom: 1px solid rgba(28,28,30,0.07);
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  transition: background 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-.km-val-pillar:nth-child(odd):nth-last-child(2) ~ .km-val-pillar,
-.km-val-pillar { border-bottom: none; }
-
-/* Left accent bar on hover */
-.km-val-pillar::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0;
-  width: 0; height: 100%;
-  background: rgba(192,90,47,0.06);
-  transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
-  z-index: 0;
-}
-.km-val-pillar:hover::before { width: 100%; }
-.km-val-pillar:hover { background: rgba(192,90,47,0.04); }
-
-.km-val-pillar__name {
-  font-family: var(--md-font-display), serif;
-  font-size: clamp(0.95rem,1.6vw,1.08rem);
-  font-weight: 700;
-  color: var(--r-charcoal, #1c1c1e);
-  letter-spacing: -0.01em;
-  position: relative;
-  z-index: 1;
-}
-
-.km-val-pillar__detail {
-  font-family: var(--md-font-body), sans-serif;
-  font-size: 0.75rem;
-  color: rgba(28,28,30,0.45);
-  letter-spacing: 0.04em;
-  position: relative;
-  z-index: 1;
-}
-
-/* ── Responsive min-heights ──────────────────────────────── */
-@media (min-width: 992px) {
-  .km-val-card--hero   { min-height: 420px; }
-  .km-val-card--accent,
-  .km-val-card--dark   { min-height: 200px; }
-  .km-val-card--sand   { min-height: 180px; }
-}
-
-@media (max-width: 639px) {
-  .km-val-card--wide { flex-direction: column; }
-  .km-val-card__pillars { grid-template-columns: repeat(2,1fr); }
-}
+.km-val-card__link:hover { gap: 0.7rem; border-bottom-color: currentColor; }
