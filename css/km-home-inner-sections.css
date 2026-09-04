@@ -1,8 +1,14 @@
 /**
- * Homepage-only: About preview + Contact band (aligned with inner-page card language).
+ * km-home-inner-sections.css
+ * Homepage-only sections below the fold:
+ *   — About preview (kept for potential re-use)
+ *   — Contact split section (dark, glass card)
  */
 
-/* ——— About preview (full story on /about) ——— */
+/* ══════════════════════════════════════════════════════════
+   ABOUT PREVIEW  (light section — currently not in index.html
+   but kept for easy re-enable)
+══════════════════════════════════════════════════════════ */
 .page-home .km-home-about-preview {
   padding: clamp(3.5rem, 9vw, 5.5rem) 0;
   background: #fafbfc;
@@ -11,31 +17,25 @@
 .page-home .km-home-about-preview__figure {
   position: relative;
   margin: 0;
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: none;
 }
 
 .page-home .km-home-about-preview__figure img {
   display: block;
   width: 100%;
-  height: min(58vh, 480px);
+  height: min(56vh, 460px);
   object-fit: cover;
 }
 
 .page-home .km-home-about-preview__copy .md-kicker {
-  color: var(--color-blue-600);
-}
-
-.page-home .km-home-about-preview__copy .md-section-title {
-  margin-bottom: 1.25rem;
+  color: var(--km-gold, #d1ac32);
 }
 
 .page-home .km-home-about-preview__text {
-  font-family: var(--md-font-body), "Outfit", sans-serif;
-  font-size: clamp(0.95rem, 1.5vw, 1.03rem);
+  font-size: clamp(0.92rem, 1.5vw, 1rem);
   line-height: 1.78;
-  color: #333;
+  color: rgba(35, 58, 78, 0.72);
   margin-bottom: 1.5rem;
 }
 
@@ -43,78 +43,65 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--md-font-body), "Outfit", sans-serif;
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-blue-600) !important;
+  color: var(--km-navy, #233a4e) !important;
   text-decoration: none !important;
-  border-bottom: 2px solid rgba(35, 58, 78, 0.35);
+  border-bottom: 2px solid var(--km-gold, #d1ac32);
   padding-bottom: 0.15rem;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.2s ease;
 }
 
 .page-home .km-home-about-preview__link:hover {
-  color: var(--color-blue-800) !important;
-  border-bottom-color: var(--color-blue-800);
+  color: var(--km-gold, #d1ac32) !important;
 }
 
-/* ——— Contact: dark immersive + glass card ——— */
+
+/* ══════════════════════════════════════════════════════════
+   CONTACT SECTION  — dark, immersive
+══════════════════════════════════════════════════════════ */
+
+/* Background layer (hidden — km-redesign.css uses ::before grid pattern) */
+.page-home .km-home-contact__bg {
+  display: none;
+}
+
+/* Section wrapper */
 .page-home .km-home-contact {
   position: relative;
-  padding: clamp(4rem, 11vw, 6.5rem) 0;
+  padding: var(--km-section-pad, clamp(5rem, 11vw, 8.5rem)) 0;
+  background: var(--km-navy, #233a4e);
   color: #fff;
   overflow: hidden;
-  /* Solid base so no white flash if children use scroll-reveal opacity */
-  background: var(--km-ceo-bg);
+  z-index: 15;
 }
 
-@keyframes km-home-contact-bg-drift {
-  0% {
-    transform: scale(1.12) translate(0, 0);
-  }
-  50% {
-    transform: scale(1.2) translate(2.2%, -1.8%);
-  }
-  100% {
-    transform: scale(1.14) translate(-1.5%, 1.2%);
-  }
-}
-
-.page-home .km-home-contact__bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    120deg,
-    rgba(2, 6, 18, 0.92) 0%,
-    rgba(10, 22, 48, 0.88) 45%,
-    rgba(40, 10, 30, 0.85) 100%
-  );
-}
-
-.page-home .km-home-contact__bg::before {
+/* Subtle grid texture overlay */
+.page-home .km-home-contact::before {
   content: "";
   position: absolute;
-  inset: -12%;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
   pointer-events: none;
-  background: url("../assets/images/hero/699c32f051784.webp") center center / cover no-repeat;
-  animation: km-home-contact-bg-drift 42s ease-in-out infinite alternate;
-  will-change: transform;
   z-index: 0;
 }
 
-.page-home .km-home-contact__bg::after {
+/* Gold radial bloom — bottom left */
+.page-home .km-home-contact::after {
   content: "";
   position: absolute;
-  inset: 0;
-  /* Blue accent on top, 75% black over the photo for readability */
-  background:
-    radial-gradient(ellipse 70% 55% at 70% 40%, rgba(35, 58, 78, 0.18), transparent 60%),
-    rgba(0, 0, 0, 0.75);
+  bottom: -15%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(209,172,50,0.07) 0%, transparent 60%);
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 .page-home .km-home-contact .container {
@@ -122,125 +109,175 @@
   z-index: 2;
 }
 
+/* ── Two-column grid ─────────────────────────────────────── */
 .page-home .km-home-contact__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2rem, 5vw, 3rem);
+  gap: clamp(2.5rem, 6vw, 5rem);
   align-items: start;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 900px) {
   .page-home .km-home-contact__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+    grid-template-columns: 1fr 1fr;
     align-items: center;
   }
 }
 
-.page-home .km-home-contact__intro .md-kicker {
-  color: var(--color-blue-400);
+/* ── Kicker inside contact ───────────────────────────────── */
+.page-home .km-home-contact .md-kicker {
+  color: rgba(227, 208, 174, 0.9);
 }
 
+.page-home .km-home-contact .md-kicker::before {
+  background: rgba(227, 208, 174, 0.9);
+}
+
+/* ── Headline ────────────────────────────────────────────── */
 .page-home .km-home-contact__headline {
-  font-family: var(--md-font-display), "Syne", sans-serif;
+  font-family: var(--md-font-display), serif;
   font-weight: 800;
-  font-size: clamp(1.65rem, 4vw, 2.75rem);
-  line-height: 1.12;
-  margin: 0 0 1rem;
-  max-width: 20ch;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #fff;
+  margin: 0 0 1.25rem;
+  max-width: 22ch;
 }
 
+.page-home .km-home-contact__headline em {
+  font-style: normal;
+  color: var(--km-gold, #d1ac32);
+}
+
+/* ── Lede text ───────────────────────────────────────────── */
 .page-home .km-home-contact__lede {
-  font-family: var(--md-font-body), "Outfit", sans-serif;
-  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.78);
-  max-width: 36rem;
-  margin: 0;
+  font-size: clamp(0.9rem, 1.6vw, 0.98rem);
+  line-height: 1.76;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1rem;
+  max-width: 38rem;
 }
 
+.page-home .km-home-contact__lede a {
+  color: var(--km-gold, #d1ac32) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(209,172,50,0.32);
+  transition: border-color 0.25s ease;
+}
+
+.page-home .km-home-contact__lede a:hover {
+  border-bottom-color: var(--km-gold, #d1ac32);
+}
+
+/* ── Glass form card ─────────────────────────────────────── */
 .page-home .km-home-contact__card {
-  border-radius: 24px;
-  padding: clamp(1.5rem, 4vw, 2.25rem);
-  background: rgba(8, 10, 18, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: none;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.4s ease;
+}
+
+.page-home .km-home-contact__card:hover {
+  border-color: rgba(209, 172, 50, 0.18);
 }
 
 .page-home .km-home-contact__card-title {
-  font-family: var(--md-font-display), "Syne", sans-serif;
-  font-weight: 800;
-  font-size: 1.15rem;
-  margin: 0 0 1.25rem;
+  font-family: var(--md-font-display), serif;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
   color: #fff;
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.01em;
 }
 
+/* ── Form controls ───────────────────────────────────────── */
 .page-home .km-home-contact__form .form-control {
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 0.8rem 1.15rem;
-  font-family: var(--md-font-body), "Outfit", sans-serif;
-  font-size: 0.92rem;
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  margin-bottom: 0.75rem;
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  background: rgba(255, 255, 255, 0.058);
+  border: 1px solid rgba(255, 255, 255, 0.115);
+  border-radius: 12px;
+  color: #fff !important;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.9rem;
+  font-family: var(--md-font-body), sans-serif;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  margin-bottom: 0.9rem;
+  outline: none;
+  width: 100%;
 }
 
 .page-home .km-home-contact__form .form-control::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.page-home .km-home-contact__form .form-control:focus {
+  border-color: var(--km-gold, #d1ac32);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 3px rgba(209, 172, 50, 0.14);
+  outline: none;
 }
 
 .page-home .km-home-contact__form textarea.form-control {
-  border-radius: 18px;
+  border-radius: 14px;
   min-height: 120px;
   resize: vertical;
 }
 
-.page-home .km-home-contact__form .form-control:focus {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(77, 163, 255, 0.5);
-  box-shadow: 0 0 0 4px rgba(77, 163, 255, 0.15);
-  outline: none;
-}
-
+/* ── Submit button ───────────────────────────────────────── */
 .page-home .km-home-contact__submit {
-  margin-top: 0.5rem;
-  font-family: var(--md-font-body), "Outfit", sans-serif;
+  width: 100%;
+  padding: 0.9rem 2rem;
+  background: var(--km-gold, #d1ac32);
+  color: var(--km-navy, #233a4e) !important;
+  font-family: var(--md-font-body), sans-serif;
   font-weight: 700;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  background: transparent;
-  color: #fff !important;
-  float: right;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
   transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+    background 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+  box-shadow: 0 4px 20px rgba(209, 172, 50, 0.38);
+  margin-top: 0.5rem;
 }
 
 .page-home .km-home-contact__submit:hover:not(:disabled) {
-  background: #fff;
-  color: #000 !important;
+  background: #f0cc4a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(209, 172, 50, 0.52);
+}
+
+.page-home .km-home-contact__submit:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .page-home .km-home-contact__submit:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: wait;
 }
 
+/* ── Success message ─────────────────────────────────────── */
+.page-home #success {
+  font-size: 0.88rem;
+  color: #d1ac32;
+  margin-bottom: 0.75rem;
+  min-height: 0;
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .page-home .km-home-contact__submit:hover:not(:disabled) {
     transform: none;
-  }
-
-  .page-home .km-home-contact__bg::before {
-    animation: none !important;
-    transform: scale(1.08) translate(0, 0);
   }
 }
