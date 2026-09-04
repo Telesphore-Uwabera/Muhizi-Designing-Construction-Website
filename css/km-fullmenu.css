@@ -48,67 +48,37 @@ body.km-menu-open .km-fullmenu__topbar {
   justify-content: flex-end;
 }
 
-/* Logo + Close — topbar is now INSIDE the card, not fixed over the overlay */
-.km-fullmenu__topbar {
-  position: absolute;
-  top: clamp(1rem, 2.5vw, 1.5rem);
-  right: clamp(1rem, 2.5vw, 1.5rem);
-  left: auto;
-  z-index: 10052;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 1rem;
-  padding: 0;
-  pointer-events: none;
-}
-
-.km-fullmenu__topbar > * {
-  pointer-events: auto;
-}
-
-.km-fullmenu__logo {
-  display: flex;
-  align-items: center;
-  line-height: 0;
-  flex-shrink: 0;
-}
-
-.km-fullmenu__logo img {
-  height: clamp(40px, 9vw, 52px);
-  width: auto;
-  max-width: min(220px, 50vw);
-  object-fit: contain;
-}
+/* Topbar rule is no longer needed — close button is inside the card */
+.km-fullmenu__topbar { display: none; }
 
 .km-fullmenu__close {
-  flex-shrink: 0;
+  position: absolute;
+  top: clamp(1rem, 2.5vw, 1.4rem);
+  right: clamp(1rem, 2.5vw, 1.4rem);
   margin: 0;
-  padding: 0.65rem 1.35rem;
+  padding: 0.5rem 1.1rem;
   font-family: var(--md-font-body), "Roboto", system-ui, sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.7);
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255,255,255,0.65);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: none;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+  z-index: 2;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .km-fullmenu__close:hover,
 .km-fullmenu__close:focus {
   color: #fff;
   background: rgba(255,255,255,0.14);
-  transform: scale(1.03);
   outline: none;
 }
+
+/* Card needs position: relative already set so absolute close works */
 
 .km-fullmenu__stage {
   width: 100%;

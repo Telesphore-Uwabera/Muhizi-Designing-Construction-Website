@@ -493,11 +493,21 @@ body.page-home, body.page-site { background: var(--r-ivory); }
 /* ══════════════════════════════════════════════════════════
    § FULLMENU OVERLAY
 ══════════════════════════════════════════════════════════ */
-.km-fullmenu { position: fixed; inset: 0; z-index: 10050; display: none; align-items: center; justify-content: center; background: rgba(28,28,30,0.97); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.km-fullmenu { position: fixed; inset: 0; z-index: 10050; display: none; align-items: center; justify-content: center; background: rgba(10,10,10,0.88); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 .km-fullmenu.is-open { display: flex; }
-.km-fullmenu__topbar { position: absolute; top: 0; left: 0; right: 0; padding: 1.25rem clamp(1rem,4vw,2.5rem); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.06); }
-.km-fullmenu__close { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); background: none; border: 1px solid rgba(255,255,255,0.14); border-radius: var(--r-radius-pill); padding: 0.42rem 1.15rem; cursor: pointer; transition: color 0.25s ease, border-color 0.25s ease; }
-.km-fullmenu__close:hover { color: var(--r-terra-light); border-color: rgba(192,90,47,0.4); }
+.km-fullmenu__topbar { display: none !important; }
+.km-fullmenu__close {
+  position: absolute;
+  top: clamp(1rem,2.5vw,1.4rem);
+  right: clamp(1rem,2.5vw,1.4rem);
+  padding: 0.5rem 1.1rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.65); background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15); border-radius: var(--r-radius-pill);
+  cursor: pointer; z-index: 2;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.km-fullmenu__close:hover { color: #fff; background: rgba(255,255,255,0.14); outline: none; }
 .km-fullmenu__cta { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: #fff !important; background: var(--r-terra); border-radius: var(--r-radius-pill); padding: 0.75rem 1.9rem; text-decoration: none !important; transition: background 0.3s ease; margin-bottom: 2rem; }
 .km-fullmenu__cta:hover { background: var(--r-terra-light); }
 .km-fullmenu__nav { display: flex; flex-direction: column; gap: 0.2rem; }

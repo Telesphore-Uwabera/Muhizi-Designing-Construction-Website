@@ -1,39 +1,39 @@
 :root {
-  /* Strict 4-color brand palette */
-  --km-primary: #233a4e;      /* Slate blue — dominant */
-  --km-secondary: #ffffff;    /* Crisp white */
-  --km-accent: #d1ac32;       /* Architectural gold */
-  --km-quaternary: #e3d0ae;   /* Warm beige — soft washes */
-  --km-primary-rgb: 35, 58, 78;
-  --km-primary-dark: #1a2d3d;
+  /* ── NEW PALETTE — charcoal / terracotta / sand / ivory ── */
+  --km-primary:       #1c1c1e;      /* was navy #233a4e → now charcoal    */
+  --km-primary-dark:  #111113;      /* was #1a2d3d       → near-black      */
+  --km-secondary:     #ffffff;
+  --km-accent:        #c05a2f;      /* was gold #d1ac32  → terracotta      */
+  --km-quaternary:    #e8dcc8;      /* was beige         → warm sand       */
+  --km-primary-rgb:   28, 28, 30;   /* updated for rgba() uses             */
 
-  --km-steel-blue: var(--km-primary);
-  --km-light-blue: var(--km-accent);
-  --km-sky-blue: var(--km-quaternary);
-  --km-white: #ffffff;
+  --km-steel-blue:    var(--km-primary);
+  --km-light-blue:    var(--km-accent);
+  --km-sky-blue:      var(--km-quaternary);
+  --km-white:         #ffffff;
 
   --km-brand-mix: linear-gradient(160deg, var(--km-primary) 0%, var(--km-accent) 100%);
 
-  /* Mapped brand ramp (palette-only) */
-  --color-blue-900: var(--km-primary-dark);
-  --color-blue-800: var(--km-primary);
-  --color-blue-700: var(--km-secondary);
-  --color-blue-600: var(--km-accent);
-  --color-blue-500: var(--km-accent);
-  --color-blue-400: var(--km-quaternary);
-  --color-white: var(--km-secondary);
+  /* Colour ramp — all old "blue" vars now point to charcoal / terracotta */
+  --color-blue-900:   var(--km-primary-dark);
+  --color-blue-800:   var(--km-primary);       /* charcoal */
+  --color-blue-700:   var(--km-secondary);     /* white    */
+  --color-blue-600:   var(--km-accent);        /* terracotta */
+  --color-blue-500:   var(--km-accent);
+  --color-blue-400:   var(--km-quaternary);    /* sand */
+  --color-white:      var(--km-secondary);
   --color-white-soft: var(--km-quaternary);
-  --color-black: var(--km-primary-dark);
-  --color-gray-body: var(--km-primary);
+  --color-black:      var(--km-primary-dark);
+  --color-gray-body:  var(--km-primary);
 
-  /* Global section backgrounds */
-  --km-ceo-bg: var(--km-primary);
+  /* Section backgrounds */
+  --km-ceo-bg:        var(--km-primary);                /* charcoal */
   --km-ceo-bg-header: rgba(var(--km-primary-rgb), 0.95);
 
-  /* Fixed navbar — shrinks on scroll (see .km-header-compact) */
-  --km-header-height: 76px;
+  /* Fixed navbar heights */
+  --km-header-height:         76px;
   --km-header-height-compact: 54px;
-  --km-header-height-active: var(--km-header-height);
+  --km-header-height-active:  var(--km-header-height);
 }
 
 body {

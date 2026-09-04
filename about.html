@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -25,11 +25,13 @@
   <link href="css/km-card-responsive.css" rel="stylesheet" />
   <link href="css/km-redesign.css" rel="stylesheet" /><link href="css/km-inner-pages.css" rel="stylesheet" />
     <link href="css/km-spacing.css" rel="stylesheet" />
+  <link href="css/km-page-animations.css" rel="stylesheet" />
   </head>
 <body class="page-site page-about">
   <div id="km-fullmenu" class="km-fullmenu" role="dialog" aria-modal="true" aria-label="Main menu" aria-hidden="true">
-    <div class="km-fullmenu__topbar"><a href="index.html" class="km-fullmenu__logo"><img src="assets/images/logo.webp" alt="Muhizi" loading="lazy" width="40" height="40"></a><button type="button" class="km-fullmenu__close" aria-label="Close menu">Close ✕</button></div>
-    <div class="km-fullmenu__stage"><div class="km-fullmenu__card"><a href="contact.html" class="km-fullmenu__cta">Request a free quote →</a><nav class="km-fullmenu__nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="architecture.html">Gallery</a><a href="materials.html">Materials</a><a href="service.html">Services</a><a href="contact.html">Contact</a></nav></div></div>
+    <div class="km-fullmenu__stage"><div class="km-fullmenu__card">
+      <button type="button" class="km-fullmenu__close" aria-label="Close menu">Close ✕</button>
+      <a href="contact.html" class="km-fullmenu__cta">Request a free quote →</a><nav class="km-fullmenu__nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="architecture.html">Gallery</a><a href="materials.html">Materials</a><a href="service.html">Services</a><a href="contact.html">Contact</a></nav></div></div>
   </div>
   <div class="hero_area"><div class="hero_bg_box"></div>
     <header class="header_section"><div class="header_bottom"><div class="container-fluid"><nav class="navbar navbar-dark custom_nav-container">
@@ -49,10 +51,10 @@
 
   <section class="km-about-intro" id="about" aria-labelledby="about-story-h">
     <div class="container">
-      <div class="row align-items-center reveal-stagger">
+      <div class="row align-items-center">
         <div class="col-lg-6 mb-5 mb-lg-0">
           <figure class="km-about-intro__figure km-about-left">
-            <img src="assets/images/about.webp" alt="MUHIZI team and project context in Rwanda" loading="lazy" decoding="async">
+            <img src="assets/images/about.webp" alt="MUHIZI team and project context in Rwanda" loading="lazy" decoding="async" width="900" height="700">
           </figure>
         </div>
         <div class="col-lg-6 pl-lg-5">
@@ -77,7 +79,7 @@
         <h2 id="pillars-h" class="md-section-title">What sets <span class="md-section-title__accent">us apart.</span></h2>
         <p style="font-size:clamp(.9rem,1.5vw,.97rem);color:rgba(28,28,30,.58);line-height:1.75;max-width:38rem;margin:.75rem auto 0;">Four disciplines working as one — precision from design through delivery.</p>
       </div>
-      <div class="km-about-pillars__grid km-card-grid km-card-grid--4 reveal-stagger">
+      <div class="km-about-pillars__grid km-card-grid km-card-grid--4">
         <div class="km-about-pillar"><div class="km-about-pillar__icon" aria-hidden="true"><i class="fa fa-pencil-square-o"></i></div><h3>Design &amp; documentation</h3><p>Clear drawings, coordinated models, and specifications that contractors can execute — not just concepts on paper.</p></div>
         <div class="km-about-pillar"><div class="km-about-pillar__icon" aria-hidden="true"><i class="fa fa-sitemap"></i></div><h3>Technical depth</h3><p>Structural insight, spatial analysis with GIS and remote sensing, and interior direction when the brief calls for it.</p></div>
         <div class="km-about-pillar"><div class="km-about-pillar__icon" aria-hidden="true"><i class="fa fa-wrench"></i></div><h3>Delivery on site</h3><p>Project management and supervision focused on safety, quality checkpoints, and alignment with the agreed scope.</p></div>
