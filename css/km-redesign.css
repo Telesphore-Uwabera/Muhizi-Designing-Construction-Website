@@ -14,6 +14,47 @@
  * No section-index numbers anywhere.
  */
 
+/* ══════════════════════════════════════════════════════════
+   GLOBAL FULL-WIDTH OVERRIDE
+   Make every .container behave like .container-fluid so all
+   sections stretch edge-to-edge. Side padding is kept for
+   readability.
+══════════════════════════════════════════════════════════ */
+.container,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left:  clamp(1rem, 4vw, 3rem) !important;
+  padding-right: clamp(1rem, 4vw, 3rem) !important;
+}
+
+/* Strip explicit max-width caps on every custom grid/head */
+.km-stat-ribbon__grid,
+.km-services-strip__head,
+.km-services-grid,
+.km-projects-gallery__head,
+.km-projects-gallery__grid,
+.km-projects-gallery__more,
+.km-featured-slider-section .container,
+.km-values-section__head,
+.km-values-grid,
+.km-about-pillars__grid,
+.page-architecture .km-arch-gallery-section .container,
+.km-materials-grid {
+  max-width: 100% !important;
+  padding-left:  0 !important;
+  padding-right: 0 !important;
+}
+
+/* Hero heading containers stay readable — cap the text block, not the bg */
+.km-page-hero .container,
+.km-subpage-hero .container {
+  max-width: 100% !important;
+}
+
 /* ── Token reset ─────────────────────────────────────────── */
 :root {
   --r-charcoal:      #1c1c1e;

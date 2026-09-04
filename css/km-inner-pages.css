@@ -7,6 +7,22 @@
 /* ── Page base ───────────────────────────────────────────── */
 body.page-site:not(.page-home) { background: var(--r-ivory,#f8f4ee); color: var(--r-charcoal,#1c1c1e); }
 
+/* Full-width containers on inner pages */
+.page-site:not(.page-home) .container,
+.page-site:not(.page-home) .container-sm,
+.page-site:not(.page-home) .container-md,
+.page-site:not(.page-home) .container-lg,
+.page-site:not(.page-home) .container-xl {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left:  clamp(1rem, 4vw, 3rem) !important;
+  padding-right: clamp(1rem, 4vw, 3rem) !important;
+}
+.km-contact-faq__grid,
+.km-service-showcase__grid {
+  max-width: 100% !important;
+}
+
 /* ── Global kicker overrides for inner pages ─────────────── */
 .page-site:not(.page-home) .md-kicker { color: var(--r-terra,#c05a2f) !important; }
 .page-site:not(.page-home) .md-kicker::before { background: var(--r-terra,#c05a2f) !important; }
