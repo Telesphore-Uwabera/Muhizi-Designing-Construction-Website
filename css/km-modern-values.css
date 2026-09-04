@@ -1,337 +1,297 @@
 /**
- * km-modern-values.css
- * Bento grid — values / mission / vision section.
- * Creative overhaul: rich dark cards, image reveals, gold accents.
- * km-redesign.css owns the layout tokens; this file owns the inner details.
+ * km-modern-values.css  —  Plain-text card grid
+ * Replaces the image-heavy bento layout.
+ * Palette tokens from km-redesign.css :root.
  */
 
 /* ── Section wrapper ─────────────────────────────────────── */
-.modern-values-section {
-  padding: var(--km-section-pad, clamp(5rem, 11vw, 8.5rem)) 0;
-  background: #fafbfc;          /* Off-white — breaks the nav-dark / white rhythm */
+.km-values-section {
+  padding: var(--km-section-pad, clamp(5rem,10vw,8rem)) 0;
+  background: var(--r-ivory, #f8f4ee);
   position: relative;
   overflow: hidden;
-  z-index: 10;
 }
 
-/* Subtle corner glow — top-left navy, bottom-right gold */
-.modern-values-section::before {
+/* Subtle radial wash — bottom-right */
+.km-values-section::after {
   content: "";
   position: absolute;
-  top: -180px;
-  left: -180px;
-  width: 560px;
-  height: 560px;
-  background: radial-gradient(circle, rgba(35,58,78,0.06) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(192,90,47,0.07) 0%, transparent 65%);
   pointer-events: none;
   z-index: 0;
 }
 
-.modern-values-section::after {
-  content: "";
-  position: absolute;
-  bottom: -120px;
-  right: -100px;
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(209,172,50,0.08) 0%, transparent 65%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ── Section header (above grid) ────────────────────────── */
-.modern-values-section .km-values-header {
-  position: relative;
-  z-index: 1;
+/* ── Section header ──────────────────────────────────────── */
+.km-values-section__head {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 5vw, 3.5rem);
+  padding: 0 clamp(1rem,4vw,2.5rem) clamp(2.5rem,5vw,3.5rem);
+  position: relative;
+  z-index: 1;
 }
 
-/* ── Bento grid ──────────────────────────────────────────── */
-.bento-grid {
+/* ── Grid container ──────────────────────────────────────── */
+.km-values-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(0.85rem, 1.8vw, 1.25rem);
+  gap: clamp(0.85rem,1.8vw,1.2rem);
   max-width: 1360px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  padding: 0 clamp(1rem,4vw,2.5rem);
   position: relative;
   z-index: 1;
 }
 
-@media (min-width: 992px) {
-  .bento-grid {
-    grid-template-columns: repeat(12, 1fr);
-    grid-auto-rows: minmax(360px, auto);
+@media (min-width: 640px) {
+  .km-values-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .bento-card--large  { grid-column: span 7; }
-  .bento-card--medium { grid-column: span 5; }
-  .bento-card--half   { grid-column: span 6; }
-  .bento-card--wide   { grid-column: span 12; }
 }
 
-/* ── Card base ───────────────────────────────────────────── */
-.bento-card {
+@media (min-width: 992px) {
+  .km-values-grid {
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: auto;
+  }
+  /* Hero card spans 7 cols, 2 rows */
+  .km-val-card--hero  { grid-column: span 7; grid-row: span 2; }
+  /* Vision + Mission stack in remaining 5 cols */
+  .km-val-card--accent { grid-column: span 5; }
+  .km-val-card--dark   { grid-column: span 5; }
+  /* Objectives fills the row gap on the left of the wide card */
+  .km-val-card--sand   { grid-column: span 7; }
+  /* Wide approach card */
+  .km-val-card--wide   { grid-column: span 12; }
+}
+
+@media (min-width: 640px) and (max-width: 991px) {
+  .km-val-card--hero  { grid-column: span 2; }
+  .km-val-card--wide  { grid-column: span 2; }
+}
+
+/* ── Base card ───────────────────────────────────────────── */
+.km-val-card {
   position: relative;
-  border-radius: 22px;
-  overflow: hidden;
+  border-radius: 20px;
+  padding: clamp(1.75rem,3.5vw,2.5rem);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: 360px;
-  background: var(--km-navy, #233a4e);
-  border: 1px solid rgba(255, 255, 255, 0.055);
-  cursor: default;
-
-  /* Lift on hover */
   transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.4s ease;
-  will-change: transform, box-shadow;
+    transform 0.38s cubic-bezier(0.22,1,0.36,1),
+    box-shadow 0.38s ease;
+  will-change: transform;
+  overflow: hidden;
 }
 
-.bento-card:hover {
-  transform: translateY(-7px) scale(1.007);
-  box-shadow:
-    0 28px 72px rgba(35, 58, 78, 0.22),
-    0 4px 18px rgba(35, 58, 78, 0.14);
-  border-color: rgba(209, 172, 50, 0.32);
+.km-val-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(28,28,30,0.10);
 }
 
-/* Animated gold underline that slides in on hover */
-.bento-card::after {
+/* Bottom accent line on hover */
+.km-val-card::after {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--km-gold, #d1ac32), rgba(209,172,50,0.3));
+  bottom: 0; left: 0;
+  width: 0; height: 3px;
+  background: var(--r-terra, #c05a2f);
+  transition: width 0.45s cubic-bezier(0.22,1,0.36,1);
   border-radius: 0 2px 0 0;
-  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 10;
 }
+.km-val-card:hover::after { width: 100%; }
 
-.bento-card:hover::after {
-  width: 100%;
+/* ── Card colour variants ────────────────────────────────── */
+
+/* Hero — charcoal dark */
+.km-val-card--hero {
+  background: var(--r-charcoal, #1c1c1e);
+  border: 1px solid rgba(255,255,255,0.06);
 }
+.km-val-card--hero::after { background: var(--r-terra-light, #e07a52); }
 
-/* ── Wide card overrides ─────────────────────────────────── */
-.bento-card--wide {
-  min-height: auto;
-  flex-direction: column;
+/* Accent — terracotta */
+.km-val-card--accent {
+  background: var(--r-terra, #c05a2f);
+  border: 1px solid rgba(255,255,255,0.10);
 }
+.km-val-card--accent::after { background: #fff; }
 
-@media (min-width: 992px) {
-  .bento-card--wide {
-    flex-direction: row;
-    min-height: 200px;
-  }
+/* Dark — slightly lighter charcoal */
+.km-val-card--dark {
+  background: #2b2b2d;
+  border: 1px solid rgba(255,255,255,0.06);
 }
+.km-val-card--dark::after { background: var(--r-terra-light, #e07a52); }
 
-/* ── Background image ────────────────────────────────────── */
-.bento-bg-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.42;
-  z-index: 0;
-  transition: opacity 0.7s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+/* Sand — warm neutral */
+.km-val-card--sand {
+  background: var(--r-sand, #e8dcc8);
+  border: 1px solid rgba(28,28,30,0.08);
 }
+.km-val-card--sand .km-val-card__tag  { color: var(--r-terra, #c05a2f); border-color: rgba(192,90,47,0.35); background: rgba(192,90,47,0.08); }
+.km-val-card--sand .km-val-card__title { color: var(--r-charcoal, #1c1c1e); }
+.km-val-card--sand .km-val-card__body  { color: rgba(28,28,30,0.65); }
+.km-val-card--sand::after { background: var(--r-terra, #c05a2f); }
 
-.bento-card:hover .bento-bg-image {
-  opacity: 0.32;
-  transform: scale(1.06);
+/* Wide — white with left border */
+.km-val-card--wide {
+  background: var(--r-white, #fff);
+  border: 1px solid rgba(28,28,30,0.08);
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
 }
+@media (max-width: 767px) { .km-val-card--wide { flex-direction: column; } }
+.km-val-card--wide::after { background: var(--r-terra, #c05a2f); }
 
-/* ── Gradient overlay ────────────────────────────────────── */
-.bento-gradient-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    165deg,
-    rgba(26, 45, 61, 0.15) 0%,
-    rgba(26, 45, 61, 0.50) 45%,
-    rgba(22, 35, 50, 0.92) 100%
-  );
-  z-index: 1;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-
-/* ── Eyebrow pill ────────────────────────────────────────── */
-.bento-eyebrow {
+/* ── Tag / label ─────────────────────────────────────────── */
+.km-val-card__tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   font-family: var(--md-font-body), sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--km-gold, #d1ac32);
-  background: rgba(209, 172, 50, 0.1);
-  border: 1px solid rgba(209, 172, 50, 0.28);
+  color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
   border-radius: 100px;
-  padding: 0.26rem 0.82rem;
-  margin-bottom: 0.8rem;
-  transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-.bento-eyebrow::before {
-  content: "";
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--km-gold, #d1ac32);
-  flex-shrink: 0;
-}
-
-.bento-card:hover .bento-eyebrow {
-  background: rgba(209, 172, 50, 0.18);
-  border-color: rgba(209, 172, 50, 0.5);
-}
-
-/* ── Content block ───────────────────────────────────────── */
-.bento-content {
-  position: relative;
-  z-index: 2;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  padding: 0.24rem 0.75rem;
+  margin-bottom: 1.1rem;
+  width: fit-content;
 }
 
 /* ── Title ───────────────────────────────────────────────── */
-.bento-title {
+.km-val-card__title {
   font-family: var(--md-font-display), serif;
   font-weight: 800;
-  font-size: clamp(1.25rem, 2.6vw, 1.85rem);
-  line-height: 1.13;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  margin: 0 0 0.65rem;
+  font-size: clamp(1.25rem,2.5vw,1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #fff;
+  margin: 0 0 0.85rem;
 }
 
-/* ── Body text ───────────────────────────────────────────── */
-.bento-text {
+/* ── Body ────────────────────────────────────────────────── */
+.km-val-card__body {
   font-family: var(--md-font-body), sans-serif;
-  font-size: clamp(0.86rem, 1.4vw, 0.95rem);
-  line-height: 1.72;
-  color: rgba(255, 255, 255, 0.68);
+  font-size: clamp(0.88rem,1.4vw,0.95rem);
+  line-height: 1.75;
+  color: rgba(255,255,255,0.60);
   margin: 0;
-  max-width: 44ch;
+  flex: 1;
 }
 
-/* ── Wide card: left copy panel ─────────────────────────── */
-.bento-wide-content {
+/* ── CTA link (hero card only) ───────────────────────────── */
+.km-val-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--md-font-body), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--r-terra-light, #e07a52) !important;
+  text-decoration: none !important;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid rgba(192,90,47,0.35);
+  padding-bottom: 0.15rem;
+  width: fit-content;
+  transition: gap 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s ease;
+}
+.km-val-card__link:hover {
+  gap: 0.7rem;
+  border-bottom-color: var(--r-terra-light, #e07a52);
+}
+
+/* ── Wide card internals ─────────────────────────────────── */
+.km-val-card__wide-copy {
   flex: 1;
-  padding: clamp(1.75rem, 4vw, 2.75rem);
+  padding: clamp(1.75rem,3.5vw,2.5rem);
+  border-right: 1px solid rgba(28,28,30,0.08);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-  min-width: 0;
 }
-
-@media (min-width: 992px) {
-  .bento-wide-content {
-    border-right: 1px solid rgba(255, 255, 255, 0.065);
-    max-width: 46%;
+@media (max-width: 767px) {
+  .km-val-card__wide-copy {
+    border-right: none;
+    border-bottom: 1px solid rgba(28,28,30,0.08);
   }
 }
 
-@media (max-width: 991px) {
-  .bento-wide-content {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.065);
-    max-width: 100%;
-  }
-}
+.km-val-card--wide .km-val-card__tag   { color: var(--r-terra, #c05a2f); background: rgba(192,90,47,0.07); border-color: rgba(192,90,47,0.25); }
+.km-val-card--wide .km-val-card__title  { color: var(--r-charcoal, #1c1c1e); }
+.km-val-card--wide .km-val-card__body   { color: rgba(28,28,30,0.58); }
 
-/* ── Wide card: feature tiles grid ──────────────────────── */
-.bento-features {
+/* Pillars strip */
+.km-val-card__pillars {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  z-index: 2;
-  /* Hairline separators between tiles */
-  gap: 1px;
-  background: rgba(255, 255, 255, 0.055);
+  flex: 0 0 auto;
 }
+@media (min-width: 680px) { .km-val-card__pillars { grid-template-columns: repeat(4, 1fr); } }
 
-@media (min-width: 680px) {
-  .bento-features {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.bento-feature {
-  background: var(--km-navy, #233a4e);
-  padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 2.5vw, 1.75rem);
+.km-val-pillar {
+  padding: clamp(1.25rem,2.5vw,1.9rem) clamp(1rem,2vw,1.5rem);
+  border-left: 1px solid rgba(28,28,30,0.07);
+  border-bottom: 1px solid rgba(28,28,30,0.07);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 0.3rem;
+  transition: background 0.3s ease;
   position: relative;
   overflow: hidden;
-  transition: background 0.35s ease;
 }
+.km-val-pillar:nth-child(odd):nth-last-child(2) ~ .km-val-pillar,
+.km-val-pillar { border-bottom: none; }
 
-/* Left accent bar animates in on hover */
-.bento-feature::before {
+/* Left accent bar on hover */
+.km-val-pillar::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 2px;
-  height: 0%;
-  background: var(--km-gold, #d1ac32);
-  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  top: 0; left: 0;
+  width: 0; height: 100%;
+  background: rgba(192,90,47,0.06);
+  transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
+  z-index: 0;
 }
+.km-val-pillar:hover::before { width: 100%; }
+.km-val-pillar:hover { background: rgba(192,90,47,0.04); }
 
-.bento-feature:hover::before {
-  height: 100%;
-}
-
-.bento-feature:hover {
-  background: rgba(35, 58, 78, 0.7);
-}
-
-.bento-feature h4 {
+.km-val-pillar__name {
   font-family: var(--md-font-display), serif;
-  font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+  font-size: clamp(0.95rem,1.6vw,1.08rem);
   font-weight: 700;
-  color: #fff;
-  margin: 0 0 0.35rem;
+  color: var(--r-charcoal, #1c1c1e);
   letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
 }
 
-.bento-feature p {
+.km-val-pillar__detail {
   font-family: var(--md-font-body), sans-serif;
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.48);
-  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(28,28,30,0.45);
   letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
 }
 
-/* ── Mobile: stack min-heights ───────────────────────────── */
-@media (max-width: 767px) {
-  .bento-card {
-    min-height: 300px;
-  }
-  .bento-card--wide {
-    min-height: auto;
-  }
-  .bento-features {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* ── Responsive min-heights ──────────────────────────────── */
+@media (min-width: 992px) {
+  .km-val-card--hero   { min-height: 420px; }
+  .km-val-card--accent,
+  .km-val-card--dark   { min-height: 200px; }
+  .km-val-card--sand   { min-height: 180px; }
+}
+
+@media (max-width: 639px) {
+  .km-val-card--wide { flex-direction: column; }
+  .km-val-card__pillars { grid-template-columns: repeat(2,1fr); }
 }

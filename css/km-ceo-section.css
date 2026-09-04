@@ -1,299 +1,121 @@
 /**
  * km-ceo-section.css
- * CEO / Leadership section — dark immersive split layout.
- * Creative overhaul: glass card, gold quote rail, portrait reveal.
+ * CEO / Leadership — dark charcoal immersive split.
+ * All colour values use tokens from km-redesign.css :root.
  */
 
-/* ── Section wrapper ─────────────────────────────────────── */
 .km-ceo-section {
   position: relative;
-  padding: var(--km-section-pad, clamp(5rem, 11vw, 8.5rem)) 0;
-  background: var(--km-navy, #233a4e);
+  padding: var(--km-section-pad, clamp(5rem,10vw,8rem)) 0;
+  background: var(--r-charcoal, #1c1c1e);
   color: #fff;
   overflow: hidden;
   z-index: 12;
 }
 
-/* Gold radial light — upper right */
 .km-ceo-section__bg {
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 60% 55% at 90% 15%, rgba(209,172,50,0.11) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 45% at 5%  85%, rgba(227,208,174,0.06) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: 0;
+    radial-gradient(ellipse 60% 55% at 90% 15%, rgba(192,90,47,0.11) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 45% at 5% 85%, rgba(232,220,200,0.05) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
 }
 
-/* Thin separator line at bottom */
-.km-ceo-section::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255,255,255,0.07) 25%,
-    rgba(209,172,50,0.2) 50%,
-    rgba(255,255,255,0.07) 75%,
-    transparent 100%
-  );
-}
+.km-ceo-section .row { min-height: 540px; }
 
-/* ── Min row height ──────────────────────────────────────── */
-.km-ceo-section .row {
-  min-height: 560px;
-}
-
-/* ── Left glass text card ────────────────────────────────── */
+/* Glass text card */
 .km-ceo-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.042);
-  border: 1px solid rgba(255, 255, 255, 0.095);
-  border-radius: 26px;
-  padding: clamp(2rem, 5vw, 3.5rem);
+  background: rgba(255,255,255,0.042);
+  border: 1px solid rgba(255,255,255,0.095);
+  border-radius: var(--r-radius, 20px);
+  padding: clamp(2rem,5vw,3.5rem);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  transition: border-color 0.45s ease;
+  display: flex; flex-direction: column; justify-content: center;
+  transition: border-color 0.4s ease;
   overflow: hidden;
 }
-
-/* Subtle inner top-left highlight */
 .km-ceo-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.04), transparent);
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04), transparent);
   pointer-events: none;
 }
+.km-ceo-card:hover { border-color: rgba(192,90,47,0.22); }
 
-.km-ceo-card:hover {
-  border-color: rgba(209, 172, 50, 0.2);
-}
-
-/* ── Section title ───────────────────────────────────────── */
+/* Title */
 .km-ceo-section__title {
   font-family: var(--md-font-display), serif;
   font-weight: 800;
-  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
-  line-height: 1.07;
-  letter-spacing: -0.03em;
-  color: #fff;
-  margin: 0 0 1.5rem;
+  font-size: clamp(2rem,4.8vw,3.2rem);
+  line-height: 1.08; letter-spacing: -0.03em;
+  color: #fff; margin: 0 0 1.5rem;
 }
-
 .km-ceo-section__title span {
   display: block;
   font-family: var(--md-font-body), sans-serif;
-  font-size: 0.3em;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: rgba(255, 255, 255, 0.52);
-  margin-top: 0.65rem;
-  text-transform: uppercase;
+  font-size: 0.3em; font-weight: 600; letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.50); margin-top: 0.6rem; text-transform: uppercase;
 }
 
-/* ── Quote block ─────────────────────────────────────────── */
+/* Quote */
 .km-ceo-section__quote {
   position: relative;
   font-family: var(--md-font-display), serif;
-  font-size: clamp(1rem, 1.9vw, 1.25rem);
-  line-height: 1.58;
-  font-weight: 600;
-  font-style: italic;
-  color: var(--km-gold, #d1ac32);
-  padding: 1.25rem 1.5rem 1.25rem 3.2rem;
+  font-size: clamp(0.98rem,1.8vw,1.2rem);
+  line-height: 1.58; font-weight: 600; font-style: italic;
+  color: var(--r-terra-light, #e07a52);
+  padding: 1.25rem 1.5rem 1.25rem 3rem;
   margin: 0 0 1.75rem;
-  background: rgba(209, 172, 50, 0.055);
-  border-radius: 14px;
-  border-left: 3px solid var(--km-gold, #d1ac32);
+  background: rgba(192,90,47,0.06);
+  border-radius: 12px;
+  border-left: 3px solid var(--r-terra, #c05a2f);
 }
+.km-ceo-section__quote .fa-quote-left { position: absolute; top: 1rem; left: 0.85rem; font-size: 1.3rem; color: var(--r-terra,#c05a2f); opacity: 0.6; }
+.km-ceo-section__quote .fa-quote-right { display: none; }
 
-.km-ceo-section__quote .fa-quote-left {
-  position: absolute;
-  top: 1.1rem;
-  left: 0.9rem;
-  font-size: 1.4rem;
-  color: var(--km-gold, #d1ac32);
-  opacity: 0.55;
-}
+/* Body */
+.km-ceo-section__body { font-size: clamp(0.88rem,1.5vw,1rem); line-height: 1.8; color: rgba(255,255,255,0.58); }
+.km-ceo-section__body p { margin-bottom: 1rem; }
+.km-ceo-section__body p:last-child { margin-bottom: 0; }
 
-/* Hide right quote glyph — left one is enough */
-.km-ceo-section__quote .fa-quote-right {
-  display: none;
-}
+/* Right column */
+.km-ceo-right-column { display: flex; flex-direction: column; height: 100%; gap: 0.75rem; }
 
-/* ── Body copy ───────────────────────────────────────────── */
-.km-ceo-section__body {
-  font-family: var(--md-font-body), sans-serif;
-  font-size: clamp(0.9rem, 1.55vw, 1.02rem);
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.62);
-}
+/* Portrait */
+.km-ceo-portrait-card { position: relative; border-radius: var(--r-radius,20px); overflow: hidden; margin: 0; transition: transform 0.5s var(--r-ease, cubic-bezier(0.22,1,0.36,1)); }
+@media (min-width:992px) { .km-ceo-portrait-card:hover { transform: scale(1.022); } }
+.km-ceo-portrait-card img { display: block; width: 100%; height: min(430px,56vw); object-fit: cover; object-position: center top; }
+@media (max-width:991px) { .km-ceo-portrait-card img { height: 250px; } }
 
-.km-ceo-section__body p {
-  margin-bottom: 1rem;
-}
-
-.km-ceo-section__body p:last-child {
-  margin-bottom: 0;
-}
-
-/* ── Right column container ──────────────────────────────── */
-.km-ceo-right-column {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  gap: 0.85rem;
-}
-
-/* ── Portrait card ───────────────────────────────────────── */
-.km-ceo-portrait-card {
-  position: relative;
-  border-radius: 22px;
-  overflow: hidden;
-  margin: 0;
-  flex-shrink: 0;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (min-width: 992px) {
-  .km-ceo-portrait-card:hover {
-    transform: scale(1.025);
-  }
-}
-
-.km-ceo-portrait-card img {
-  display: block;
-  width: 100%;
-  height: min(440px, 58vw);
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 22px;
-}
-
-@media (max-width: 991px) {
-  .km-ceo-portrait-card img {
-    height: 260px;
-  }
-}
-
-/* Name + role overlay at bottom of portrait */
 .km-ceo-portrait__meta {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 2.5rem 1.5rem 1.5rem;
-  background: linear-gradient(
-    to top,
-    rgba(22, 35, 52, 0.96) 0%,
-    rgba(22, 35, 52, 0.5) 55%,
-    transparent 100%
-  );
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  border-bottom-left-radius: 22px;
-  border-bottom-right-radius: 22px;
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 2.25rem 1.5rem 1.4rem;
+  background: linear-gradient(to top, rgba(22,20,18,0.96) 0%, rgba(22,20,18,0.5) 55%, transparent 100%);
+  display: flex; flex-direction: column; gap: 0.2rem;
 }
+.km-ceo-signature__name { font-family: var(--md-font-display), serif; font-weight: 700; font-size: 0.98rem; color: #fff; letter-spacing: 0.05em; }
+.km-ceo-signature__role { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--r-terra-light,#e07a52); }
 
-.km-ceo-signature__name {
-  font-family: var(--md-font-display), serif;
-  font-weight: 700;
-  font-size: 1rem;
-  color: #fff;
-  letter-spacing: 0.06em;
-}
-
-.km-ceo-signature__role {
-  font-family: var(--md-font-body), sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--km-gold, #d1ac32);
-}
-
-/* ── Pillar cards 2×2 grid ───────────────────────────────── */
-.km-ceo-pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.65rem;
-  flex: 1;
-}
-
+/* Pillars */
+.km-ceo-pillars-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.6rem; flex: 1; }
 .km-ceo-pillar-card {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 18px;
-  padding: 1.15rem 0.75rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.55rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  padding: 1.1rem 0.75rem;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem;
   cursor: default;
-  transition:
-    background 0.35s ease,
-    border-color 0.35s ease,
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--r-ease,cubic-bezier(0.22,1,0.36,1));
 }
+.km-ceo-pillar-card:hover { background: rgba(192,90,47,0.10); border-color: rgba(192,90,47,0.32); transform: translateY(-3px); }
+.km-ceo-pillar-card i { font-size: 1.35rem; color: var(--r-terra-light,#e07a52); transition: transform 0.3s var(--r-ease-spring,cubic-bezier(0.34,1.56,0.64,1)); }
+.km-ceo-pillar-card:hover i { transform: scale(1.18) rotate(-5deg); }
+.km-ceo-pillar-card span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
 
-.km-ceo-pillar-card:hover {
-  background: rgba(209, 172, 50, 0.09);
-  border-color: rgba(209, 172, 50, 0.32);
-  transform: translateY(-3px);
-}
+/* Reveal hooks (motion.js) */
+.km-ceo-reveal { opacity: 1; transform: none; }
 
-.km-ceo-pillar-card i {
-  font-size: 1.4rem;
-  color: var(--km-gold, #d1ac32);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.km-ceo-pillar-card:hover i {
-  transform: scale(1.18) rotate(-6deg);
-}
-
-.km-ceo-pillar-card span {
-  font-family: var(--md-font-body), sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-/* ── Reveal classes (motion.js) ──────────────────────────── */
-.km-ceo-reveal {
-  opacity: 1;
-  transform: none;
-}
-
-/* ── Responsive ──────────────────────────────────────────── */
-@media (max-width: 991px) {
-  .km-ceo-section .row {
-    min-height: auto;
-  }
-
-  .km-ceo-pillars-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (max-width: 575px) {
-  .km-ceo-pillars-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+@media (max-width:991px) { .km-ceo-section .row { min-height: auto; } .km-ceo-pillars-grid { grid-template-columns: repeat(4,1fr); } }
+@media (max-width:575px) { .km-ceo-pillars-grid { grid-template-columns: repeat(2,1fr); } }

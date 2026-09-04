@@ -1,283 +1,107 @@
 /**
  * km-home-inner-sections.css
- * Homepage-only sections below the fold:
- *   — About preview (kept for potential re-use)
- *   — Contact split section (dark, glass card)
+ * Homepage contact section (dark charcoal split).
+ * Colour tokens from km-redesign.css :root.
  */
 
-/* ══════════════════════════════════════════════════════════
-   ABOUT PREVIEW  (light section — currently not in index.html
-   but kept for easy re-enable)
-══════════════════════════════════════════════════════════ */
-.page-home .km-home-about-preview {
-  padding: clamp(3.5rem, 9vw, 5.5rem) 0;
-  background: #fafbfc;
-}
+/* Background layer suppressed — km-redesign.css owns the ::before grid */
+.page-home .km-home-contact__bg { display: none; }
 
-.page-home .km-home-about-preview__figure {
-  position: relative;
-  margin: 0;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.page-home .km-home-about-preview__figure img {
-  display: block;
-  width: 100%;
-  height: min(56vh, 460px);
-  object-fit: cover;
-}
-
-.page-home .km-home-about-preview__copy .md-kicker {
-  color: var(--km-gold, #d1ac32);
-}
-
-.page-home .km-home-about-preview__text {
-  font-size: clamp(0.92rem, 1.5vw, 1rem);
-  line-height: 1.78;
-  color: rgba(35, 58, 78, 0.72);
-  margin-bottom: 1.5rem;
-}
-
-.page-home .km-home-about-preview__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--km-navy, #233a4e) !important;
-  text-decoration: none !important;
-  border-bottom: 2px solid var(--km-gold, #d1ac32);
-  padding-bottom: 0.15rem;
-  transition: color 0.2s ease;
-}
-
-.page-home .km-home-about-preview__link:hover {
-  color: var(--km-gold, #d1ac32) !important;
-}
-
-
-/* ══════════════════════════════════════════════════════════
-   CONTACT SECTION  — dark, immersive
-══════════════════════════════════════════════════════════ */
-
-/* Background layer (hidden — km-redesign.css uses ::before grid pattern) */
-.page-home .km-home-contact__bg {
-  display: none;
-}
-
-/* Section wrapper */
 .page-home .km-home-contact {
   position: relative;
-  padding: var(--km-section-pad, clamp(5rem, 11vw, 8.5rem)) 0;
-  background: var(--km-navy, #233a4e);
+  padding: var(--km-section-pad, clamp(5rem,10vw,8rem)) 0;
+  background: var(--r-charcoal, #1c1c1e);
   color: #fff;
   overflow: hidden;
   z-index: 15;
 }
 
-/* Subtle grid texture overlay */
+/* Grid texture */
 .page-home .km-home-contact::before {
   content: "";
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   background-image:
     linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
   background-size: 64px 64px;
-  pointer-events: none;
-  z-index: 0;
+  pointer-events: none; z-index: 0;
 }
 
-/* Gold radial bloom — bottom left */
+/* Terracotta radial bloom */
 .page-home .km-home-contact::after {
   content: "";
-  position: absolute;
-  bottom: -15%;
-  left: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(209,172,50,0.07) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 0;
+  position: absolute; bottom: -14%; left: -8%;
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(192,90,47,0.09) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
 }
 
-.page-home .km-home-contact .container {
-  position: relative;
-  z-index: 2;
-}
+.page-home .km-home-contact .container { position: relative; z-index: 2; }
 
-/* ── Two-column grid ─────────────────────────────────────── */
+/* Two-column grid */
 .page-home .km-home-contact__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(2.5rem, 6vw, 5rem);
-  align-items: start;
+  display: grid; grid-template-columns: 1fr; gap: clamp(2.5rem,6vw,5rem); align-items: start;
 }
+@media (min-width:900px) { .page-home .km-home-contact__grid { grid-template-columns: 1fr 1fr; align-items: center; } }
 
-@media (min-width: 900px) {
-  .page-home .km-home-contact__grid {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-}
+/* Kicker */
+.page-home .km-home-contact .md-kicker { color: rgba(232,220,200,0.88) !important; }
+.page-home .km-home-contact .md-kicker::before { background: rgba(232,220,200,0.88) !important; }
 
-/* ── Kicker inside contact ───────────────────────────────── */
-.page-home .km-home-contact .md-kicker {
-  color: rgba(227, 208, 174, 0.9);
-}
-
-.page-home .km-home-contact .md-kicker::before {
-  background: rgba(227, 208, 174, 0.9);
-}
-
-/* ── Headline ────────────────────────────────────────────── */
+/* Headline */
 .page-home .km-home-contact__headline {
   font-family: var(--md-font-display), serif;
   font-weight: 800;
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: #fff;
-  margin: 0 0 1.25rem;
-  max-width: 22ch;
+  font-size: clamp(2rem,4.5vw,3rem);
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: #fff; margin: 0 0 1.25rem; max-width: 22ch;
 }
+.page-home .km-home-contact__headline em { font-style: normal; color: var(--r-terra-light,#e07a52); }
 
-.page-home .km-home-contact__headline em {
-  font-style: normal;
-  color: var(--km-gold, #d1ac32);
-}
+/* Lede */
+.page-home .km-home-contact__lede { font-size: clamp(0.9rem,1.5vw,0.97rem); line-height: 1.76; color: rgba(255,255,255,0.58); margin-bottom: 1rem; max-width: 38rem; }
+.page-home .km-home-contact__lede a { color: var(--r-terra-light,#e07a52) !important; font-weight: 600; text-decoration: none !important; border-bottom: 1px solid rgba(192,90,47,0.32); transition: border-color 0.25s ease; }
+.page-home .km-home-contact__lede a:hover { border-bottom-color: var(--r-terra-light,#e07a52); }
 
-/* ── Lede text ───────────────────────────────────────────── */
-.page-home .km-home-contact__lede {
-  font-size: clamp(0.9rem, 1.6vw, 0.98rem);
-  line-height: 1.76;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 1rem;
-  max-width: 38rem;
-}
-
-.page-home .km-home-contact__lede a {
-  color: var(--km-gold, #d1ac32) !important;
-  font-weight: 600;
-  text-decoration: none !important;
-  border-bottom: 1px solid rgba(209,172,50,0.32);
-  transition: border-color 0.25s ease;
-}
-
-.page-home .km-home-contact__lede a:hover {
-  border-bottom-color: var(--km-gold, #d1ac32);
-}
-
-/* ── Glass form card ─────────────────────────────────────── */
+/* Glass form card */
 .page-home .km-home-contact__card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 28px;
-  padding: clamp(1.75rem, 4vw, 3rem);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--r-radius,20px);
+  padding: clamp(1.75rem,4vw,3rem);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   transition: border-color 0.4s ease;
 }
+.page-home .km-home-contact__card:hover { border-color: rgba(192,90,47,0.18); }
 
-.page-home .km-home-contact__card:hover {
-  border-color: rgba(209, 172, 50, 0.18);
-}
+.page-home .km-home-contact__card-title { font-family: var(--md-font-display), serif; font-weight: 700; font-size: clamp(1.15rem,2vw,1.45rem); color: #fff; margin: 0 0 1.5rem; letter-spacing: -0.01em; }
 
-.page-home .km-home-contact__card-title {
-  font-family: var(--md-font-display), serif;
-  font-weight: 700;
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  color: #fff;
-  margin: 0 0 1.5rem;
-  letter-spacing: -0.01em;
-}
-
-/* ── Form controls ───────────────────────────────────────── */
+/* Inputs */
 .page-home .km-home-contact__form .form-control {
-  background: rgba(255, 255, 255, 0.058);
-  border: 1px solid rgba(255, 255, 255, 0.115);
-  border-radius: 12px;
-  color: #fff !important;
-  padding: 0.85rem 1.1rem;
-  font-size: 0.9rem;
-  font-family: var(--md-font-body), sans-serif;
-  transition:
-    border-color 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease;
-  margin-bottom: 0.9rem;
-  outline: none;
-  width: 100%;
+  background: rgba(255,255,255,0.058);
+  border: 1px solid rgba(255,255,255,0.115);
+  border-radius: 11px;
+  color: #fff !important; padding: 0.85rem 1.1rem; font-size: 0.9rem;
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 0.9rem; outline: none; width: 100%;
 }
+.page-home .km-home-contact__form .form-control::placeholder { color: rgba(255,255,255,0.35); }
+.page-home .km-home-contact__form .form-control:focus { border-color: var(--r-terra,#c05a2f); background: rgba(255,255,255,0.09); box-shadow: 0 0 0 3px rgba(192,90,47,0.14); outline: none; }
+.page-home .km-home-contact__form textarea.form-control { border-radius: 13px; min-height: 120px; resize: vertical; }
 
-.page-home .km-home-contact__form .form-control::placeholder {
-  color: rgba(255, 255, 255, 0.35);
-}
-
-.page-home .km-home-contact__form .form-control:focus {
-  border-color: var(--km-gold, #d1ac32);
-  background: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 0 0 3px rgba(209, 172, 50, 0.14);
-  outline: none;
-}
-
-.page-home .km-home-contact__form textarea.form-control {
-  border-radius: 14px;
-  min-height: 120px;
-  resize: vertical;
-}
-
-/* ── Submit button ───────────────────────────────────────── */
+/* Submit */
 .page-home .km-home-contact__submit {
-  width: 100%;
-  padding: 0.9rem 2rem;
-  background: var(--km-gold, #d1ac32);
-  color: var(--km-navy, #233a4e) !important;
-  font-family: var(--md-font-body), sans-serif;
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  border: none;
-  border-radius: 100px;
-  cursor: pointer;
-  transition:
-    background 0.3s ease,
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease;
-  box-shadow: 0 4px 20px rgba(209, 172, 50, 0.38);
-  margin-top: 0.5rem;
+  width: 100%; padding: 0.9rem 2rem;
+  background: var(--r-terra,#c05a2f); color: #fff !important;
+  font-weight: 700; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+  border: none; border-radius: 100px; cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s var(--r-ease,cubic-bezier(0.22,1,0.36,1)), box-shadow 0.3s ease;
+  box-shadow: 0 4px 20px rgba(192,90,47,0.40); margin-top: 0.5rem;
 }
+.page-home .km-home-contact__submit:hover:not(:disabled) { background: var(--r-terra-light,#e07a52); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(192,90,47,0.52); }
+.page-home .km-home-contact__submit:disabled { opacity: 0.6; cursor: wait; }
 
-.page-home .km-home-contact__submit:hover:not(:disabled) {
-  background: #f0cc4a;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(209, 172, 50, 0.52);
-}
+/* Success message */
+.page-home #success { font-size: 0.88rem; color: var(--r-terra-light,#e07a52); margin-bottom: 0.75rem; }
 
-.page-home .km-home-contact__submit:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.page-home .km-home-contact__submit:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-/* ── Success message ─────────────────────────────────────── */
-.page-home #success {
-  font-size: 0.88rem;
-  color: #d1ac32;
-  margin-bottom: 0.75rem;
-  min-height: 0;
-}
-
-/* ── Reduced motion ──────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .page-home .km-home-contact__submit:hover:not(:disabled) {
-    transform: none;
-  }
-}
+@media (prefers-reduced-motion:reduce) { .page-home .km-home-contact__submit:hover:not(:disabled) { transform: none; } }
