@@ -10,9 +10,9 @@
   align-items: center;
   justify-content: center;
   padding: clamp(1rem, 4vw, 2.5rem);
-  background: rgba(15, 12, 38, 0.82);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
 .km-fullmenu.is-open {
@@ -48,18 +48,18 @@ body.km-menu-open .km-fullmenu__topbar {
   justify-content: flex-end;
 }
 
-/* Logo + Close — one row at top of overlay */
+/* Logo + Close — topbar is now INSIDE the card, not fixed over the overlay */
 .km-fullmenu__topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: absolute;
+  top: clamp(1rem, 2.5vw, 1.5rem);
+  right: clamp(1rem, 2.5vw, 1.5rem);
+  left: auto;
   z-index: 10052;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
-  padding: clamp(1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem);
+  padding: 0;
   pointer-events: none;
 }
 
@@ -90,22 +90,23 @@ body.km-menu-open .km-fullmenu__topbar {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #fff;
-  background: var(--km-ceo-bg);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .km-fullmenu__close:hover,
 .km-fullmenu__close:focus {
   color: #fff;
+  background: rgba(255,255,255,0.14);
   transform: scale(1.03);
-  box-shadow: 0 6px 28px rgba(35, 58, 78, 0.35);
   outline: none;
 }
 
@@ -122,9 +123,10 @@ body.km-menu-open .km-fullmenu__topbar {
   width: 100%;
   max-width: min(820px, 94vw);
   padding: clamp(1.75rem, 4vw, 3.25rem);
-  background: var(--km-ceo-bg);
-  border-radius: 40px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+  background: var(--r-charcoal, #1c1c1e);
+  border-radius: 28px;
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   box-sizing: border-box;
   container-type: inline-size;
   container-name: kmenu;

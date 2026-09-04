@@ -43,7 +43,7 @@ body.km-header-compact.page-site:not(.page-home) {
   left: 0;
   right: 0;
   z-index: 950;
-  background: var(--km-ceo-bg-header);
+  background: rgba(28, 28, 30, 0.95);
   border: none;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(12px);
@@ -203,7 +203,7 @@ body.km-header-compact.page-site:not(.page-home) {
   position: relative;
   margin-top: calc(-1 * var(--km-header-height-active));
   padding: calc(var(--km-header-height-active) + clamp(3rem, 8vw, 5rem)) 0 clamp(2.5rem, 6vw, 4rem);
-  background: var(--km-ceo-bg);
+  background: var(--r-charcoal, #1c1c1e);
   color: #fff;
   overflow: hidden;
 }
