@@ -315,9 +315,57 @@
     fallbackTimer = setTimeout(revealFallback, 120);
   }
 
+  /**
+   * initInnerPageAnimations
+   * Registers IntersectionObserver for every per-section animation target
+   * defined in km-page-animations.css. Each group uses a distinct entrance.
+   */
+  function initInnerPageAnimations() {
+    if (reduceMotion) return;
+
+    var IO_OPTS = { rootMargin: "0px 0px -6% 0px", threshold: 0.06 };
+    var IO_FAST = { rootMargin: "0px 0px -4% 0px", threshold: 0.04 };
+
+    function observe(selector, opts) {
+      observeVisible(document.querySelectorAll(selector), "is-visible", opts || IO_OPTS);
+    }
+
+    /* Hero containers */
+    observe(".km-subpage-hero .container");
+    observe(".km-page-hero .container");
+
+    /* About */
+    observe(".km-about-left");
+    observe(".km-about-right");
+    observe(".km-about-intro__pull");
+    observe(".km-about-pillar");
+
+    /* Service */
+    observe(".km-service-intro-band .row");
+    observe(".km-service-showcase__head");
+    observe(".km-service-card");
+    observe(".km-service-cta-band .reveal");
+
+    /* Contact */
+    observe(".km-contact-panel");
+    observe(".km-contact-form-card");
+    observe(".km-contact-faq details", IO_FAST);
+
+    /* Architecture */
+    observe(".km-arch-gallery-section .heading_container");
+    observe(".km-arch-filters__btn", IO_FAST);
+
+    /* Materials */
+    observe(".km-materials-carousel__stack");
+    observe(".km-material-tile", IO_FAST);
+    observe(".km-subpage-hero--tail .container");
+
+    /* CTA band items on About */
+    observe(".km-about-cta-band .reveal");
+  }
+
   /** Detect headless / screenshot bots that don't animate — skip km-motion-on for them */
-  function isHeadless() {
-    try {
+  function isHeadless() {    try {
       // Netlify screenshot bot and most crawlers set navigator.webdriver,
       // have no real GPU, or send a headless UA string.
       if (navigator.webdriver) return true;
@@ -345,6 +393,7 @@
     initHeaderScroll();
     initNavBrandCompact();
     initNavbarFooterAvoidance();
+    initInnerPageAnimations();   /* ← per-section animations on inner pages */
 
     revealFallback();
     scheduleRevealFallback();

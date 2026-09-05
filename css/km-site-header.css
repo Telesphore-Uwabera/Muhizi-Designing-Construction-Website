@@ -405,16 +405,16 @@ html.km-transition-enabled body.km-page-exit {
 }
 
 .page-supply .km-subpage-hero--tail {
-  background: var(--km-quaternary);
-  color: var(--km-primary);
+  background: var(--r-charcoal, #1c1c1e) !important;
+  color: #fff !important;
 }
 
 .page-supply .km-subpage-hero--tail__lead {
-  color: rgba(var(--km-primary-rgb), 0.88);
+  color: rgba(255, 255, 255, 0.68) !important;
 }
 
 .page-supply .km-subpage-hero--tail .md-section-title {
-  color: var(--km-primary);
+  color: #fff !important;
 }
 
 .page-privacy main.container {
