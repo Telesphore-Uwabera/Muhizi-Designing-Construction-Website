@@ -1,0 +1,14 @@
+# Muhizi Designing and Construction
+
+> Muhizi Designing and Construction is a design and construction company in Rwanda offering architecture, construction and materials services.
+
+## Pages
+
+- [https://www.muhizidesigningconstruction.rw/](https://www.muhizidesigningconstruction.rw/)
+- [index](https://www.muhizidesigningconstruction.rw/index)
+- [about](https://www.muhizidesigningconstruction.rw/about)
+- [architecture](https://www.muhizidesigningconstruction.rw/architecture)
+- [service](https://www.muhizidesigningconstruction.rw/service)
+- [materials](https://www.muhizidesigningconstruction.rw/materials)
+- [contact](https://www.muhizidesigningconstruction.rw/contact)
+- [privacy](https://www.muhizidesigningconstruction.rw/privacy)

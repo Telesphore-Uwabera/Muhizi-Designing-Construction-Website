@@ -5,3 +5,25 @@ Allow: /
 Disallow: /admin-panel/
 
 Sitemap: https://www.muhizidesigningconstruction.rw/sitemap.xml
+
+# AI search / assistant crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
